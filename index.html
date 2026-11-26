@@ -147,6 +147,22 @@ svg{display:block}
 .title span:nth-child(3),.title span:nth-child(6){color:#ff6a55;-webkit-text-stroke-color:#6d0d0d;text-shadow:0 .03em 0 #e0302a,0 .06em 0 #b82020,0 .09em 0 #921616,0 .12em 0 #6d0d0d,0 .2em .25em rgba(0,25,60,.45)}
 @keyframes titleBob{50%{transform:rotate(-2deg) translateY(-.06em)}}
 .hero-art{position:relative;flex:1 1 auto;width:100%;min-height:0}
+/* botão de emotes da tela inicial (nota musical) e a lista que ele abre */
+.emo-btn{position:absolute;left:calc(var(--sal) + .9rem);bottom:.4rem;width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;color:#fff;z-index:3;
+  background:linear-gradient(180deg,#b06bff,#7a3fe0);box-shadow:0 .22rem 0 #4a1f9a,0 .4rem .8rem rgba(0,20,60,.3)}
+.emo-btn svg{width:1.6rem;height:1.6rem;animation:noteBob 1.6s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes noteBob{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-2px)}}
+.emo-btn:active{transform:translateY(.15rem);box-shadow:0 .07rem 0 #4a1f9a}
+.emo-btn{transition:transform .2s ease-out}.emo-btn[aria-expanded="true"]{transform:scale(1.22)}
+/* lista dos emotes: uma faixa roxo-escura sobe do botão, na mesma vertical, com um círculo para cada emote (só o nome) */
+.emo-menu{position:absolute;left:calc(var(--sal) + 2.4rem);bottom:3.85rem;z-index:4;width:3.9rem;transform:translateX(-50%);transform-origin:50% 100%;display:flex;flex-direction:column-reverse;align-items:center;gap:.45rem;
+  padding:.5rem 0 .7rem;border-radius:2rem;background:linear-gradient(0deg,#2a0f5e,#3d1a86);box-shadow:0 .3rem 0 rgba(0,0,0,.25),0 .6rem 1.2rem rgba(0,10,40,.35);animation:emoUp .26s ease-out}
+.emo-menu button{width:3.2rem;height:3.2rem;border-radius:50%;display:grid;place-items:center;padding:.2rem;background:linear-gradient(180deg,#c48aff,#8a4ef0);box-shadow:0 .18rem 0 #1c0844;color:#fff;font-weight:900;font-size:.62rem;line-height:1.05;text-align:center;letter-spacing:.01em;text-shadow:0 1px 0 rgba(0,0,0,.25);animation:emoPop .3s ease-out backwards}
+.emo-menu button.big{font-size:1.05rem}
+.emo-menu button:active{transform:translateY(.12rem);box-shadow:0 .06rem 0 #1c0844}
+@keyframes emoUp{from{transform:translateX(-50%) scaleY(0);opacity:.4}to{transform:translateX(-50%) scaleY(1);opacity:1}}
+@keyframes emoPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.app.idle .emo-btn svg,.app.lite .emo-btn svg{animation:none}
 .hero-stage{position:absolute;left:50%;top:50%;width:var(--hw,100%);height:var(--hh,100%);transform:translate(-50%,-50%)}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%}
 .hero-stage .hero-frog{position:absolute;left:26%;top:10%;width:48%;height:80%}
@@ -158,6 +174,25 @@ svg{display:block}
 @keyframes miniBob{50%{transform:translateY(-4%) rotate(-3deg)}}
 /* mochila a jato: o sapo flutua com uns impulsos, a chama treme e solta fumaça */
 .hero-frog.fly,.hero-mini.fly{animation:none}
+/* emotes (Art.emote): six seven (patinhas da frente de sola para cima, alternando), equilíbrio na bola e ROAAR */
+.emo-sixseven .em-pl,.emo-sixseven .em-pr{transform-box:view-box;animation:paw67 .32s ease-in-out infinite alternate}
+.emo-sixseven .em-pl{transform-origin:35px 87px}.emo-sixseven .em-pr{transform-origin:65px 87px;animation-delay:-.32s}
+@keyframes paw67{from{transform:translate(-4px,-14px) scale(1,-1)}to{transform:translate(-4px,-27px) scale(1,-1)}}
+.emo-sixseven .em-pr{animation-name:paw67r}
+@keyframes paw67r{from{transform:translate(4px,-14px) scale(1,-1)}to{transform:translate(4px,-27px) scale(1,-1)}}
+.emo-sixseven .fbody{transform-box:view-box;transform-origin:50px 90px;animation:bob67 .64s ease-in-out infinite}
+@keyframes bob67{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.emo-bola .fbody{transform-box:view-box;transform-origin:50px 92px;animation:bal 1.5s ease-in-out infinite alternate}
+@keyframes bal{from{transform:translate(0,-35px) scale(.86) rotate(-8deg)}to{transform:translate(0,-35px) scale(.86) rotate(8deg)}}
+.emo-bola .em-ball{transform-box:view-box;transform-origin:50px 75px;animation:roll 1.5s ease-in-out infinite alternate}
+@keyframes roll{from{transform:translateX(3px) rotate(30deg)}to{transform:translateX(-3px) rotate(-30deg)}}
+.emo-roar .fbody{transform-box:view-box;transform-origin:50px 92px;animation:roar 2.4s ease-out infinite}
+@keyframes roar{0%{transform:scale(1)}12%{transform:scale(.94,1.04)}20%{transform:scale(1.1) rotate(-2deg)}24%{transform:scale(1.1) rotate(2deg)}28%{transform:scale(1.1) rotate(-2deg)}32%{transform:scale(1.1) rotate(2deg)}36%{transform:scale(1.1) rotate(-1.5deg)}40%{transform:scale(1.1) rotate(1.5deg)}44%,70%{transform:scale(1.08)}85%,100%{transform:scale(1)}}
+.emo-roar .em-roar{transform-box:view-box;transform-origin:80px 10px;animation:roarFx 2.4s ease-out infinite}
+@keyframes roarFx{0%,16%{opacity:0;transform:scale(.2)}24%{opacity:1;transform:scale(1.15)}30%,70%{opacity:1;transform:scale(1)}85%,100%{opacity:0;transform:scale(1)}}
+.emo-roar .em-roar .w2{animation:roarW 2.4s ease-out infinite}
+@keyframes roarW{0%,20%{opacity:0}26%,60%{opacity:1}75%,100%{opacity:0}}
+.emo .lids{display:none}
 .hero-stage{touch-action:none}
 .hero-zoom{position:absolute;inset:0;transition:transform .12s ease-out}
 .hero-art.zoomed{overflow:hidden;border-radius:1.2rem}      /* aproximado: o conjunto não passa por cima do título nem dos botões */
@@ -324,6 +359,16 @@ svg.fly .fshadow{transform-box:fill-box;transform-origin:50% 50%;transform:scale
 .rdots i{width:.55rem;height:.55rem;border-radius:50%;background:rgba(0,30,60,.2)}
 .rdots i.on{background:#2fbf3a}
 .tut-art svg{width:100%;height:100%}
+.witem.gray .pv{filter:grayscale(1);opacity:.55}.witem.gray b{font-size:.62rem;line-height:1.1}
+.witem .wplay{display:block;margin-top:.2rem;background:#2fbf3a;color:#fff;border-radius:999px;font-size:.7rem;font-weight:900;padding:.12rem .5rem;box-shadow:0 2px 0 #13701a}
+.pball{position:absolute;width:calc(var(--psz,15%) * 1.3);height:calc(var(--psz,15%) * 1.3);margin:calc(var(--psz,15%) * -.42) 0 0 calc(var(--psz,15%) * -.65);pointer-events:none;z-index:1}      /* um pouco abaixo do centro: aparece sob os pés do sapo em cima dela */
+.pball svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.pball .pbf{position:absolute;inset:0}
+/* dica do Interreps: holofote */
+.spotlight{position:absolute;inset:0;pointer-events:none;z-index:3}
+.spotlight .beam{position:absolute;width:15%;margin-left:-7.5%;transform-origin:50% 0;background:linear-gradient(180deg,rgba(255,250,210,.75),rgba(255,246,190,.28) 80%,rgba(255,246,190,0));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);filter:blur(.5px);animation:beam 1.6s ease-in-out infinite alternate}
+.spotlight .pool{position:absolute;width:20%;height:13%;transform:translate(-50%,-38%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,250,215,.85),rgba(255,240,170,.35) 60%,transparent);animation:beam 1.6s ease-in-out infinite alternate}
+.spotlight .lamp{position:absolute;width:11%;height:11%}.spotlight .lamp svg{width:100%;height:100%}
+@keyframes beam{from{opacity:.75}to{opacity:1}}
 .frog{position:absolute;width:var(--fsz,19%);height:var(--fsz,19%);margin:calc(var(--fsz,19%) * -.58) 0 0 calc(var(--fsz,19%) / -2);pointer-events:none;will-change:transform;z-index:2}
 .frog .fi{position:absolute;inset:0}
 .frog svg{width:100%;height:100%;overflow:visible}
@@ -666,6 +711,24 @@ canvas.bigbang{position:absolute;inset:0;width:100%;height:100%;z-index:400;poin
 .app.skin-esgoto{background:radial-gradient(40% 18% at 15% 92%, rgba(159,224,58,.45), transparent 70%),radial-gradient(35% 14% at 85% 70%, rgba(159,224,58,.35), transparent 70%),radial-gradient(30% 12% at 70% 20%, rgba(159,224,58,.25), transparent 70%),linear-gradient(180deg,#5d8a3a 0,#3f6a24 calc(var(--sat) + 6rem),#2c4e18 55%,#1a3010)}
 .app.skin-cemiterio{background:radial-gradient(60% 30% at 80% 8%, rgba(255,243,184,.25), transparent 70%),linear-gradient(180deg,#3a3456 0,#2c2840 calc(var(--sat) + 6rem),#1e1a2c 60%,#110e19)}
 .app.skin-amor{background:radial-gradient(70% 40% at 20% 85%, rgba(255,255,255,.25), transparent 70%),linear-gradient(180deg,#ffb3cf 0,#ff8ab4 calc(var(--sat) + 6rem),#ff6fa3 55%,#e8558d)}
+.app.skin-interreps1{background:radial-gradient(90% 70% at 50% 45%,transparent 45%,rgba(60,16,6,.45)),repeating-conic-gradient(from 0deg at 50% 45%,#c8352b 0 7.5deg,#f1ddb6 7.5deg 15deg)}
+.app.skin-interreps2{background:radial-gradient(90% 70% at 50% 45%,transparent 45%,rgba(12,16,50,.45)),repeating-conic-gradient(from 0deg at 50% 45%,#3247a0 0 7.5deg,#f4a98a 7.5deg 15deg)}
+.app.skin-interreps3{background:radial-gradient(90% 70% at 50% 45%,transparent 40%,rgba(0,0,0,.55)),repeating-conic-gradient(from 0deg at 50% 45%,#8e1b1e 0 7.5deg,#2a1414 7.5deg 15deg)}
+/* placa do Interreps: cartaz de circo (creme, moldura dupla vermelha, letra serifada) */
+.creg.circo .cbanner{background:#f3e3c3;border:4px double #a8241c;box-shadow:0 5px 0 #5a140e,0 8px 14px rgba(0,0,0,.35);color:#a8241c;border-radius:6px;padding:8px 26px 9px}
+.creg.circo .cbanner b{font-family:'Rockwell','Georgia','Times New Roman',serif;letter-spacing:.08em;text-transform:uppercase;text-shadow:1px 1px 0 #f9c96a,2px 2px 0 #5a140e}
+.creg.circo .cbanner em{color:#5a140e}
+.creg.circo .cbanner i{background:#5a140e}
+.creg.circo .cbanner::before,.creg.circo .cbanner::after{content:'★';position:absolute;top:50%;transform:translateY(-50%);font-size:13px;color:#a8241c}
+.creg.circo .cbanner::before{left:7px}.creg.circo .cbanner::after{right:7px}
+/* trapezista balançando no cenário do Interreps */
+.cdeco .swing{transform-box:fill-box;transform-origin:50% 0;animation:swing 2.6s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.cdeco .orbit{transform-box:view-box;animation:orbit 2.2s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.cdeco .flick{animation:flick .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes flick{to{transform:scale(1.06);opacity:.85}}
+.creg.zz .cdeco .swing,.creg.zz .cdeco .orbit,.creg.zz .cdeco .flick{animation:none}
 .app.skin-skatepark{background:radial-gradient(70% 40% at 80% 90%, rgba(255,106,19,.22), transparent 70%),linear-gradient(180deg,#4fd2ff 0,#a9b4c2 calc(var(--sat) + 6rem),#8a95a4 55%,#5f6a79)}
 .app.skin-festa::before{opacity:.07}
 .app.space-mode{background:radial-gradient(90% 50% at 80% 25%, rgba(155,108,255,.3), transparent 60%),radial-gradient(80% 50% at 0% 100%, rgba(111,208,255,.2), transparent 60%),linear-gradient(180deg,#4fd2ff 0,#3a5bc0 calc(var(--sat) + 2.5rem),#1d1450 calc(var(--sat) + 10rem),#05030f)}
@@ -725,6 +788,8 @@ canvas.bigbang{position:absolute;inset:0;width:100%;height:100%;z-index:400;poin
     <div class="hero">
       <h1 class="title" aria-label="Jumppo"><span>J</span><span>u</span><span>m</span><span>p</span><span>p</span><span>o</span></h1>
       <div class="hero-art" id="heroArt"></div>
+      <button class="emo-btn" id="btnEmote" type="button" aria-label="Emotes" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.6l10-2.2v11.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="6.6" cy="17.6" rx="3.2" ry="2.5" fill="currentColor"/><ellipse cx="16.6" cy="15.4" rx="3.2" ry="2.5" fill="currentColor"/><path d="M9 9l10-2.2" stroke="currentColor" stroke-width="2.2"/></svg></button>
+      <div class="emo-menu" id="emoMenu" role="menu" hidden></div>
     </div>
     <div class="cta"><button class="btn big round cards" id="btnPick" aria-label="Pegar uma carta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="5" width="11" height="15" rx="2" transform="rotate(-10 8 12)"/><rect x="9" y="3" width="11" height="15" rx="2" fill="#fff" fill-opacity=".6"/></svg></button><button class="btn big" id="btnCareer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="currentColor" fill-opacity=".25"/><path d="M17 5h3v2a4 4 0 0 1-3.6 4M7 5H4v2a4 4 0 0 0 3.6 4"/><path d="M12 14v3M8.5 20h7M9.5 17h5v3h-5z"/></svg>Modo carreira</button><button class="btn big round wardrobe" id="btnWardrobe" aria-label="Guarda-roupa"><span class="newdot" id="wardNew" hidden>!</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.5a2 2 0 1 1 2.6 1.9c-.4.1-.6.5-.6.9V9"/><path d="M12 9L2.8 15.6A1.4 1.4 0 0 0 3.6 18h16.8a1.4 1.4 0 0 0 .8-2.4z" fill="currentColor" fill-opacity=".2"/></svg></button></div>
@@ -966,7 +1031,7 @@ canvas.bigbang{position:absolute;inset:0;width:100%;height:100%;z-index:400;poin
 
 <script>
 'use strict';
-const BUILD = '2026-10-29.1713';
+const BUILD = '2026-11-26.1436';
 const LINK = 'jumppo.com.br';     // endereço do jogo nas mensagens do zap (sem https:// e sem barra final: o WhatsApp ainda reconhece o link)      // versão publicada: trocada pela data e hora a cada publicação (ver Update, no fim); 'dev' não confere
 /* =====================================================================
    JUMPPO (antes Froggo) — jogo de sapos saltadores (peg-solitaire), arquivo único e offline.
@@ -1056,7 +1121,7 @@ const BigGeo = (() => {
   const cache = { 3: Geo };
   /* Tabuleiros com formato (pântanos depois do Espaço): máscara das casas principais, de cima para baixo. As casas do meio
      entram onde os 4 cantos do quadradinho existem; as linhas são as mesmas regras da grade, cortadas onde falta casa.
-     cruzP: cruz fininha (11 casas) · cruz: cruz de cemitério (29) · coracao: coração (22). */
+     cruzP: cruz fininha (11 casas) · cruz: cruz de cemitério (29) · coracao: coração (22) */
   const SHAPES = {
     cruzP: ['.X.', 'XXX', 'XXX', '.X.', '.X.'],
     cruz: ['.XXX.', 'XXXXX', 'XXXXX', '.XXX.', '.XXX.'],
@@ -1122,16 +1187,26 @@ const BigGeo = (() => {
 // Bits por aritmética (não por >>): o 5×5 tem 41 casas, além dos 32 bits dos operadores binários.
 const P2 = Array.from({ length: 53 }, (_, i) => 2 ** i);
 const geoOf = s => s.n ? BigGeo(s.n) : Geo;      // estados do 3×3 não levam n
+/* Interreps: casas com bola de equilíbrio (s.b, bits das bolas em pé). A bola cai quando a casa fica vazia (o sapo pula dela ou o
+   verde em cima é comido) e a casa some de vez (s.x, bits das casas caídas): ninguém pousa mais nela. */
 const Rules = {
   isGreen: (s, i) => Math.floor(s.g / P2[i]) % 2 === 1,
+  hasBall: (s, i) => !!s.b && Math.floor(s.b / P2[i]) % 2 === 1,
+  fallen: (s, i) => !!s.x && Math.floor(s.x / P2[i]) % 2 === 1,
   occupied(s, i) { return this.isGreen(s, i) || s.r === i; },
-  legal(s, j) { return this.occupied(s, j.from) && this.isGreen(s, j.over) && !this.occupied(s, j.to); },
+  legal(s, j) { return this.occupied(s, j.from) && this.isGreen(s, j.over) && !this.occupied(s, j.to) && !this.fallen(s, j.to); },
   legalMoves(s) { return geoOf(s).JUMPS.filter(j => this.legal(s, j)); },
   findMove(s, from, to) { return (geoOf(s).FROM[from] || []).find(j => j.to === to && this.legal(s, j)) || null; },
   apply(s, j) {
     let g = s.g - P2[j.over], r = s.r;
     if (j.from === r) r = j.to; else g = g - P2[j.from] + P2[j.to];
-    return s.n ? { g, r, n: s.n } : { g, r };
+    const out = s.n ? { g, r, n: s.n } : { g, r };
+    if (s.b != null) {      // casas que ficaram vazias e tinham bola: a bola cai
+      let b = s.b, x = s.x || 0;
+      for (const i of [j.from, j.over]) if (this.hasBall(s, i)) { b -= P2[i]; x += P2[i]; }
+      out.b = b; out.x = x;
+    }
+    return out;
   },
   greens(s) { let c = 0; const N = geoOf(s).N; for (let i = 0; i < N; i++) if (this.isGreen(s, i)) c++; return c; },
   isWin(s) { return s.g === 0; },
@@ -1349,7 +1424,7 @@ const Art = {
      (31,26)/(69,26), corpo em (50,66), pés em y≈86 — para todos os apetrechos servirem em todos. */
   creature(kind, opts = {}) {
     const o = opts.outfit || {};
-    const L = Outfit.layers(o, !!opts.red);
+    const L = Outfit.layers(o, !!opts.red, opts.emote === 'sixseven');
     const g = (id, a, b, c) => `<radialGradient id="${id}" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
     const eyes = (iris = '#0d1b26', lid = null, ring = null) => `${ring ? `<circle cx="31" cy="27" r="14" fill="${ring}"/><circle cx="69" cy="27" r="14" fill="${ring}"/>` : ''}
   <circle cx="31" cy="26" r="11" fill="url(#eyeW)"/><circle cx="69" cy="26" r="11" fill="url(#eyeW)"/>
@@ -1679,11 +1754,85 @@ ${shine}`;
   <path d="M42 50 Q50 56 58 50" stroke="#6a4420" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M47.4 53 Q47.4 60 51 60 Q54.6 60 54 53 Z" fill="#ff7a8a" stroke="#c94a5a" stroke-width=".8"/>${shine}`;
         feet = '<g fill="#e09a44" stroke="#b06a24" stroke-width=".8"><ellipse cx="36" cy="88" rx="7" ry="4.2"/><ellipse cx="64" cy="88" rx="7" ry="4.2"/></g><path d="M33.6 89 v2.2 M36 89.6 v2.2 M38.4 89 v2.2 M61.6 89 v2.2 M64 89.6 v2.2 M66.4 89 v2.2" stroke="#b06a24" stroke-width="1" stroke-linecap="round"/>';
       },
+      elefante() {      // Tromba, o elefante de circo (chega com o Interreps): cinza, orelhonas, tromba curvada para o lado; no figurino de circo, testeira
+        // vermelha com borda dourada descendo entre os olhos (pedra verde-água e pluma no alto da cabeça) e gola de babados vermelha e dourada no pescoço
+        defs = g('elB', '#c6cad3', '#9ca2ad', '#6a707c');
+        back = '<path d="M76 78 Q90 76 92 64" stroke="#8a909c" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M92 64 l-2 -5 l3 2 l1 -5 l1.6 5 z" fill="#4a4e58"/>';
+        const ears = `<path d="M24 26 Q2 22 3 44 Q4 62 22 58 Q28 50 28 40 Z M76 26 Q98 22 97 44 Q96 62 78 58 Q72 50 72 40 Z" fill="url(#elB)" stroke="#5e646e" stroke-width=".9"/>
+  <path d="M22 31 Q8 30 9 44 Q10 55 21 53 Q24 46 24 39 Z M78 31 Q92 30 91 44 Q90 55 79 53 Q76 46 76 39 Z" fill="#e6a9b4" opacity=".75"/>`;
+        let ruff = ''; for (let i = 0; i < 7; i++) { const x = 29 + i * 7; ruff += `<path d="M${x - 4.4} 57 Q${x} 72 ${x + 4.4} 57 Z" fill="${i % 2 ? '#f2b52a' : '#c8352b'}" stroke="#8e1b1e" stroke-width=".6" stroke-linejoin="round"/>`; }
+        body = `${ears}<ellipse cx="22" cy="81" rx="11" ry="8" fill="url(#elB)"/><ellipse cx="78" cy="81" rx="11" ry="8" fill="url(#elB)"/>
+  <ellipse cx="50" cy="69" rx="26" ry="20" fill="url(#elB)"/><ellipse cx="50" cy="74" rx="14" ry="11" fill="#b9bec8" opacity=".6"/>
+  <path d="M37 74 V87 M63 74 V87" stroke="#9ca2ad" stroke-width="11" stroke-linecap="round"/>
+  ${ruff}<ellipse cx="50" cy="38" rx="28" ry="23" fill="url(#elB)"/>
+  <path d="M50 15.6 L56.4 22 L50 36 L43.6 22 Z" fill="#c8352b" stroke="#f2b52a" stroke-width="1.4" stroke-linejoin="round"/><circle cx="50" cy="23.4" r="2.4" fill="#2fb3a8" stroke="#f2b52a" stroke-width=".7"/>
+  <path d="M50 15.6 Q48 14.6 47.6 16.2 M50 15.6 Q52 14.6 52.4 16.2" stroke="#f2b52a" stroke-width=".8" fill="none"/>
+  ${o.head ? '' : '<path d="M50 16 Q45 7 50 0 Q52 6 55.6 9 Q53.6 13.6 50 16 Z" fill="#c8352b" stroke="#8e1b1e" stroke-width=".6"/><path d="M50 15 Q48.4 8 50.6 2" stroke="#f2b52a" stroke-width=".9" fill="none"/>'}`;      // a pluma sai quando ele usa algo na cabeça
+        face = `${eyes('#2a2a34')}<path d="M40.6 55.6 Q44.6 61 50 59.6" stroke="#3a3e48" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M50 35 Q49 50 53 57 Q58 64 65 58 Q67 55 65 53" stroke="#a3a9b4" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M50 35 Q49 50 53 57 Q58 64 65 58 Q67 55 65 53" stroke="#5e646e" stroke-width="9.8" fill="none" stroke-linecap="round" opacity=".25"/>
+  <path d="M50 35 Q49 50 53 57 Q58 64 65 58 Q67 55 65 53" stroke="#a9afba" stroke-width="8.2" fill="none" stroke-linecap="round"/><path d="M48 42 h4 M48.4 47 h4 M50 52 h4" stroke="#7c828e" stroke-width=".8" stroke-linecap="round"/>
+  <path d="M41 50 Q40 55 43 57 M59 50 Q61 53 60 55" stroke="#f6f2e6" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="25" cy="42" rx="4.6" ry="2.6" fill="#ff9ab0" opacity=".35"/><ellipse cx="75" cy="42" rx="4.6" ry="2.6" fill="#ff9ab0" opacity=".35"/>${shine}`;
+        feet = '<g fill="#a3a9b4" stroke="#5e646e" stroke-width=".8"><ellipse cx="37" cy="88" rx="7.6" ry="4.4"/><ellipse cx="63" cy="88" rx="7.6" ry="4.4"/></g><g fill="#f6f2e6"><circle cx="34" cy="89.4" r="1.2"/><circle cx="37" cy="90" r="1.2"/><circle cx="40" cy="89.4" r="1.2"/><circle cx="60" cy="89.4" r="1.2"/><circle cx="63" cy="90" r="1.2"/><circle cx="66" cy="89.4" r="1.2"/></g>';
+      },
+      leao() {      // Kingo, o leão (prêmio de quem completa o Interreps): juba enorme e espetada, sobrancelhas franzidas, olhar estreito de bravo, rosnado com presas
+        defs = g('lnB', '#ffdc8e', '#f2b04a', '#c47a24') + g('lnM', '#c8641e', '#8e3a0e', '#5a2006');
+        back = '<path d="M74 84 Q94 84 93 66" stroke="#e8a440" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M93 66 q-5 -4 -2 -9 q2 3 5 2 q2 4 -3 7 z" fill="#6a2a08"/>';
+        let mane = '', mane2 = '';
+        for (let i = 0; i < 18; i++) { const a0 = i / 18 * 2 * Math.PI, a1 = (i + .5) / 18 * 2 * Math.PI, a2 = (i + 1) / 18 * 2 * Math.PI, p = (a, r) => `${(50 + r * Math.cos(a)).toFixed(1)} ${(38 + r * .92 * Math.sin(a)).toFixed(1)}`;
+          mane += `${i ? ' L' : 'M'}${p(a0, 36)} L${p(a1, 52)}`; mane2 += `${i ? ' L' : 'M'}${p(a0 + .17, 30)} L${p(a1 + .17, 42)}`; }
+        body = `<path d="${mane}Z" fill="url(#lnM)" stroke="#4a1804" stroke-width="1" stroke-linejoin="round"/><path d="${mane2}Z" fill="#b8561a" opacity=".9"/>
+  <ellipse cx="22" cy="81" rx="11" ry="8" fill="url(#lnB)"/><ellipse cx="78" cy="81" rx="11" ry="8" fill="url(#lnB)"/>
+  <ellipse cx="50" cy="70" rx="25" ry="20" fill="url(#lnB)"/><ellipse cx="50" cy="75" rx="13" ry="11" fill="#ffe8b8" opacity=".8"/>
+  <circle cx="28" cy="17" r="7" fill="url(#lnB)" stroke="#8e3a0e" stroke-width=".8"/><circle cx="72" cy="17" r="7" fill="url(#lnB)" stroke="#8e3a0e" stroke-width=".8"/><circle cx="28" cy="17.6" r="3.6" fill="#a8521a"/><circle cx="72" cy="17.6" r="3.6" fill="#a8521a"/>
+  <ellipse cx="50" cy="39" rx="27" ry="24" fill="url(#lnB)"/>`;
+        const eye = (x, d) => `<ellipse cx="${x}" cy="27" rx="10" ry="9" fill="#fff"/><circle cx="${x + d}" cy="28.4" r="5.8" fill="#e8a020"/><circle cx="${x + d}" cy="28.4" r="3.2" fill="#1a0a04"/><circle cx="${x + d + 2}" cy="26" r="1.6" fill="#fff"/>`;
+        face = `${eye(31, 1.6)}${eye(69, -1.6)}
+  <path d="M19 15 L44 25 L44 19 Q30 12 19 15 Z M81 15 L56 25 L56 19 Q70 12 81 15 Z" fill="#f0ac48"/>
+  <path d="M17.6 15.4 L44.6 24.6 L43.6 28.2 L18 19.6 Z M82.4 15.4 L55.4 24.6 L56.4 28.2 L82 19.6 Z" fill="#5a2006"/>
+  <path d="M46 31 Q50 28 54 31 M44.6 34.4 Q50 31.4 55.4 34.4" stroke="#a8521a" stroke-width="1" fill="none" opacity=".8"/>
+  <ellipse cx="43.4" cy="48" rx="8.4" ry="6.4" fill="#fff0cc"/><ellipse cx="56.6" cy="48" rx="8.4" ry="6.4" fill="#fff0cc"/>
+  <path d="M44.6 40 Q50 37.6 55.4 40 Q54.6 44.6 50 46 Q45.4 44.6 44.6 40 Z" fill="#4a1a0e"/><circle cx="48.4" cy="40.4" r="1" fill="#fff" opacity=".6"/>
+  <g fill="#8a5a2a"><circle cx="40" cy="47" r=".7"/><circle cx="43" cy="49.6" r=".7"/><circle cx="40.6" cy="51" r=".7"/><circle cx="60" cy="47" r=".7"/><circle cx="57" cy="49.6" r=".7"/><circle cx="59.4" cy="51" r=".7"/></g>
+  <path d="M39 54 Q50 52 61 54 Q58.6 63.4 50 64 Q41.4 63.4 39 54 Z" fill="#7a1a10" stroke="#4a1006" stroke-width=".9"/><path d="M42 54.6 L43.6 59.6 L45.4 54.2 Z M58 54.6 L56.4 59.6 L54.6 54.2 Z" fill="#fff"/><path d="M44 61.4 Q50 59 56 61.4 Q50 63.4 44 61.4 Z" fill="#e8607a"/>
+  <path d="M36 44 L20 41 M36 47.4 L21 48.4 M64 44 L80 41 M64 47.4 L79 48.4" stroke="#fff6e0" stroke-width=".7" opacity=".9"/>${shine}`;
+        feet = '<g fill="url(#lnB)" stroke="#a8641e" stroke-width=".8"><ellipse cx="36" cy="88" rx="8.4" ry="4.8"/><ellipse cx="64" cy="88" rx="8.4" ry="4.8"/></g><path d="M32.4 89.6 l-.6 2 M36 90.4 v2 M39.6 89.6 l.6 2 M60.4 89.6 l-.6 2 M64 90.4 v2 M67.6 89.6 l.6 2" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>';
+      },
     };
     K[kind]();
     const cls = [opts.cls, opts.outfit && Outfit.flies(opts.outfit) ? 'fly' : ''].filter(Boolean).join(' ');
     return uniqIds(`<svg viewBox="0 0 100 100" overflow="visible" aria-hidden="true"${cls ? ` class="${cls}"` : ''}${opts.attrs ? ' ' + opts.attrs : ''}><defs>${defs}</defs><ellipse class="fshadow" cx="50" cy="92" rx="31" ry="6" fill="rgba(0,20,50,.3)"/>
-<g class="fbody">${L.back}${back}${body}${L.head}${face}${L.under}${L.shoes ? '' : feet}${L.front}${L.eyes}${L.hand}${L.top}</g></svg>`);
+<g class="fbody">${L.back}${back}${body}${L.head}${face}${L.under}${Art.paws((L.shoes ? '' : feet) + L.feet, opts.emote)}${L.front}${L.eyes}${L.hand}${L.top}</g></svg>`);
+  },
+  /* Patinhas da frente (as que apoiam no chão): no emote Six Seven cada uma vai num grupo próprio (recortado na metade do corpo),
+     para virar de sola para cima e subir e descer alternadas; sem emote, ficam como estão. */
+  paws(p, emote) {
+    if (emote !== 'sixseven') return p;
+    return `<defs><clipPath id="emPL"><rect x="-30" y="-30" width="80" height="160"/></clipPath><clipPath id="emPR"><rect x="50" y="-30" width="80" height="160"/></clipPath></defs>
+<g class="em-pl"><g clip-path="url(#emPL)">${p}</g></g><g class="em-pr"><g clip-path="url(#emPR)">${p}</g></g>`;
+  },
+  /* Emote num personagem: desenha com as patinhas separadas (Six Seven), marca o svg com a classe da animação e acrescenta as peças
+     de fora do molde. sixseven: patinhas da frente viradas para cima subindo e descendo alternadas, corpo balançando;
+     bola: bola de equilíbrio do circo embaixo, o personagem em cima se equilibrando enquanto ela rola;
+     roar: o personagem cresce e treme com um balão "ROAAR!" e ondas de som (o Kingo abre a bocarra). */
+  withEmote(color, opts, id) { return Art.emote(Art.frog(color, { ...opts, emote: id }), id); },
+  emote(svg, id) {
+    if (!id || !svg) return svg;
+    const tag = svg.match(/^<svg[^>]*>/)[0], cls = 'emo emo-' + id;
+    let out = svg.replace(tag, /class="/.test(tag) ? tag.replace('class="', `class="${cls} `) : tag.replace('<svg', `<svg class="${cls}"`));
+    if (id === 'bola') {
+      let band = ''; for (let i = 0; i < 7; i++) band += `<path d="M${36 + i * 4.6} 73 l2.3 -2.6 2.3 2.6 -2.3 2.6z" fill="${i % 2 ? '#2fb3a8' : '#fff6d0'}"/>`;
+      const ball = `<g class="em-ball"><circle cx="50" cy="75" r="18" fill="#f2b52a" stroke="#8a5a00" stroke-width="1.1"/><path d="M32.4 70.6 Q50 64 67.6 70.6 V77 Q50 70.6 32.4 77 Z" fill="#c8352b"/>${band}
+<path d="M35 85 Q50 91 65 85" stroke="#c8352b" stroke-width="1.6" fill="none"/><path d="M38 62 Q43 58.4 50 58" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/></g>`;
+      out = out.replace('<g class="fbody"', ball + '<g class="fbody"');
+    } else if (id === 'roar') {
+      const burst = 'M0 -13 L4 -7 L11 -10 L9 -3 L16 0 L9 3 L11 10 L4 7 L0 13 L-4 7 L-11 10 L-9 3 L-16 0 L-9 -3 L-11 -10 L-4 -7 Z';
+      const fx = `<g class="em-roar"><g transform="translate(80 6) rotate(-10)"><path d="${burst}" transform="scale(1.9 1.25)" fill="#ffd23f" stroke="#8e1b1e" stroke-width=".9"/>
+<text y="3.6" text-anchor="middle" font-size="10" font-weight="900" font-family="Impact,'Arial Black',sans-serif" fill="#c8352b" stroke="#5a140e" stroke-width=".4">ROAAR!</text></g>
+<g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".9"><path class="w1" d="M72 46 Q78 52 72 58"/><path class="w2" d="M78 42 Q87 52 78 62"/><path class="w1" d="M28 46 Q22 52 28 58"/><path class="w2" d="M22 42 Q13 52 22 62"/></g></g>`;
+      out = out.slice(0, out.lastIndexOf('</svg>')) + fx + '</svg>';
+    }
+    return out;
   },
   frog(color, opts = {}) {
     if (opts.char && opts.char !== 'sapo') return Art.creature(opts.char, { ...opts, red: color === 'red' });     // personagem escolhido no guarda-roupa (red: no lugar do vermelho, para o lado do cata-ovo)
@@ -1692,7 +1841,7 @@ ${shine}`;
     const line = red ? '#5c0808' : '#0f3d12';
     const d = opts.delay || 0;
     // apetrechos do guarda-roupa (o sapo do jogador é o verde)
-    const L = opts.outfit ? Outfit.layers(opts.outfit, red) : { back: '', head: '', under: '', front: '', eyes: '', hand: '', top: '' };
+    const L = opts.outfit ? Outfit.layers(opts.outfit, red, opts.emote === 'sixseven') : { back: '', head: '', under: '', front: '', eyes: '', hand: '', top: '', feet: '' };
     // pintinhas: marca o vermelho também para quem não distingue as cores
     const spots = red ? '<g fill="#7a0a0a" opacity=".42"><circle cx="50" cy="31" r="2.6"/><circle cx="43.5" cy="35.5" r="1.7"/><circle cx="56.5" cy="35.5" r="1.7"/></g>' : '';
     const cls = [opts.cls, opts.outfit && Outfit.flies(opts.outfit) ? 'fly' : ''].filter(Boolean).join(' ');   // fly: flutuando (mochila a jato, foguete)
@@ -1714,9 +1863,9 @@ ${opts.sad ? `<path d="M37 57 Q50 47.5 63 57" stroke="${line}" stroke-width="2.8
 <circle cx="45" cy="40" r="1.3" fill="${line}" opacity=".6"/><circle cx="55" cy="40" r="1.3" fill="${line}" opacity=".6"/>
 <ellipse cx="37" cy="36" rx="11" ry="4.5" fill="#fff" opacity=".38" transform="rotate(-14 37 36)"/>
 <ellipse cx="27" cy="21" rx="4" ry="2.2" fill="#fff" opacity=".35" transform="rotate(-25 27 21)"/>
-${L.under}<g fill="url(#${D})"><ellipse cx="33" cy="86" rx="9.5" ry="5.2"/><ellipse cx="67" cy="86" rx="9.5" ry="5.2"/>
+${L.under}${Art.paws(`<g fill="url(#${D})"><ellipse cx="33" cy="86" rx="9.5" ry="5.2"/><ellipse cx="67" cy="86" rx="9.5" ry="5.2"/>
 ${L.shoes ? '' : '<circle cx="25.5" cy="88.5" r="2.6"/><circle cx="31" cy="90.5" r="2.6"/><circle cx="37" cy="90.5" r="2.6"/>'}
-${L.shoes ? '' : '<circle cx="63" cy="90.5" r="2.6"/><circle cx="69" cy="90.5" r="2.6"/><circle cx="74.5" cy="88.5" r="2.6"/>'}</g>
+${L.shoes ? '' : '<circle cx="63" cy="90.5" r="2.6"/><circle cx="69" cy="90.5" r="2.6"/><circle cx="74.5" cy="88.5" r="2.6"/>'}</g>${L.feet}`, opts.emote)}
 ${L.front}${L.eyes}${L.hand}${L.top}</g></svg>`);
   },
   // Sapinho simplificado para o mini-tabuleiro e a legenda (coordenadas absolutas)
@@ -1759,6 +1908,7 @@ ${detail ? `<g stroke="#0b4a44" stroke-opacity=".35" stroke-width=".3" stroke-li
   // desenho grande e clarinho no fundo dos tabuleiros com formato: no Cemitério, cruz nas fases finas e caveira nas largas; coração no Amor
   // desenho grande e clarinho no fundo dos tabuleiros com formato: no Cemitério, cruz nas fases finas e caveira nas largas
   boardMark(theme, kind, G, s) {
+    if (/^interreps/.test(theme)) return Art.circus(theme);
     if (theme !== 'cemiterio') return '';
     const main = G.CELLS.map((c, i) => c[0] % 2 || c[1] % 2 ? null : [G.PX[i], G.PY[i]]).filter(Boolean);
     if (kind === 'cruz') {      // a cruz do próprio tabuleiro, com as casas emendadas numa peça só, um pouco para dentro da moldura
@@ -1774,6 +1924,14 @@ ${detail ? `<g stroke="#0b4a44" stroke-opacity=".35" stroke-width=".3" stroke-li
 <rect x="${(cx - jw / 2).toFixed(2)}" y="${(jawY - 4).toFixed(2)}" width="${jw.toFixed(2)}" height="${(y1 - jawY + 4).toFixed(2)}" rx="${(W * .08).toFixed(2)}"/></g>
 <g fill="#2a2440" opacity=".6"><rect x="${(cx - W * .25 - e / 2).toFixed(2)}" y="${(ey - eh / 2).toFixed(2)}" width="${e.toFixed(2)}" height="${eh.toFixed(2)}" rx="${(e * .32).toFixed(2)}"/><rect x="${(cx + W * .25 - e / 2).toFixed(2)}" y="${(ey - eh / 2).toFixed(2)}" width="${e.toFixed(2)}" height="${eh.toFixed(2)}" rx="${(e * .32).toFixed(2)}"/>
 <path d="M${cx} ${(ey + eh * .8).toFixed(2)} L${(cx - n).toFixed(2)} ${(ey + eh * 1.7).toFixed(2)} H${(cx + n).toFixed(2)} Z"/>${teeth}</g>`;
+  },
+  // fundo do tabuleiro do Interreps: raios de sol de cartaz de circo no tom do trecho; no 5×5 (frame) também a moldura dupla com estrelas nos cantos
+  circus(theme, frame) {
+    const [a, b, ln] = { interreps1: ['#c8352b', '#f1ddb6', '#7a1c14'], interreps2: ['#3247a0', '#f4a98a', '#1c2766'], interreps3: ['#8e1b1e', '#3a1616', '#e8c98a'] }[theme] || ['#c8352b', '#f1ddb6', '#7a1c14'];
+    let rays = ''; for (let i = 0; i < 24; i++) { const t0 = i * 15 * Math.PI / 180, t1 = t0 + 7.5 * Math.PI / 180; rays += `M50 49 L${(50 + 90 * Math.cos(t0)).toFixed(1)} ${(49 + 90 * Math.sin(t0)).toFixed(1)} L${(50 + 90 * Math.cos(t1)).toFixed(1)} ${(49 + 90 * Math.sin(t1)).toFixed(1)} Z `; }
+    const star = (x, y) => `<path transform="translate(${x} ${y}) scale(.8)" d="M0 -4 l1.2 2.5 2.6 .4 -1.9 1.8 .5 2.6 -2.4 -1.3 -2.4 1.3 .5 -2.6 -1.9 -1.8 2.6 -.4z" fill="${ln}"/>`;
+    return `<rect x="0" y="0" width="100" height="100" fill="${b}" opacity=".55"/><path d="${rays}" fill="${a}" opacity=".5"/><circle cx="50" cy="49" r="60" fill="url(#bdShine)" opacity=".25"/>
+${frame ? `<g fill="none" stroke="${ln}" opacity=".75"><rect x="4.4" y="4.4" width="91.2" height="89.2" rx="5" stroke-width=".9"/><rect x="6.4" y="6.4" width="87.2" height="85.2" rx="4" stroke-width=".4"/></g>${star(9.6, 9.6)}${star(90.4, 9.6)}${star(9.6, 88.4)}${star(90.4, 88.4)}` : ''}`;
   },
   boardLines(stroke, w, hl, G = Geo) {
     let s = '';
@@ -1814,7 +1972,8 @@ ${dim ? '' : `<path d="M${x - r * .32} ${y - r * .42} q${r * .12} -${r * .14} ${
       avancado: ['#d39a78', '#9a5a3c', '#6a3420', '#ffe6d6'], expert: ['#86753a', '#3d3416', '#221c08', '#e3d394'],
       montemor: ['#a8d870', '#5f9a35', '#3a6a1c', '#efffd0'], praia: ['#ffe2a0', '#e2b45e', '#9a742a', '#fff7dc'], nebuloso: ['#e3ebf8', '#a7b6d6', '#6b7ba0', '#ffffff'],
       carnaval: ['#ff8fd0', '#c23f98', '#73185e', '#ffe0f4'], festa: ['#8268ff', '#3d24a8', '#1f1260', '#ddd2ff'], skatepark: ['#cfd6df', '#8e99a8', '#525c6b', '#f4f6f9'],
-      cemiterio: ['#7d76a0', '#3e3858', '#221e33', '#e0dcff'], esgoto: ['#5f8a3c', '#2e5220', '#1a3010', '#c6f07a'], amor: ['#ffc2da', '#ff6fa3', '#b81f55', '#fff0f6'] }[theme];
+      cemiterio: ['#7d76a0', '#3e3858', '#221e33', '#e0dcff'], esgoto: ['#5f8a3c', '#2e5220', '#1a3010', '#c6f07a'], amor: ['#ffc2da', '#ff6fa3', '#b81f55', '#fff0f6'],
+      interreps1: ['#f6e3bd', '#ecd09c', '#7a1c14', '#fff4dc'], interreps2: ['#f9cdb6', '#f0a684', '#1c2766', '#fff0e6'], interreps3: ['#5e1c1c', '#2e0e0e', '#0a0404', '#e8c98a'] }[theme];
     if (SK && G.shape) {      // tabuleiro com formato: a moldura acompanha a cruz / o coração, em vez do quadrado
       const s = 156 / G.L, geo = G.shape === 'coracao'
         ? '<path d="M50 99.4 C38 90 1.4 67 .8 40 C.2 17 12 .8 30 .8 C40 .8 47 6 50 12 C53 6 60 .8 70 .8 C88 .8 99.8 17 99.2 40 C98.6 67 62 90 50 99.4 Z"/>'
@@ -1829,7 +1988,7 @@ ${dim ? '' : `<path d="M${x - r * .32} ${y - r * .42} q${r * .12} -${r * .14} ${
 <rect x=".8" y="2.6" width="98.4" height="96.8" rx="11" fill="${SK[2]}"/>
 <rect x=".8" y=".8" width="98.4" height="96" rx="11" fill="url(#bdSkin)" stroke="${SK[3]}" stroke-opacity=".7" stroke-width=".6"/>
 <rect x=".8" y=".8" width="98.4" height="96" rx="11" fill="url(#bdShine)" opacity="${theme === 'expert' || theme === 'avancado' ? .45 : 1}"/>
-${theme === 'esgoto' ? Art.goo() : ''}<g stroke-dasharray="1.4 1.4">${Art.boardLines(theme === 'daily' ? 'rgba(150,90,10,.28)' : 'rgba(240,255,240,.24)', .6, false, G)}</g>${pads}</svg>`;
+${theme === 'esgoto' ? Art.goo() : /^interreps/.test(theme) ? Art.circus(theme, true) : ''}<g stroke-dasharray="1.4 1.4">${Art.boardLines(theme === 'daily' ? 'rgba(150,90,10,.28)' : 'rgba(240,255,240,.24)', .6, false, G)}</g>${pads}</svg>`;
     return `<svg class="bsvg" viewBox="0 0 100 100" aria-hidden="true">
 <rect x=".8" y="2.6" width="98.4" height="96.8" rx="11" fill="#053d78"/>
 <rect x=".8" y=".8" width="98.4" height="96" rx="11" fill="url(#bdTop)" stroke="#a8ecff" stroke-opacity=".7" stroke-width=".6"/>
@@ -1949,8 +2108,13 @@ ${tempo ? `<text x="112.5" y="82" text-anchor="middle" font-family="Arial, Helve
       cataras: { rm: ['<path d="M42 49 Q50 55 58 49"', '<path d="M47 52 Q47 60 51 60'], m: [50, 51, 18, '#0a0a0c'] },
       chanel: { sub: [['M50 43.4 V45.4 M50 45.4 Q47 48.6 44 46.6 M50 45.4 Q53 48.6 56 46.6', 'M50 43.4 V45.4']], m: [50, 49, 12, '#24272e'] },
       bud: { sub: [['M50 58 V59.4 M45.6 59.4 Q50 62.4 54.4 59.4', 'M50 58 V59.4']], m: [50, 60, 11, '#2a2024'] },
-      perigoso: { rm: ['<path d="M42 50 Q50 56 58 50"', '<path d="M47.4 53 Q47.4 60 51 60'], m: [50, 52, 18, '#6a4420'] }
+      perigoso: { rm: ['<path d="M42 50 Q50 56 58 50"', '<path d="M47.4 53 Q47.4 60 51 60'], m: [50, 52, 18, '#6a4420'] },
+      // Kingo: a cara de bravo (pálpebra apertada e sobrancelha em V) sai; na alegria a sobrancelha fica reta, no choro entra a triste (em pico) do cartão
+      leao: { keep: true, mood: { joy: [['<path d="M17.6 15.4 L44.6 24.6 L43.6 28.2 L18 19.6 Z M82.4 15.4 L55.4 24.6 L56.4 28.2 L82 19.6 Z"', '<path d="M19 12.4 H43 L42.6 16 H19.4 Z M57 12.4 H81 L80.6 16 H57.4 Z"'], ['<path d="M19 15 L44 25 L44 19 Q30 12 19 15 Z M81 15 L56 25 L56 19 Q70 12 81 15 Z" fill="#f0ac48"/>', '']],
+        cry: [['<path d="M17.6 15.4 L44.6 24.6 L43.6 28.2 L18 19.6 Z M82.4 15.4 L55.4 24.6 L56.4 28.2 L82 19.6 Z" fill="#5a2006"/>', ''], ['<path d="M19 15 L44 25 L44 19 Q30 12 19 15 Z M81 15 L56 25 L56 19 Q70 12 81 15 Z" fill="#f0ac48"/>', '']] }, rm: ['<path d="M39 54 Q50 52 61 54', '<path d="M42 54.6 L43.6 59.6', '<path d="M44 61.4 Q50 59 56 61.4'], m: [50, 56, 18, '#4a1006'] },
+      elefante: { rm: ['<path d="M40.6 55.6 Q44.6 61 50 59.6"'], m: [43, 58.6, 11, '#3a3e48'] }
     }[char];
+    if (F && mood && F.mood && F.mood[mood]) for (const [a, b] of F.mood[mood]) svg = svg.split(a).join(b);      // troca de sobrancelha/pálpebra conforme a cara
     if (!F || !mood || (mood === 'joy' && F.keep)) return svg;
     for (const [a, b] of F.sub || []) svg = svg.split(a).join(b);
     for (const a of F.rm || []) { const i = svg.indexOf(a); if (i >= 0) svg = svg.slice(0, i) + svg.slice(svg.indexOf('/>', i) + 2); }
@@ -2636,12 +2800,19 @@ ${zig}<path d="${band}" fill="${W}" stroke="${WD}" stroke-width="1"/>
     { id: 'jare', name: 'Jaré', at: 'expert' }, { id: 'baurets', name: 'Baurets', at: 'espaco', kit: ['capacete'] },
     { id: 'kiwi', name: 'Kiwi', gift: true, kit: ['kiwifruta'] },
     { id: 'conde', name: 'Conde', at: 'cemiterio' }, { id: 'cataras', name: 'Charles', at: 'amor', kit: ['churros'] }, { id: 'tcharina', name: 'Cat', fase: 120, kit: ['livro'] }, { id: 'djanho', name: 'Djanho', fase: 125 },
-    { id: 'gata', name: 'Marcelina', gift: true }, { id: 'chanel', name: 'Chanel', gift: true }, { id: 'bud', name: 'Bud', gift: true }, { id: 'perigoso', name: 'Perigoso', gift: true }];   // Kiwi, Marcelina (gata preta), Chanel (gata cinza), Bud (pastor de Shetland tricolor) e Perigoso (salsicha de pelo longo dourado): presentes do desafio do dia, em rodízio (ver Daily, GIFTS); Cat (id tcharina, era a morsa Tcharina): 1ª fase do Amor; Charles (id cataras) chega com o Amor; Djanho: 6º mapa do Amor      // gift: presente do desafio do dia (ver Daily, GIFTS); fase: chega ao passar essa fase (índice), não ao abrir o pântano
+    { id: 'gata', name: 'Marcelina', gift: true }, { id: 'chanel', name: 'Chanel', gift: true }, { id: 'bud', name: 'Bud', gift: true }, { id: 'perigoso', name: 'Perigoso', gift: true },
+    { id: 'elefante', name: 'Tromba', at: 'interreps' }, { id: 'leao', name: 'Kingo', fase: 139 }];      // Kingo, o leão: prêmio de quem completa o Interreps (com o emote ROAAR)      // Tromba, o elefante de circo, chega ao abrir o Interreps   // Kiwi, Marcelina (gata preta), Chanel (gata cinza), Bud (pastor de Shetland tricolor) e Perigoso (salsicha de pelo longo dourado): presentes do desafio do dia, em rodízio (ver Daily, GIFTS); Cat (id tcharina, era a morsa Tcharina): 1ª fase do Amor; Charles (id cataras) chega com o Amor; Djanho: 6º mapa do Amor      // gift: presente do desafio do dia (ver Daily, GIFTS); fase: chega ao passar essa fase (índice), não ao abrir o pântano
   let char = Store.get('char', 'sapo'), charRed = Store.get('charRed', 'sapo');
+  /* Emotes: animação que o personagem faz na vitória e ao tocar nele na tela inicial; cada lugar (o seu e o do vermelho) escolhe um.
+     fase: libera ao vencer essa fase (índice), mesmo refazendo: quem já tinha passado dela não ganha sozinho, refaz a fase pelo botão
+     Jogar do guarda-roupa. Six Seven na fase 67; equilíbrio na bola na 5ª fase do Interreps (133), junto do Tromba;
+     ROAAR (com som) ao completar o Interreps, junto do Kingo. */
+  const EMOTES = [{ id: 'sixseven', name: '67', fase: 66 }, { id: 'bola', name: 'Equilíbrio', fase: 132 }, { id: 'roar', name: 'ROAAR', fase: 139, sound: 'roar' }];
+  let emote = Store.get('emote', null), emoteRed = Store.get('emoteRed', null);
   if (char === charRed && char !== 'sapo') { charRed = 'sapo'; Store.set('charRed', charRed); }     // verde e vermelho não podem ser o mesmo personagem (só o sapo)
   const big = o => flies(o) || !!(o && o.ride);       // ocupa mais espaço em volta do sapo (chama, caixa)
-  function layers(o, red) {
-    const L = { back: '', head: '', under: '', front: '', eyes: '', hand: '', top: '' };
+  function layers(o, red, sepFeet) {      // sepFeet: calçado à parte (L.feet), para o emote Six Seven levantar as patinhas com ele
+    const L = { back: '', head: '', under: '', front: '', eyes: '', hand: '', top: '', feet: '' };
     const get = slot => BY[o[slot]];
     for (const slot of ['back', 'head', 'face', 'eyes', 'hand']) {
       const it = get(slot); if (!it) continue;
@@ -2650,7 +2821,7 @@ ${zig}<path d="${band}" fill="${W}" stroke="${WD}" stroke-width="1"/>
     // roupas do corpo por baixo dos pés; calçados por cima
     for (const slot of FRONT) {
       const it = get(slot); if (!it) continue;
-      const k = slot === 'feet' || it.over ? 'front' : 'under';      // over: roupa inteira que cobre também os pés (traje)
+      const k = slot === 'feet' ? (sepFeet ? 'feet' : 'front') : it.over ? 'front' : 'under';      // over: roupa inteira que cobre também os pés (traje)
       if (it.sole) L.under += it.sole();     // sandália: sola por baixo dos pés
       if (slot === 'back') { if (it.front) L[k] += it.front(); } else L[k] += it.svg(red);
     }
@@ -2666,6 +2837,9 @@ ${zig}<path d="${band}" fill="${W}" stroke="${WD}" stroke-width="1"/>
     get flipKey() { return JSON.stringify(flip); },      // lado em uso dos itens dupla face (refaz a trilha quando vira)
     get wornRed() { return { ...wornRed }; },
     CHARS, get char() { return char; }, get charRed() { return charRed; },
+    EMOTES, get emote() { return emote; }, get emoteRed() { return emoteRed; },
+    setEmote(id, red) { if (red) { emoteRed = id; Store.set('emoteRed', id); } else { emote = id; Store.set('emote', id); } },
+    pruneEmotes(have) { if (emote && !have.includes(emote)) this.setEmote(null, false); if (emoteRed && !have.includes(emoteRed)) this.setEmote(null, true); },
     // verde e vermelho não podem ser o mesmo personagem (no tabuleiro ficaria confuso); o sapo pode nos dois. Devolve false se recusou
     setChar(id, red) { if (id !== 'sapo' && id === (red ? char : charRed)) return false; if (red) { charRed = id; Store.set('charRed', id); } else { char = id; Store.set('char', id); } return true; },
     // personagem que ainda não chegou (ex.: progresso zerado) volta a ser o sapo
@@ -2687,7 +2861,7 @@ ${zig}<path d="${band}" fill="${W}" stroke="${WD}" stroke-width="1"/>
     put(ids) { ids.forEach(id => { const it = BY[id]; if (it) worn[it.slot] = id; }); Store.set('outfit', worn); },
     // botão "Inverter" do guarda-roupa: o visual do grande (personagem + roupa + lado do cata-ovo) vai para o pequeno e vice-versa
     swap() {
-      [worn, wornRed] = [wornRed, worn]; [char, charRed] = [charRed, char];
+      [worn, wornRed] = [wornRed, worn]; [char, charRed] = [charRed, char]; [emote, emoteRed] = [emoteRed, emote]; Store.set('emote', emote); Store.set('emoteRed', emoteRed);
       for (const id in flip) { const f = flip[id]; [f.g, f.r] = [f.r || 0, f.g || 0]; }
       Store.set('outfit', worn); Store.set('outfitRed', wornRed); Store.set('char', char); Store.set('charRed', charRed); Store.set('flip', flip);
     },
@@ -2783,6 +2957,24 @@ const Sound = (() => {
       [45, 48, 51, 54].forEach((m, i) => tone(f(m), t + i * .12, 1.8 - i * .1, { type: 'triangle', vol: .12, attack: .25, filter: 1200 }));
       [69, 72, 75].forEach((m, i) => tone(f(m), t + .5 + i * .22, .9, { type: 'sine', vol: .05, attack: .1 }));
       noise(t, 1.6, { freq: 500, q: .6, vol: .12 });
+    },
+    // bola de equilíbrio caindo: rola, despenca e bate lá embaixo
+    fall() { if (!ok()) return; const t = ctx.currentTime; tone(520, t, .35, { to: 120, type: 'triangle', vol: .16 }); tone(90, t + .34, .18, { to: 50, vol: .3 }); noise(t + .34, .12, { freq: 600, q: 1, vol: .14 }); },
+    // ROAAR do Kingo: rosnado grave (dentes de serra desafinados, voz tremendo) num filtro de "ó", com sopro de ar por baixo
+    roar() {
+      if (!ok()) return;
+      const t = ctx.currentTime, out = ctx.createGain(), lp = ctx.createBiquadFilter(), bp = ctx.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.setValueAtTime(500, t); lp.frequency.linearRampToValueAtTime(1500, t + .3); lp.frequency.exponentialRampToValueAtTime(380, t + 1.5); lp.Q.value = 3;
+      bp.type = 'peaking'; bp.frequency.value = 600; bp.gain.value = 9; bp.Q.value = 1.2;
+      out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(.9, t + .14); out.gain.setValueAtTime(.9, t + .7); out.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+      lp.connect(bp); bp.connect(out); out.connect(sfx);
+      const trem = ctx.createOscillator(), tg = ctx.createGain(); trem.frequency.value = 28; tg.gain.value = .35; trem.connect(tg); tg.connect(out.gain); trem.start(t); trem.stop(t + 1.7);
+      [[1, 0], [1.012, .1], [.497, .2], [2.01, 0]].forEach(([k, dt]) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sawtooth';
+        o.frequency.setValueAtTime(80 * k, t + dt * .1); o.frequency.linearRampToValueAtTime(118 * k, t + .25); o.frequency.exponentialRampToValueAtTime(62 * k, t + 1.5);
+        g.gain.value = k > 1.5 ? .08 : .22; o.connect(g); g.connect(lp); o.start(t); o.stop(t + 1.7);
+      });
+      noise(t, 1.3, { freq: 700, q: .7, vol: .22 });
     },
     lose() { if (!ok()) return; const t = ctx.currentTime; [67, 64, 60].forEach((m, i) => tone(f(m), t + i * .18, .3, { type: 'triangle', vol: .14 })); },
     // coro angelical: acorde maior com vogal "a" (filtros de formante), vibrato suave e brilho agudo
@@ -2948,7 +3140,7 @@ const Board = (() => {
     el.innerHTML = Art.boardSVG(G, theme);
     el.classList.toggle('space', theme === 'space'); el.classList.toggle('shaped', !!G.shape);
     el.style.setProperty('--fsz', (19 * K).toFixed(2) + '%'); el.style.setProperty('--psz', (15 * K).toFixed(2) + '%');
-    marks = [];
+    marks = []; balls = {};
     for (let i = 0; i < G.N; i++) {
       const m = document.createElement('div'); m.className = 'pmark';
       m.style.left = G.PX[i] + '%'; m.style.top = G.PY[i] + '%';
@@ -2957,6 +3149,24 @@ const Board = (() => {
     frogs = {};
   }
   let frogs = {};            // célula -> elemento
+  let balls = {};            // célula -> bola de equilíbrio (Interreps) em pé ou o buraco que ela deixou
+  const ballSVG = '<svg viewBox="-12 -12 24 24" aria-hidden="true"><ellipse cy="10" rx="8" ry="2" fill="#000" opacity=".25"/><circle r="10" fill="#f2b52a" stroke="#8a5a00" stroke-width=".9"/><path d="M-9.6 -2.4 Q0 -6 9.6 -2.4 V2.4 Q0 -1.2 -9.6 2.4 Z" fill="#c8352b"/><path d="M-7 0 l1.8 -2 1.8 2 -1.8 2z M-1.8 -.8 l1.8 -2 1.8 2 -1.8 2z M3.4 0 l1.8 -2 1.8 2 -1.8 2z" fill="#2fb3a8"/><path d="M-8 6 Q0 9 8 6" stroke="#c8352b" stroke-width="1" fill="none"/><path d="M-6 -6.6 Q-3.6 -8.6 -.4 -8.8" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/></svg>';
+  const holeSVG = '<svg viewBox="-12 -12 24 24" aria-hidden="true"><ellipse rx="10.6" ry="9.6" fill="#1a0a06" opacity=".55"/><ellipse rx="8.6" ry="7.6" fill="#000" opacity=".5"/><ellipse cy="-2" rx="9.6" ry="7" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".8"/></svg>';
+  function syncBalls(fallAnim) {
+    const s = Game.state;
+    for (let i = 0; i < (G ? G.N : 0); i++) {
+      const want = Rules.hasBall(s, i) ? 'ball' : Rules.fallen(s, i) ? 'hole' : null, e = balls[i];
+      if ((e ? e.dataset.k : null) === want) continue;
+      if (!want) { e.remove(); delete balls[i]; continue; }
+      const n = e || document.createElement('div');
+      if (!e) { n.className = 'pball'; n.style.left = G.PX[i] + '%'; n.style.top = G.PY[i] + '%'; el.insertBefore(n, marks[0] || null); balls[i] = n; }
+      const was = n.dataset.k; n.dataset.k = want;
+      if (want === 'hole' && was === 'ball' && fallAnim && !reduceMotion()) {      // a bola rola, despenca e a casa vira buraco
+        const old = n.innerHTML; n.innerHTML = holeSVG + `<div class="pbf">${old}</div>`; Sound.fall();
+        animate(n.lastChild, [{ transform: 'translate(0,0) rotate(0) scale(1)', opacity: 1 }, { transform: 'translate(12%,-8%) rotate(60deg) scale(1)', opacity: 1, offset: .3 }, { transform: 'translate(18%,70%) rotate(200deg) scale(.25)', opacity: 0 }], { duration: 600, easing: 'ease-in' }).then(() => { if (n.dataset.k === 'hole') n.innerHTML = holeSVG; });
+      } else n.innerHTML = want === 'ball' ? ballSVG : holeSVG;
+    }
+  }
   let selected = -1, drag = null;
   const colorAt = (s, i) => s.r === i ? 'red' : Rules.isGreen(s, i) ? 'green' : null;
 
@@ -2973,6 +3183,7 @@ const Board = (() => {
   // Sincroniza DOM ← estado. Mantém elementos que já batem com o estado.
   function sync(pop) {
     const s = Game.state;
+    syncBalls(!pop);
     for (const c of Object.keys(frogs)) {
       const i = +c, want = colorAt(s, i);
       if (want !== frogs[c].dataset.color) { frogs[c].remove(); delete frogs[c]; }
@@ -2997,7 +3208,7 @@ const Board = (() => {
     const o = Outfit.worn; if (!f || !Object.keys(o).length) return;
     f.classList.add('dressed'); f.firstChild.innerHTML = Art.frog('green', { outfit: o, char: Outfit.char });
   }
-  function reset() { for (const c in frogs) frogs[c].remove(); frogs = {}; clearSel(); cancelDrag(); dressNext = true; dressLost = null; sync(true); }
+  function reset() { for (const c in frogs) frogs[c].remove(); frogs = {}; for (const c in balls) balls[c].remove(); balls = {}; clearSel(); cancelDrag(); dressNext = true; dressLost = null; sync(true); }
   function clearMarks() { marks.forEach(m => m.classList.remove('origin')); }
   function clearSel() { if (selected >= 0 && frogs[selected]) frogs[selected].classList.remove('sel'); selected = -1; clearMarks(); if (Game.active) UI.hud(); }
   function select(i) {
@@ -3019,12 +3230,24 @@ const Board = (() => {
   // treino guiado: só vale o salto indicado no passo atual
   const guideOk = (a, b) => { const g = Game.card && Game.card.guide; if (!g) return true; const st = g[Game.moves]; return !!st && st[0] === a && st[1] === b; };
   let hand = null;
+  let spotEl = null;      // holofote da dica no Interreps
   function hint(step, onlyFrom) {     // onlyFrom: meia dica da lâmpada, acende só o sapo que deve pular
     marks.forEach(m => m.classList.remove('gfrom', 'gto'));
     if (hand) { hand.remove(); hand = null; }
+    if (spotEl) { spotEl.remove(); spotEl = null; }
     if (!step || !G) return;
     const [a, b] = step;
-    marks[a].classList.add('gfrom'); if (onlyFrom) return; marks[b].classList.add('gto');
+    marks[a].classList.add('gfrom'); if (onlyFrom) return;
+    if (/^interreps/.test(theme)) {      // Interreps: surge um holofote no alto e o feixe de luz cai na casa de destino
+      const x = G.PX[b], y = G.PY[b], hx = x < 50 ? 6 : 94, hy = -6, ang = Math.atan2(y - hy, x - hx) * 180 / Math.PI - 90, len = Math.hypot(x - hx, y - hy);
+      spotEl = document.createElement('div'); spotEl.className = 'spotlight';
+      spotEl.innerHTML = `<div class="beam" style="left:${hx}%;top:${hy}%;height:${len.toFixed(1)}%;transform:rotate(${ang.toFixed(1)}deg)"></div><div class="pool" style="left:${x}%;top:${y}%"></div>
+<div class="lamp" style="left:${hx}%;top:${hy}%;transform:translate(-50%,-50%) rotate(${ang.toFixed(1)}deg)"><svg viewBox="-10 -10 20 20"><rect x="-6" y="-7" width="12" height="10" rx="2" fill="#2a2a32" stroke="#8a8f9a" stroke-width=".8"/><ellipse cy="3.4" rx="5.4" ry="1.8" fill="#fff6c0"/><path d="M-7 -2 H-9 M7 -2 H9" stroke="#8a8f9a" stroke-width="1.6"/></svg></div>`;
+      el.appendChild(spotEl);
+      if (!reduceMotion()) animate(spotEl, [{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: 'ease-out' });
+      return;
+    }
+    marks[b].classList.add('gto');
     hand = document.createElement('div'); hand.className = 'ghand';
     hand.style.left = G.PX[a] + '%'; hand.style.top = G.PY[a] + '%'; hand.style.fontSize = (size() * .13).toFixed(1) + 'px';
     hand.innerHTML = '<span>👆</span>'; el.appendChild(hand);
@@ -3307,6 +3530,7 @@ const UI = (() => {
   // ---- telas ----
   function show(id) {
     if (id === 'home' && window.wardNew) wardNew();
+    if (id === 'home' && window.emoteBtn) emoteBtn();
     if (id === 'home') { const k = JSON.stringify([Outfit.worn, Outfit.wornRed, Outfit.char, Outfit.charRed, Outfit.flipKey]); if (k !== heroKey) { heroKey = k; $('heroArt').innerHTML = Art.heroScene(); if (window.heroZoom) heroZoom.reset(); } }   // só redesenha se a roupa mudou
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
     app.scrollTop = 0;                               // o foco num botão de painel pode ter rolado o contêiner
@@ -3315,7 +3539,7 @@ const UI = (() => {
     Layout.update();
     if (id === 'career') Career.syncBase(); else Base.set(app.classList.contains('space-mode') ? '#06051a' : '#0b7bd6');
   }
-  const SKINS = ['space-mode', 'skin-daily', 'skin-tutorial', 'skin-iniciante', 'skin-medio', 'skin-avancado', 'skin-expert', 'skin-montemor', 'skin-praia', 'skin-nebuloso', 'skin-carnaval', 'skin-festa', 'skin-skatepark', 'skin-esgoto', 'skin-cemiterio', 'skin-amor'];
+  const SKINS = ['space-mode', 'skin-daily', 'skin-tutorial', 'skin-iniciante', 'skin-medio', 'skin-avancado', 'skin-expert', 'skin-montemor', 'skin-praia', 'skin-nebuloso', 'skin-carnaval', 'skin-festa', 'skin-skatepark', 'skin-esgoto', 'skin-cemiterio', 'skin-amor', 'skin-interreps1', 'skin-interreps2', 'skin-interreps3'];
   function setSkin(id) { SKINS.forEach(c => app.classList.remove(c)); if (id) app.classList.add(id === 'space' ? 'space-mode' : 'skin-' + id); }
   // ---- seletor de dificuldade: lista suspensa, pode marcar várias (sorteia entre elas) ----
   const menu = $('lvlMenu'), lvlBtn = $('lvlBtn');
@@ -3520,11 +3744,11 @@ const UI = (() => {
       $('tutArt').innerHTML = Art.frog('green', { cls: 'rfrog', char: Outfit.char, outfit: Outfit.worn }); $('ovTut').classList.add('show'); Base.dim(true); return;
     }
     $('winArt').innerHTML = (Game.card.levelId === 'avancado' && Game.card.career != null ? `<i class="wfish"><svg viewBox="-17 -12 34 24">${Deco.fishBody()}</svg></i>` : '') +   // Pira: um peixe pula atrás do sapo
-      Art.frog('green', { cls: 'rfrog', char: Outfit.char, outfit: Outfit.worn }) +      // o personagem, com o que estiver vestindo
+      Art.withEmote('green', { cls: 'rfrog', char: Outfit.char, outfit: Outfit.worn }, Outfit.emote) +      // o personagem, com o que estiver vestindo (e o emote escolhido)
       [[0, 4, '#ffd23f', .1], [76, 2, '#ffd23f', .3], [40, -14, '#fff27a', .5], [6, 60, '#b9f55a', .7], [74, 58, '#ff9cbc', .9]]
         .map(([x, y, c, d]) => `<div class="star" style="left:${x}%;top:${y}%;animation-delay:${d}s,${d + .6}s">${Art.star(c)}</div>`).join('');
     const c = Game.card;
-    let title = 'Você venceu!', next = 'Próxima carta', prize = null, friend = null, stars = '', got = 0;
+    let title = 'Você venceu!', next = 'Próxima carta', prize = null, friend = null, newEmote = null, stars = '', got = 0;
     winToMap = false; $('btnNewWin').classList.remove('nudge');
     if (c.career != null) {
       if (c.career === LESSONS.length - 1) Daily.practiced();     // terminou o tutorial da trilha: o mapa do dia não repete o treino
@@ -3539,6 +3763,7 @@ const UI = (() => {
       if (res.extraDone) { title = `${res.extraDone} concluído!`; next = 'Ver trilha'; winToMap = true; }
       if (res.allDone) { title = 'Você completou tudo!'; next = 'Ver o final'; }
       prize = res.prize; friend = res.friend;
+      newEmote = res.emote;
       // uma vez só: ao terminar um pântano sem todas as 3★, conta que existe o presente
       if (res.advanced && !Store.get('tip3', false)) {
         let s0 = 0; const R = Career.REGIONS.find(x => { const hit = c.career >= s0 && c.career < s0 + x.count; if (!hit) s0 += x.count; return hit; });
@@ -3554,6 +3779,8 @@ const UI = (() => {
     Sound.win(); confetti();
     if (got) dropStars(got);
     if (friend) setTimeout(() => { if ($('ovWin').classList.contains('show')) Career.friendPop(friend, true); }, 1600);
+    if (newEmote) setTimeout(() => { if ($('ovWin').classList.contains('show')) Career.emotePop(newEmote, true); }, friend ? 1700 : 1600);     // (por cima da skin nova, quando chegam juntos)
+    { const em = Outfit.EMOTES.find(e => e.id === Outfit.emote); if (em && em.sound) setTimeout(() => { if ($('ovWin').classList.contains('show')) Sound[em.sound](); }, 500); }
   }
   // as estrelas caem uma a uma nas casas vazias ("tum"); com 3, brilham juntas
   let dropT = [];
@@ -4115,7 +4342,11 @@ ${ring ? '<ellipse rx="29" ry="7" fill="none" stroke="#ffe3b0" stroke-width="3" 
   // casas das fases: lápide (Cemitério) e coração (Amor)
   tombNode() { return `<path d="M-8 10 V-2 Q-8 -11 0 -11 Q8 -11 8 -2 V10 Z" fill="#9d98b6" stroke="#4a4560" stroke-width="1.2"/><path d="M-5 -2 Q-5 -8 0 -8" stroke="#d6d2ea" stroke-width="1.2" fill="none" opacity=".8"/><path d="M-10 10 H10" stroke="#4f7a3a" stroke-width="2.4" stroke-linecap="round"/>`; },
   heartNode() { return `<path d="M0 10 C-15 0 -12 -12 -4.4 -10 Q-1.4 -9 0 -5.6 Q1.4 -9 4.4 -10 C12 -12 15 0 0 10 Z" fill="#ff5c93" stroke="#b81f55" stroke-width="1.2"/><ellipse cx="-5" cy="-5" rx="2.6" ry="1.5" fill="#fff" opacity=".5" transform="rotate(-30 -5 -5)"/>`; },
-  // portais dos pântanos extras: portão de cemitério com cruz e névoa; coração brilhando
+  // casa das fases do Interreps: ingresso de circo (creme com borda vermelha, picote e estrela), com sombra para destacar dos raios
+  ticketNode() { const t = 'M-11 -7 H11 V-3 A3 3 0 0 0 11 3 V7 H-11 V3 A3 3 0 0 0 -11 -3 Z';
+    return `<g transform="rotate(-8)"><path d="${t}" transform="translate(.8 1.6)" fill="#2a0e06" opacity=".45"/><path d="${t}" fill="#f6e8c8" stroke="#8e1b1e" stroke-width="1.3"/><path d="M-8.6 -4.6 H8.6 V4.6 H-8.6 Z" fill="none" stroke="#c8352b" stroke-width=".6"/>
+<path d="M4.4 -7 V7" stroke="#8e1b1e" stroke-width=".7" stroke-dasharray="1.2 1"/><path d="M7.6 -2 l.8 1.6 1.8 .3 -1.3 1.2 .3 1.8 -1.6 -.9 -1.6 .9 .3 -1.8 -1.3 -1.2 1.8 -.3z" fill="#c8352b"/><path d="M-7 -1.6 H1.6 M-7 1.6 H-.6" stroke="#8e1b1e" stroke-width="1" stroke-linecap="round"/></g>`; },
+  // portais dos pântanos extras: portão de cemitério com cruz e névoa; coração brilhando; tenda de circo do Interreps
   gateCross() {
     return `<svg viewBox="-30 -30 60 60" aria-hidden="true"><defs><radialGradient id="gcr" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#d9d2ff"/><stop offset=".5" stop-color="#6a5a9a"/><stop offset="1" stop-color="#1e1830" stop-opacity="0"/></radialGradient></defs>
 <circle r="28" fill="url(#gcr)"/><path d="M-17 22 V-6 Q-17 -22 0 -22 Q17 -22 17 -6 V22" fill="#2a2440" stroke="#9a92c4" stroke-width="2.6"/><path d="M-11 22 V-4 M-5.5 22 V-10 M0 22 V-12 M5.5 22 V-10 M11 22 V-4" stroke="#6a62a0" stroke-width="1.6"/>
@@ -4126,6 +4357,135 @@ ${ring ? '<ellipse rx="29" ry="7" fill="none" stroke="#ffe3b0" stroke-width="3" 
     return `<svg viewBox="-30 -30 60 60" aria-hidden="true"><defs><radialGradient id="ghr" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ff9cc2"/><stop offset="1" stop-color="#e8266b"/></radialGradient></defs>
 <circle r="28" fill="#ff4f8b" opacity=".18"/><g class="hbeat"><path d="${h}" fill="url(#ghr)" stroke="#b81f55" stroke-width="2"/><path d="M-14 -9 Q-12 -15 -6 -15" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/></g>
 <g class="pspin" fill="none" stroke-linecap="round"><path d="M0 -26 A26 26 0 0 1 26 0" stroke="#ffd1e3" stroke-width="2"/><path d="M0 26 A26 26 0 0 1 -26 0" stroke="#fff27a" stroke-width="2"/></g></svg>`;
+  },
+  gateTent() {
+    let st = ''; for (let i = 0; i < 6; i++) st += `<path d="M0 -22 L${-21 + i * 7} -2 L${-14 + i * 7} -2 Z" fill="${i % 2 ? '#f6ecd6' : '#c8352b'}"/>`;
+    let wall = ''; for (let i = 0; i < 6; i++) wall += `<rect x="${-21 + i * 7}" y="-2" width="7" height="22" fill="${i % 2 ? '#f6ecd6' : '#c8352b'}"/>`;
+    return `<svg viewBox="-30 -30 60 60" aria-hidden="true"><circle r="28" fill="#ffd23f" opacity=".2"/>
+<g class="pspin" fill="none" stroke-linecap="round"><path d="M0 -27 A27 27 0 0 1 27 0" stroke="#f1ddb6" stroke-width="2.2"/><path d="M0 27 A27 27 0 0 1 -27 0" stroke="#c8352b" stroke-width="2.2"/></g>
+<path d="M0 -22 V-28" stroke="#6a3a08" stroke-width="1.2"/><path d="M0 -28 L7 -26 L0 -24 Z" fill="#c8352b"/>${wall}${st}
+<path d="M-21 -2 Q-17.5 1.4 -14 -2 Q-10.5 1.4 -7 -2 Q-3.5 1.4 0 -2 Q3.5 1.4 7 -2 Q10.5 1.4 14 -2 Q17.5 1.4 21 -2" fill="#f2b52a" stroke="#8a5a00" stroke-width=".6"/>
+<path d="M-7 20 V7 Q0 1 7 7 V20 Z" fill="#2a0e0a"/><g class="hbeat"><path d="M-7 20 V7 Q-3 4 0 4 L-3 20 Z M7 20 V7 Q3 4 0 4 L3 20 Z" fill="#8e1b1e"/></g>
+<path d="M-21 20 H21" stroke="#5a140e" stroke-width="1.4"/><path d="M-21 -2 V20 M21 -2 V20 M-21 -2 L0 -22 L21 -2" fill="none" stroke="#5a140e" stroke-width="1.1" stroke-linejoin="round"/></svg>`;
+  },
+  // fim de tudo (depois do Interreps): taça grande brilhando, com uma estrela
+  bigTrophy() {
+    return `<svg viewBox="-30 -30 60 60" aria-hidden="true"><defs><clipPath id="btc"><path d="M-14 -22 H14 V-6 A14 14 0 0 1 -14 -6 Z"/><rect x="-12" y="13" width="24" height="9" rx="2"/></clipPath><linearGradient id="btg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff27a"/><stop offset="1" stop-color="#e0a800"/></linearGradient></defs>
+<circle r="27" fill="#ffd23f" opacity=".2"/><path d="M-14 -22 H14 V-6 A14 14 0 0 1 -14 -6 Z" fill="url(#btg)" stroke="#8a5a00" stroke-width="1.8"/>
+<path d="M14 -18 H22 V-12 A9 9 0 0 1 12 -2 M-14 -18 H-22 V-12 A9 9 0 0 0 -12 -2" fill="none" stroke="#e0a800" stroke-width="3.4"/>
+<rect x="-3.4" y="6" width="6.8" height="7" fill="#e0a800"/><rect x="-12" y="13" width="24" height="9" rx="2" fill="#c98a00" stroke="#8a5a00" stroke-width="1.5"/>
+<path d="M0 -18 l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5 -2.4 -4.5 2.4 .9 -5 -3.6 -3.5 5 -.7 z" fill="#fff"/>
+<g clip-path="url(#btc)"><rect class="shine" x="-60" y="-40" width="10" height="80" fill="#fff" opacity=".85" transform="rotate(22)"/></g></svg>`;
+  },
+  // raios de sol do Interreps: um leque só, do mesmo centro, para as linhas seguirem de um trecho ao outro; a cor dos raios desce
+  // do vermelho ao azul e ao vinho (e o fundo entre eles, do creme ao salmão e ao quase preto), em degradê
+  circusRays(W, H, r) {
+    const cx = W / 2, cy = H * .46, R = Math.hypot(W, H), n = 40;
+    let d = ''; for (let i = 0; i < n; i++) { const t0 = i * 2 * Math.PI / n, t1 = t0 + Math.PI / n; d += `M${cx.toFixed(0)} ${cy.toFixed(0)}L${(cx + R * Math.cos(t0)).toFixed(0)} ${(cy + R * Math.sin(t0)).toFixed(0)}L${(cx + R * Math.cos(t1)).toFixed(0)} ${(cy + R * Math.sin(t1)).toFixed(0)}Z`; }
+    return `<defs><linearGradient id="crg${r}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}"><stop offset="0" stop-color="#e8b0b8" stop-opacity="0"/><stop offset=".08" stop-color="#c8352b"/><stop offset=".24" stop-color="#c8352b"/>
+<stop offset=".38" stop-color="#3247a0"/><stop offset=".55" stop-color="#3247a0"/><stop offset=".7" stop-color="#8e1b1e"/><stop offset="1" stop-color="#6a1416"/></linearGradient>
+<radialGradient id="crv${r}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${(H * .6).toFixed(0)}"><stop offset=".55" stop-color="#2a0e06" stop-opacity="0"/><stop offset="1" stop-color="#2a0e06" stop-opacity=".25"/></radialGradient></defs>
+<path d="${d}" fill="url(#crg${r})" opacity=".9"/><rect width="${W}" height="${H}" fill="url(#crv${r})"/>`;
+  },
+  // enfeites do Interreps, na linha dos cartazes de circo vintage
+  tent(x, y, k) {
+    let st = ''; for (let i = 0; i < 6; i++) st += `<path d="M0 -20 L${-18 + i * 6} -4 L${-12 + i * 6} -4 Z" fill="${i % 2 ? '#f6ecd6' : '#c8352b'}"/><rect x="${-18 + i * 6}" y="-4" width="6" height="16" fill="${i % 2 ? '#f6ecd6' : '#c8352b'}"/>`;
+    return `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cy="12.6" rx="20" ry="2.6" fill="#000" opacity=".2"/><path d="M0 -20 V-27" stroke="#5a140e" stroke-width="1"/><path d="M0 -27 L6 -25 L0 -23 Z" fill="#c8352b"/>${st}
+<path d="M-18 -4 Q-15 -1 -12 -4 Q-9 -1 -6 -4 Q-3 -1 0 -4 Q3 -1 6 -4 Q9 -1 12 -4 Q15 -1 18 -4" fill="#f2b52a" stroke="#8a5a00" stroke-width=".5"/><path d="M-5 12 V4 Q0 0 5 4 V12 Z" fill="#2a0e0a"/>
+<path d="M-18 -4 L0 -20 L18 -4 V12 H-18 Z" fill="none" stroke="#5a140e" stroke-width=".9" stroke-linejoin="round"/></g>`;
+  },
+  elephantBall(x, y, k) {
+    return `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cy="17" rx="12" ry="2.2" fill="#000" opacity=".2"/><circle cy="8" r="9" fill="#f2b52a" stroke="#8a5a00" stroke-width=".8"/><path d="M-9 7 Q0 4 9 7" stroke="#c8352b" stroke-width="2" fill="none"/>
+<ellipse cx="0" cy="-6" rx="9" ry="7" fill="#a9adb6" stroke="#5e626c" stroke-width=".7"/><path d="M-6 -1 V2.4 M5 -1 V2.4" stroke="#8a8e98" stroke-width="3" stroke-linecap="round"/><path d="M-9 -9 Q-6 -2 -1 -6 Q-2 -10 -9 -9 Z" fill="#c8352b"/><path d="M-8 -8.4 L-3 -6.6" stroke="#f2b52a" stroke-width=".8"/>
+<circle cx="8" cy="-10" r="5.4" fill="#b8bcc6" stroke="#5e626c" stroke-width=".7"/><path d="M6.4 -14.6 Q3 -12 4.4 -7 Q7 -5.6 8 -8" fill="#9a9ea8" stroke="#5e626c" stroke-width=".6"/><path d="M12.4 -9 Q15 -13 13 -19" stroke="#b8bcc6" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<circle cx="13" cy="-21" r="2.6" fill="#2fb3a8" stroke="#1c6a64" stroke-width=".5"/><circle cx="9.6" cy="-11.4" r=".9" fill="#1a1a22"/><path d="M5 -15 L7 -19 L9 -15 Z" fill="#c8352b"/></g>`;
+  },
+  rabbitHat(x, y, k) {
+    return `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cy="10" rx="12" ry="2.2" fill="#000" opacity=".2"/><path d="M-4 -8 Q-6 -20 -2.6 -20 Q-1 -18 -1.6 -8 Z M4 -8 Q6 -20 2.6 -20 Q1 -18 1.6 -8 Z" fill="#fff" stroke="#9a9aa4" stroke-width=".6"/>
+<path d="M-2.8 -11 Q-3.6 -17 -2.8 -18.4 M2.8 -11 Q3.6 -17 2.8 -18.4" stroke="#f6b4c6" stroke-width="1"/><ellipse cy="-5" rx="5.6" ry="4.6" fill="#fff" stroke="#9a9aa4" stroke-width=".6"/><circle cx="-1.8" cy="-5.6" r=".8" fill="#1a1a22"/><circle cx="1.8" cy="-5.6" r=".8" fill="#1a1a22"/><path d="M-.6 -3.6 h1.2" stroke="#f08aa4" stroke-width=".9"/>
+<rect x="-8" y="-2" width="16" height="11" rx="1" fill="#26262c"/><rect x="-8" y=".4" width="16" height="2.4" fill="#c8352b"/><ellipse cy="-2" rx="11" ry="2.4" fill="#34343c" stroke="#111" stroke-width=".5"/></g>`;
+  },
+  ticket(x, y, k, rot) {
+    return `<g transform="translate(${x} ${y}) scale(${k}) rotate(${rot})"><path d="M-14 -7 H14 V-3 A3 3 0 0 0 14 3 V7 H-14 V3 A3 3 0 0 0 -14 -3 Z" fill="#f3e3c3" stroke="#a8241c" stroke-width=".9"/>
+<path d="M7 -7 V7" stroke="#a8241c" stroke-width=".6" stroke-dasharray="1 1"/><text x="-3.4" y="1.8" text-anchor="middle" font-size="5" font-weight="900" font-family="Georgia,serif" fill="#5a140e">LOTE</text><path d="M10.6 -2 l.7 1.4 1.5 .2 -1.1 1 .3 1.5 -1.4 -.7 -1.4 .7 .3 -1.5 -1.1 -1 1.5 -.2z" fill="#a8241c"/></g>`;
+  },
+  strongman(x, y, k) {
+    return `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cy="15" rx="10" ry="2" fill="#000" opacity=".2"/><path d="M-4 6 L-5 14 M4 6 L5 14" stroke="#2a2a30" stroke-width="3" stroke-linecap="round"/><path d="M-6 -4 Q0 -7 6 -4 L5 7 H-5 Z" fill="#2fb3a8" stroke="#1c6a64" stroke-width=".6"/>
+<path d="M-6 -4 L5 6" stroke="#c8352b" stroke-width="2.4"/><path d="M-6 -3 L-11 -13 M6 -3 L11 -13" stroke="#f2c49a" stroke-width="3" stroke-linecap="round"/><path d="M-17 -14 H17" stroke="#3a3a42" stroke-width="1.6"/>
+<rect x="-20" y="-19" width="4" height="10" rx="1.6" fill="#2fb3a8" stroke="#1c6a64" stroke-width=".5"/><rect x="16" y="-19" width="4" height="10" rx="1.6" fill="#2fb3a8" stroke="#1c6a64" stroke-width=".5"/>
+<circle cy="-9.6" r="4.2" fill="#f2c49a"/><path d="M-4.2 -11 Q0 -16 4.2 -11" fill="#7a3a18"/><path d="M-2.6 -8.2 Q0 -6.6 2.6 -8.2" stroke="#5a2a10" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M-3 -10.4 h2 M1 -10.4 h2" stroke="#1a1a22" stroke-width=".9"/></g>`;
+  },
+  trapeze(x, y, k, c) {
+    return `<g transform="translate(${x} ${y}) scale(${k})"><g class="swing"><path d="M-6 0 V20 M6 0 V20" stroke="#8a5a00" stroke-width=".7"/><path d="M-7 20 H7" stroke="#5a140e" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M-2.4 20 Q-3 25 -1 30 M2.4 20 Q3 25 1 30" stroke="#f2c49a" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M-3.4 24 Q0 22 3.4 24 L2.6 33 H-2.6 Z" fill="${c}"/><path d="M-1.6 33 L-2.4 41 M1.6 33 L2.4 41" stroke="${c}" stroke-width="2" stroke-linecap="round"/>
+<circle cy="35.6" r="2.8" fill="#f2c49a"/><path d="M-3 35 Q-4 40 -1 42 M3 35 Q5 39 2.4 42" stroke="#e8701e" stroke-width="1.6" fill="none"/></g></g>`;
+  },
+  mic(x, y, k, rot) {
+    return `<g transform="translate(${x} ${y}) scale(${k}) rotate(${rot})"><path d="M0 4 V16" stroke="#3a3a42" stroke-width="1.6"/><path d="M-3 16 H3" stroke="#3a3a42" stroke-width="1.6" stroke-linecap="round"/><ellipse cy="-2" rx="4.6" ry="6.4" fill="#8a5cff" stroke="#3a2470" stroke-width=".8"/>
+<path d="M-4.4 -4 H4.4 M-4.6 -1 H4.6 M-4.2 2 H4.2" stroke="#3a2470" stroke-width=".5"/><rect x="-2" y="4" width="4" height="2.6" rx=".6" fill="#c9cdd6"/></g>`;
+  },
+  smallTrophy(x, y, k) {
+    return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-5 -8 H5 V-3 A5 5 0 0 1 -5 -3 Z" fill="#f2b52a" stroke="#8a5a00" stroke-width=".7"/><path d="M5 -7 H8 V-5 A3 3 0 0 1 4 -1.6 M-5 -7 H-8 V-5 A3 3 0 0 0 -4 -1.6" fill="none" stroke="#e0a800" stroke-width="1.2"/>
+<rect x="-1" y="2" width="2" height="3" fill="#e0a800"/><rect x="-4" y="5" width="8" height="3" rx=".8" fill="#c98a00"/><path d="M-3 -7 Q-3.4 -4 -1.6 -2.6" stroke="#fff" stroke-width="1" fill="none" opacity=".7"/></g>`;
+  },
+  // trailer de circo antigo: vagão vermelho com friso dourado, teto em arco, janela redonda e rodas de raios
+  trailer(x, y, k, flip) {
+    const f = flip ? -1 : 1, wheel = cx => `<circle cx="${cx}" cy="10" r="5.4" fill="#f2b52a" stroke="#5a140e" stroke-width=".8"/><path d="M${cx - 5} 10 H${cx + 5} M${cx} 5 V15 M${cx - 3.6} 6.4 L${cx + 3.6} 13.6 M${cx + 3.6} 6.4 L${cx - 3.6} 13.6" stroke="#8a5a00" stroke-width=".6"/><circle cx="${cx}" cy="10" r="1.2" fill="#5a140e"/>`;
+    return `<g transform="translate(${x} ${y}) scale(${f * k} ${k})"><ellipse cy="15.6" rx="24" ry="2.6" fill="#000" opacity=".2"/><path d="M-22 -14 Q0 -22 22 -14 V8 H-22 Z" fill="#c8352b" stroke="#5a140e" stroke-width=".9"/>
+<path d="M-22 -14 Q0 -22 22 -14" stroke="#f2b52a" stroke-width="2" fill="none"/><rect x="-19" y="-9" width="38" height="13" rx="1.5" fill="none" stroke="#f2b52a" stroke-width=".9"/><circle cx="9" cy="-3" r="4" fill="#3a5a8a" stroke="#f2b52a" stroke-width="1.2"/>
+<rect x="-14" y="-7" width="11" height="15" rx="1" fill="#8e1b1e" stroke="#f2b52a" stroke-width=".8"/><circle cx="-5.4" cy="1" r=".8" fill="#f2b52a"/><path d="M22 4 H28" stroke="#5a140e" stroke-width="1.4"/>${wheel(-13)}${wheel(13)}</g>`;
+  },
+  // globo da morte: esfera de grade com uma moto dando voltas lá dentro (gira sozinha)
+  globe(x, y, k) {
+    return `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cy="24" rx="16" ry="3" fill="#000" opacity=".2"/><path d="M-8 16 L-12 24 H12 L8 16" fill="#3a3a42"/><circle r="18" fill="#1a2a3a" opacity=".35"/>
+<g class="orbit" style="transform-origin:${x}px ${y}px"><g transform="translate(0 -12) scale(.9)"><circle cx="-4" cy="2.4" r="2.6" fill="#222" stroke="#999" stroke-width=".6"/><circle cx="4" cy="2.4" r="2.6" fill="#222" stroke="#999" stroke-width=".6"/>
+<path d="M-4 2.4 L-1 -1 H3 L4 2.4" fill="#c8352b" stroke="#5a140e" stroke-width=".5"/><circle cx="0" cy="-3.4" r="2" fill="#f2b52a" stroke="#5a140e" stroke-width=".5"/></g></g>
+<g fill="none" stroke="#c9cdd6" stroke-width=".9"><circle r="18"/><ellipse rx="18" ry="6"/><ellipse rx="18" ry="12.6"/><ellipse rx="6" ry="18"/><ellipse rx="12.6" ry="18"/><path d="M0 -18 V18"/></g><path d="M-10 -12 Q-6 -16 0 -16.6" stroke="#fff" stroke-width="1.6" fill="none" opacity=".6" stroke-linecap="round"/></g>`;
+  },
+  // canhão humano: canhão listrado apontando para o alto, com o capacete do artista aparecendo e fumacinha
+  cannon(x, y, k, flip) {
+    const f = flip ? -1 : 1;
+    return `<g transform="translate(${x} ${y}) scale(${f * k} ${k})"><ellipse cy="9" rx="16" ry="2.4" fill="#000" opacity=".2"/><g transform="rotate(-38)"><rect x="-6" y="-7" width="30" height="14" rx="3" fill="#3247a0" stroke="#1c2766" stroke-width=".9"/>
+<path d="M2 -7 V7 M10 -7 V7 M18 -7 V7" stroke="#f2b52a" stroke-width="2.4"/><rect x="22" y="-8.6" width="5" height="17.2" rx="1.4" fill="#c8352b" stroke="#5a140e" stroke-width=".8"/><circle cx="29" cy="0" r="4.2" fill="#e8e0d0" stroke="#5a140e" stroke-width=".6"/><path d="M27.6 -3.6 Q31 -2 30.6 1" stroke="#c8352b" stroke-width="1.4" fill="none"/></g>
+<circle cx="-2" cy="4" r="6.6" fill="#8a5a00" stroke="#5a140e" stroke-width=".8"/><path d="M-8 4 H4 M-2 -2 V10 M-6.4 -.4 L2.4 8.4 M2.4 -.4 L-6.4 8.4" stroke="#f2b52a" stroke-width=".8"/><circle cx="26" cy="-30" r="3" fill="#fff" opacity=".7"/><circle cx="31" cy="-34" r="2.2" fill="#fff" opacity=".55"/></g>`;
+  },
+  // aro de fogo num suporte
+  fireRing(x, y, k) {
+    let fl = ''; for (let i = 0; i < 12; i++) { const a = i / 12 * 2 * Math.PI, cx = 11 * Math.cos(a), cy = -14 + 11 * Math.sin(a); fl += `<path d="M${(cx - 2).toFixed(1)} ${cy.toFixed(1)} Q${cx.toFixed(1)} ${(cy - 6).toFixed(1)} ${(cx + 2).toFixed(1)} ${cy.toFixed(1)} Q${cx.toFixed(1)} ${(cy + 1.6).toFixed(1)} ${(cx - 2).toFixed(1)} ${cy.toFixed(1)} Z" fill="${i % 2 ? '#ffd23f' : '#ff7a1f'}"/>`; }
+    return `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cy="12" rx="8" ry="1.8" fill="#000" opacity=".2"/><path d="M0 -3 V11 M-6 11 H6" stroke="#5a140e" stroke-width="1.6" stroke-linecap="round"/><circle cy="-14" r="11" fill="none" stroke="#3a3a42" stroke-width="1.8"/><g class="flick">${fl}</g></g>`;
+  },
+  // carrinho de pipoca: toldo listrado, vitrine cheia e rodas
+  popcorn(x, y, k) {
+    let aw = ''; for (let i = 0; i < 5; i++) aw += `<path d="M${-14 + i * 5.6} -16 h5.6 v4 q-2.8 2.4 -5.6 0 z" fill="${i % 2 ? '#f6ecd6' : '#c8352b'}"/>`;
+    let pc = ''; for (let i = 0; i < 9; i++) pc += `<circle cx="${-9 + (i * 2.3) % 18}" cy="${-4 + Math.floor(i / 4) * -2.4}" r="1.6" fill="#fff6d0" stroke="#e0b050" stroke-width=".3"/>`;
+    return `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cy="13" rx="15" ry="2.2" fill="#000" opacity=".2"/><path d="M-12 -16 V8 M12 -16 V8" stroke="#8a5a00" stroke-width="1"/>${aw}
+<rect x="-11" y="-10" width="22" height="10" fill="#dff1ff" opacity=".7" stroke="#5a140e" stroke-width=".7"/>${pc}<rect x="-12" y="0" width="24" height="8" fill="#c8352b" stroke="#5a140e" stroke-width=".7"/><text y="6" text-anchor="middle" font-size="4.4" font-weight="900" font-family="Georgia,serif" fill="#f2b52a">PIPOCA</text>
+<circle cx="-8" cy="10.6" r="2.6" fill="#3a3a42"/><circle cx="8" cy="10.6" r="2.6" fill="#3a3a42"/></g>`;
+  },
+  // malabares no ar: 3 pinos girando e 2 bolinhas
+  juggle(x, y, k) {
+    const pin = (px, py, r, c) => `<g transform="translate(${px} ${py}) rotate(${r})"><path d="M0 -7 Q2.6 -4 1.6 0 Q1 3 1.4 6 H-1.4 Q-1 3 -1.6 0 Q-2.6 -4 0 -7 Z" fill="#fff" stroke="#5a140e" stroke-width=".5"/><path d="M-1.8 -2 H1.8" stroke="${c}" stroke-width="1.4"/><rect x="-1.4" y="5" width="2.8" height="1.6" fill="${c}"/></g>`;
+    return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-12 6 Q0 -22 12 6" stroke="#fff" stroke-width=".6" stroke-dasharray="1.4 1.6" fill="none" opacity=".7"/>${pin(-11, 0, -30, '#c8352b')}${pin(0, -12, 10, '#3247a0')}${pin(11, 0, 40, '#2fbf3a')}
+<circle cx="-5" cy="-8" r="1.8" fill="#f2b52a"/><circle cx="5" cy="-8" r="1.8" fill="#8a5cff"/></g>`;
+  },
+  // monociclo
+  unicycle(x, y, k, flip) {
+    return `<g transform="translate(${x} ${y}) scale(${(flip ? -1 : 1) * k} ${k})"><ellipse cy="9" rx="7" ry="1.6" fill="#000" opacity=".2"/><circle cy="2" r="6.4" fill="none" stroke="#3a3a42" stroke-width="1.6"/><path d="M0 2 V-14 M-4.4 2 H4.4 M0 -2.4 V6.4" stroke="#8a8f9a" stroke-width="1"/>
+<path d="M-4 -16 Q0 -18 4 -16 L3 -14 H-3 Z" fill="#c8352b"/><circle cy="2" r="1.2" fill="#f2b52a"/></g>`;
+  },
+  circusStar(x, y, k, c) {
+    return `<path transform="translate(${x} ${y}) scale(${k})" d="M0 -5 l1.5 3.1 3.3 .5 -2.4 2.3 .6 3.3 -3 -1.6 -3 1.6 .6 -3.3 -2.4 -2.3 3.3 -.5z" fill="${c}" stroke="#5a140e" stroke-width=".5"/>`;
+  },
+  bunting(y, k, W, cs) {
+    let d = `M0 ${y}`, f = '';
+    for (let i = 0; i <= 6; i++) { const px = i * W / 6; d += ` Q${px - W / 12} ${y + 14 * k} ${px} ${y}`; }
+    for (let i = 0; i < 18; i++) { const t = (i + .5) / 18, px = t * W, seg = (t * 6) % 1, py = y + 14 * k * 2 * seg * (1 - seg) * 1.6; f += `<path d="M${(px - 5 * k).toFixed(1)} ${py.toFixed(1)} L${(px + 5 * k).toFixed(1)} ${py.toFixed(1)} L${px.toFixed(1)} ${(py + 11 * k).toFixed(1)} Z" fill="${cs[i % cs.length]}" stroke="#5a140e" stroke-width=".5"/>`; }
+    return `<path d="${d}" stroke="#5a140e" stroke-width="${1.1 * k}" fill="none"/>${f}`;
+  },
+  scroll(x, y, k, text) {
+    const w = Math.max(30, text.length * 4.4 + 12);
+    return `<g transform="translate(${x} ${y}) scale(${k}) rotate(-3)"><path d="M${-w / 2 - 8} -3 L${-w / 2} -5 V5 L${-w / 2 - 8} 7 L${-w / 2 - 5} 2 Z M${w / 2 + 8} -3 L${w / 2} -5 V5 L${w / 2 + 8} 7 L${w / 2 + 5} 2 Z" fill="#d9bd8a" stroke="#5a140e" stroke-width=".6"/>
+<rect x="${-w / 2}" y="-6" width="${w}" height="12" fill="#f3e3c3" stroke="#5a140e" stroke-width=".7"/><text y="2.6" text-anchor="middle" font-size="7" font-weight="900" font-family="Georgia,serif" letter-spacing=".4" fill="#a8241c">${text}</text></g>`;
   },
   bigHeart() {
     const h = 'M0 22 C-32 2 -26 -24 -10 -21 Q-3 -19 0 -11 Q3 -19 10 -21 C26 -24 32 2 0 22 Z';
@@ -4182,7 +4542,12 @@ const Career = (() => {
     { id: 'espaco', na: 'no', name: 'Espaço', color: '#8a5cff', count: 10, bonus: true, bg: 'linear-gradient(180deg,#1d1a0c 0,#1d1450 140px,#120a35 55%,#05030f)', bank: null },
     // depois do Espaço (extra): cada um abre por um portal, só com ⭐⭐⭐ em todas as fases anteriores; tabuleiros com formato (EXTRA)
     { id: 'cemiterio', na: 'no', name: 'Cemitério', color: '#8a7fb0', count: 10, extra: true, gate: 'cruz', top: '#2c2840', bot: '#16131f', bank: null },
-    { id: 'amor', na: 'no', name: 'Pântano do Amor', short: 'Amor', color: '#ff4f8b', count: 8, extra: true, gate: 'coracao', top: '#ff9cc2', bot: '#e8558d', bank: '#ffd1e3' }
+    { id: 'amor', na: 'no', name: 'Pântano do Amor', short: 'Amor', color: '#ff4f8b', count: 8, extra: true, gate: 'coracao', top: '#ff9cc2', bot: '#e8558d', bank: '#ffd1e3' },
+    // o mais difícil de todos: circo vintage dos cartazes das repúblicas, em 3 trechos de raios de sol (vermelho e creme, azul e
+    // salmão, vinho e preto) que escurecem junto com a dificuldade: 3 fases 3×3, 4 fases 4×4 e 5 fases 5×5, com casas de bola que caem
+    // (com tudo em ⭐⭐⭐, o jogo inteiro fecha em 140 × 3 = 420 estrelas)
+    { id: 'interreps', na: 'no', name: 'Interreps', color: '#c8352b', count: 12, extra: true, gate: 'tenda', top: '#e8b98a', bot: '#3a1414', bank: null,
+      bgStops: '#f1ddb6 8%,#f1ddb6 24%,#f4a98a 38%,#f4a98a 55%,#5a2420 70%,#2a1414' }
   ];
   REGIONS.forEach(R => { if (R.g) R.count = R.g.length; });
   /* Fases bônus em tabuleiros maiores (4×4 nas 5 primeiras, 5×5 nas 5 últimas).
@@ -4228,12 +4593,29 @@ const Career = (() => {
       { n: 'coracao', s: '...G..GG...GG..RGG..GGG..G....', sol: [20,2,21,13,13,28,28,21,15,17,17,24,6,0,0,16,3,21,24,17,17,15] },
       { n: 'coracao', s: '....GG.GG.G.RGG......GGG.GG...', sol: [7,9,10,1,1,8,25,16,12,4,26,17,4,22,23,5,16,18,5,13,22,14,14,12] },
       { n: 'coracao', s: '...G..G.R..GGG..G.G..G.GGGGG..', sol: [26,19,27,22,24,17,17,15,3,21,13,23,6,16,15,17,19,26,21,13,26,17,8,18,18,16] }
+    ],
+    /* Interreps: tabuleiros quadrados com bolas de equilíbrio (b: casas com bola). As 2 primeiras são de treino (1 bola, em que o
+       vermelho começa; depois 2). Nas outras, as bolas ficam nas casas que o caminho "óbvio" reusa: sem as bolas a fase seria bem
+       mais fácil; com elas, nenhuma partida ao acaso vence e só o caminho não óbvio resolve. Solução conferida jogada a jogada. */
+    interreps: [
+      { n: 3, s: '.G.G..R..G.G.', b: [6], sol: [6,0,11,7,0,2,2,12] },
+      { n: 3, s: '.GRGGG..GG...', b: [4,7], sol: [5,11,2,6,6,0,0,2,11,7,2,12] },
+      { n: 3, s: '.GGGGGGGGGGGR', b: [0,5,10], sol: [2,0,11,1,12,2,0,6,5,7,10,6,2,12,1,11,11,7,12,2,2,6] },
+      { n: 4, s: '..RG.G..GG..GG.GG.GG.GG..', b: [9,16], sol: [8,10,22,8,3,17,17,15,8,22,21,23,23,15,2,8,8,22,13,11,22,14,14,8] },
+      { n: 4, s: '.G.GG...GGGGGG....GGRGG..', b: [12,13,18], sol: [21,15,11,5,22,8,8,0,0,2,10,8,3,1,1,9,9,15,19,11,11,5,20,6,6,4] },
+      { n: 4, s: 'GGG..GG.GG.G.GGGGR....GG.', b: [1,9,15], sol: [6,20,9,7,14,8,0,14,2,0,23,21,21,7,0,14,17,23,5,11,11,19,16,22,23,21,21,7] },
+      { n: 4, s: '..GGG.G.GGGGGG....RGGG.GG', b: [2,9,10,12], sol: [3,1,13,5,8,0,11,13,24,22,6,4,21,23,10,16,0,8,1,15,23,17,19,11,17,15,11,19,18,20] },
+      { n: 5, s: 'G.GR..GGG.G.GG....G.G.GGG.G..GG.G.G..G..G', b: [12,29,30], sol: [3,1,37,27,23,25,1,19,30,38,19,21,7,5,0,10,38,20,13,31,27,9,9,11,25,15,40,22,21,31,31,13,15,7,12,2,13,3,3,1] },
+      { n: 5, s: '..GGRGGGGGGGG..GG.G.GG.G..G..GG.G.GG.G...', b: [10,18,21,29], sol: [18,28,32,24,9,1,7,17,10,12,1,11,30,28,20,22,22,30,17,7,37,19,24,14,2,20,15,25,34,26,35,17,17,15,14,16,3,11,4,12,25,7,12,2,2,20] },
+      { n: 5, s: '..GGRG.GG.GGG.GGG.G....G.GGGGGGGGGGG.GG..', b: [10,12,28,29], sol: [37,39,27,19,18,20,35,17,34,24,24,26,16,24,14,16,33,15,32,24,39,21,3,1,21,3,1,9,24,6,4,2,2,20,9,11,11,21,21,13,13,3,6,8,3,13,31,21,20,22,22,4] },
+      { n: 5, s: 'G..G.GGG.GGG...GGGG.GGGGGGG.GGGGGG.GRGG..', b: [18,22,25,29,30], sol: [10,12,37,19,32,14,38,28,12,2,19,11,25,7,24,34,21,19,31,21,22,20,35,33,19,21,3,1,11,3,9,19,18,20,30,12,0,10,1,19,17,7,3,11,19,37,6,16,36,38,38,28,16,24,28,20] },
+      { n: 5, s: '.GGG.GGG.GGG.G.GGGGGGGGGGGGG.GG.GGGGRG...', b: [2,21,22,24,30], sol: [2,0,26,8,20,12,11,1,8,16,18,28,3,11,16,14,36,38,13,31,38,20,5,23,23,15,31,39,0,18,39,29,30,12,33,23,1,19,12,10,20,38,18,28,27,37,38,36,19,11,25,23,11,9,28,18,9,27,36,18] }
     ]
   };
   const MAIN = REGIONS.filter(r => !r.bonus && !r.extra);
   const TOTAL = MAIN.reduce((a, r) => a + r.count, 0);            // fases da carreira (100)
   const ALL = TOTAL + REGIONS.find(r => r.bonus).count;           // + 10 do Espaço (bônus)
-  const LAST = REGIONS.reduce((a, r) => a + r.count, 0);          // + Cemitério e Amor (extras, depois do Espaço)
+  const LAST = REGIONS.reduce((a, r) => a + r.count, 0);          // + Cemitério, Amor e Interreps (extras, depois do Espaço)
   let bonusOpen = !!Store.get('bonus', false);
   /* Prêmios da trilha, ligados ao tema de cada pântano: um em cada fase do tutorial; no começo, prêmio a cada 3 ou 4
      mapas (depois vão se espaçando); um boné/chapéu na última fase e um premium para quem fizer o pântano todo com 3★
@@ -4439,6 +4821,7 @@ const Career = (() => {
     });
     REGIONS.forEach((R, ri) => { if (R.extra) EXTRA[R.id].forEach((b, i) => {
       const start = Rules.fromStr(b.s, b.n), solution = [];
+      if (b.b) { start.b = b.b.reduce((a, c) => a + P2[c], 0); start.x = 0; }      // Interreps: casas com bola de equilíbrio
       let st = start;
       for (let k = 0; k < b.sol.length; k += 2) { const j = Rules.findMove(st, b.sol[k], b.sol[k + 1]); if (!j) break; solution.push(j); st = Rules.apply(st, j); }
       out.push({ region: ri, n: i + 1, start, solution, valid: Rules.isWin(st) && solution.length === b.sol.length / 2 });
@@ -4454,7 +4837,8 @@ const Career = (() => {
     const level = { name: R.name, color: R.color };
     const start = { ...L.start }, greens = Rules.greens(start);
     return { career: i, level, levelId: R.id, label: `${R.short || R.name.replace(/^Pântano /, '')} - ${i + 1}`, start, greens, jumps: greens,
-      solution: L.solution || Solver.solve(start), tip: L.tip || '', guide: L.guide, intro: L.intro, theme: R.bonus ? 'space' : '', code: 'C-' + (i + 1) };
+      solution: L.solution || Solver.solve(start), tip: L.tip || '', guide: L.guide, intro: L.intro, theme: R.bonus ? 'space' : '', code: 'C-' + (i + 1),
+      skin: R.id === 'interreps' ? 'interreps' + (i - START[L.region] < 3 ? 1 : i - START[L.region] < 7 ? 2 : 3) : undefined };
   }
   // só animam os enfeites do pântano que está na tela
   let regIO = null;
@@ -4521,7 +4905,7 @@ const Career = (() => {
       if (endPos) { endIdx = pts.length; pts.push(endPos); }
     }
     const doneUpto = 1 + (done < TOTAL ? at[done] : !bonusOpen ? finalIdx : done === LAST && endIdx >= 0 ? endIdx : at[done] != null ? at[done] : done === ALL ? starIdx : at[done - 1]);
-    const gateLine = gates.map(g => { const p = posOf(START[g.r] - 1) || starPos; return `<path d="M${p.x} ${p.y} L${g.x} ${g.y}" stroke="${REGIONS[g.r].gate === 'coracao' ? '#ff9cc2' : '#b9b0d8'}" stroke-opacity=".75" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12" fill="none"/>`; }).join('');
+    const gateLine = gates.map(g => { const p = posOf(START[g.r] - 1) || starPos; return `<path d="M${p.x} ${p.y} L${g.x} ${g.y}" stroke="${{ coracao: '#ff9cc2', tenda: '#f1ddb6' }[REGIONS[g.r].gate] || '#b9b0d8'}" stroke-opacity=".75" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12" fill="none"/>`; }).join('');
     const path = list => {
       if (list.length < 2) return '';
       let d = `M${list[0].x.toFixed(1)} ${list[0].y.toFixed(1)}`;
@@ -4546,15 +4930,15 @@ ${portalPos ? `<path d="M${finalPos.x} ${finalPos.y} L${portalPos.x} ${portalPos
     nodes.forEach((p, i) => {
       const st = i < done ? 'done' : i === done && playable(i) ? 'cur' : 'locked', L = list[i];
       html += `<button class="cnode ${st}${st === 'done' && stars[i] === 3 ? ' perfect' : ''}" data-i="${i}" style="left:${p.x - ns / 2}px;top:${p.y - ns / 2}px;width:${ns}px;height:${ns}px" aria-label="Fase ${i + 1}, ${REGIONS[L.region].name}${st === 'locked' ? ' (bloqueada)' : ''}">
-<svg viewBox="-12 -12 24 24">${REGIONS[L.region].bonus ? `<use href="${Art.sym('nUfo', () => Art.saucer(0, 0, 10.5))}"/>` : REGIONS[L.region].id === 'cemiterio' ? `<use href="${Art.sym('nTomb', Deco.tombNode)}"/>` : REGIONS[L.region].id === 'amor' ? `<use href="${Art.sym('nHeart', Deco.heartNode)}"/>` : `<use href="${Art.sym('nLily', () => Art.lily(0, 0, 10.5, 0, true))}" transform="rotate(${(i * 47) % 360})"/>`}</svg><span class="num">${i + 1}</span>${st === 'locked' ? `<span class="lock">${lock}</span>` : st === 'done' ? `<span class="ok">${stars[i] === 3 ? okStar : ok}</span>` : ''}${stars[i] ? `<span class="cst">${starHTML(stars[i])}</span>` : ''}${PRIZE[i] && i >= done ? `<span class="prize mystery${i === np ? ' next' : ''}" title="Prêmio surpresa"${i === np ? ` style="--p:${ring.toFixed(3)}"` : ''}>?</span>` : ''}</button>`;
+<svg viewBox="-12 -12 24 24">${REGIONS[L.region].bonus ? `<use href="${Art.sym('nUfo', () => Art.saucer(0, 0, 10.5))}"/>` : REGIONS[L.region].id === 'cemiterio' ? `<use href="${Art.sym('nTomb', Deco.tombNode)}"/>` : REGIONS[L.region].id === 'amor' ? `<use href="${Art.sym('nHeart', Deco.heartNode)}"/>` : REGIONS[L.region].id === 'interreps' ? `<use href="${Art.sym('nTicket', Deco.ticketNode)}"/>` : `<use href="${Art.sym('nLily', () => Art.lily(0, 0, 10.5, 0, true))}" transform="rotate(${(i * 47) % 360})"/>`}</svg><span class="num">${i + 1}</span>${st === 'locked' ? `<span class="lock">${lock}</span>` : st === 'done' ? `<span class="ok">${stars[i] === 3 ? okStar : ok}</span>` : ''}${stars[i] ? `<span class="cst">${starHTML(stars[i])}</span>` : ''}${PRIZE[i] && i >= done ? `<span class="prize mystery${i === np ? ' next' : ''}" title="Prêmio surpresa"${i === np ? ` style="--p:${ring.toFixed(3)}"` : ''}>?</span>` : ''}</button>`;
     });
     const fs = ns * 1.3;
     html += `<button class="cnode final${done === TOTAL && !bonusOpen ? ' cur' : ''}" data-i="T" style="left:${finalPos.x - fs / 2}px;top:${finalPos.y - fs / 2}px;width:${fs}px;height:${fs}px" aria-label="Troféu final">${Deco.trophy()}</button>`;
     if (portalPos) html += `<button class="cnode portal" data-i="P" style="left:${portalPos.x - fs / 2}px;top:${portalPos.y - fs / 2}px;width:${fs}px;height:${fs}px" aria-label="Fase extra secreta">${Deco.portal()}<span class="num">Espaço</span></button>`;
     if (starPos) html += `<button class="cnode final star${done >= ALL ? ' cur' : ''}" data-i="S" style="left:${starPos.x - fs / 2}px;top:${starPos.y - fs / 2}px;width:${fs}px;height:${fs}px" aria-label="Estrela final">${Deco.bigStar()}</button>`;
     gates.forEach(g => { const R = REGIONS[g.r], gs = fs * 1.15;
-      html += `<button class="cnode portal gate" data-i="G${g.r}" style="left:${g.x - gs / 2}px;top:${g.y - gs / 2}px;width:${gs}px;height:${gs}px" aria-label="Portal: ${R.name}">${R.gate === 'coracao' ? Deco.gateHeart() : Deco.gateCross()}<span class="num">${R.short || R.name}</span></button>`; });
-    if (endPos) html += `<button class="cnode final end${done >= LAST ? ' cur' : ''}" data-i="E" style="left:${endPos.x - fs / 2}px;top:${endPos.y - fs / 2}px;width:${fs}px;height:${fs}px" aria-label="Fim de tudo">${Deco.bigHeart()}</button>`;
+      html += `<button class="cnode portal gate" data-i="G${g.r}" style="left:${g.x - gs / 2}px;top:${g.y - gs / 2}px;width:${gs}px;height:${gs}px" aria-label="Portal: ${R.name}">${R.gate === 'coracao' ? Deco.gateHeart() : R.gate === 'tenda' ? Deco.gateTent() : Deco.gateCross()}<span class="num">${R.short || R.name}</span></button>`; });
+    if (endPos) html += `<button class="cnode final end${done >= LAST ? ' cur' : ''}" data-i="E" style="left:${endPos.x - fs / 2}px;top:${endPos.y - fs / 2}px;width:${fs}px;height:${fs}px" aria-label="Fim de tudo">${Deco.bigTrophy()}</button>`;
     html += `<div class="cavatar" id="cavatar" style="width:${ns * .95}px;height:${ns * .95}px">${Art.frog('green', { outfit: Outfit.worn, char: Outfit.char })}</div>`;
     inner.innerHTML = html;
     watchRegions();
@@ -4664,6 +5048,25 @@ ${portalPos ? `<path d="M${finalPos.x} ${finalPos.y} L${portalPos.x} ${portalPos
       place(Math.round(area * .35), 14, (x, y) => Deco.rose(x, y, k));
       place(Math.round(area * .25), 14, (x, y, q) => Deco.lily(x, y, k * .8, q() * 360));
       place(Math.round(area * .6), 6, (x, y, q) => q() < .3 ? twinkle(x, y, 'st', q()) : Deco.bubble(x, y, k));
+    } else if (R.id === 'interreps') {      // circo vintage: tendas, elefante na bola, coelho na cartola, ingressos, halterofilista, trapezistas, microfones, taças e estrelas
+      for (let ly = 150; ly < H - 60; ly += 330) items.push({ y: ly, s: Deco.bunting(ly, k, W, ['#c8352b', '#f3e3c3', '#3247a0', '#f2b52a']) });
+      place(3, 34, (x, y) => (busy.push({ x, y, r: 30 * k }), Deco.tent(x, y, k * 1.2)), 300);
+      place(2, 26, (x, y) => (busy.push({ x, y, r: 24 * k }), Deco.elephantBall(x, y, k * 1.1)), 300);
+      place(2, 18, (x, y) => (busy.push({ x, y, r: 18 * k }), Deco.strongman(x, y, k)), 300);
+      place(3, 18, (x, y) => Deco.rabbitHat(x, y, k));
+      place(2, 40, (x, y, q) => (busy.push({ x, y, r: 34 * k }), Deco.trailer(x, y, k * 1.1, q() < .5)), 300);
+      place(2, 30, (x, y) => (busy.push({ x, y, r: 28 * k }), Deco.globe(x, y, k * 1.1)), 300);
+      place(2, 30, (x, y, q) => (busy.push({ x, y, r: 26 * k }), Deco.cannon(x, y, k, q() < .5)), 300);
+      place(2, 20, (x, y) => Deco.fireRing(x, y, k));
+      place(2, 20, (x, y) => Deco.popcorn(x, y, k));
+      place(3, 16, (x, y) => Deco.juggle(x, y, k));
+      place(2, 14, (x, y, q) => Deco.unicycle(x, y, k, q() < .5));
+      place(6, 26, (x, y, q) => Deco.trapeze(x, y - 20 * k, k, ['#2fb3a8', '#8a5cff', '#e8701e', '#c8352b'][Math.floor(q() * 4)]));
+      place(Math.round(area * .18), 16, (x, y, q) => Deco.ticket(x, y, k, q() * 50 - 25));
+      place(4, 12, (x, y, q) => Deco.mic(x, y, k, q() * 40 - 20));
+      place(3, 12, (x, y) => Deco.smallTrophy(x, y, k));
+      place(3, 40, (x, y, q) => Deco.scroll(x, y, k, ['INTERREPS', 'RESPEITÁVEL PÚBLICO', 'NÃO PERCA!'][Math.floor(q() * 3)]));
+      place(Math.round(area * .3), 8, (x, y, q) => Deco.circusStar(x, y, k * (.6 + q() * .6), ['#f3e3c3', '#f2b52a', '#c8352b'][Math.floor(q() * 3)]));
     } else if (R.bonus) {
       place(Math.round(area * 2.2), 3, (x, y, q) => q() < .08 ? twinkle(x, y, 'st', q()) : Deco.star(x, y, k * (.5 + q())));
       place(5, 70, (x, y, q) => Deco.nebula(x, y, k, ['#ff6ad5', '#6fd0ff', '#9b6cff'][Math.floor(q() * 3)]));
@@ -4692,9 +5095,9 @@ ${portalPos ? `<path d="M${finalPos.x} ${finalPos.y} L${portalPos.x} ${portalPos
     decoQ[r] = open || ri === first ? () => regionDeco(R, r, rc, W, ns) : null;
     // o fundo começa na cor em que o pântano de cima termina e vai mudando aos poucos (sem corte seco entre pântanos);
     // a margem com tufos só aparece nos pântanos já abertos
-    const prev = REGIONS[ri - 1], bg = R.bg || `linear-gradient(180deg,${prev ? prev.bot : R.top} 0,${R.top} ${Math.min(260, H * .35).toFixed(0)}px,${R.bot})`;
-    return `<div class="creg${R.bonus ? ' space' : ''}${open ? '' : ri === first ? ' veil' : ' far'}" data-q="${r}" style="top:${rc.top}px;height:${H}px;background:${bg}">
-<svg class="cdeco" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${R.bank && open ? Deco.bank(W, R.bank) : ''}</svg>
+    const prev = REGIONS[ri - 1], bg = R.bg || (R.bgStops ? `linear-gradient(180deg,${prev.bot} 0,${R.bgStops})` : `linear-gradient(180deg,${prev ? prev.bot : R.top} 0,${R.top} ${Math.min(260, H * .35).toFixed(0)}px,${R.bot})`);
+    return `<div class="creg${R.bonus ? ' space' : ''}${R.id === 'interreps' ? ' circo' : ''}${open ? '' : ri === first ? ' veil' : ' far'}" data-q="${r}" style="top:${rc.top}px;height:${H}px;background:${bg}">
+<svg class="cdeco" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${R.id === 'interreps' ? Deco.circusRays(W, H, r) : ''}${R.bank && open ? Deco.bank(W, R.bank) : ''}</svg>
 <div class="cbanner${canUnlock(REGIONS.indexOf(R)) ? ' can' : ''}" data-r="${REGIONS.indexOf(R)}"><i style="left:22%"></i><i style="right:22%"></i><b>${R.name}</b>${bannerStars(R)}</div></div>`;
   }
   // placa do pântano: estrelas juntadas nele / possíveis; fechado: quantas estrelas (no pântano anterior) abrem
@@ -4805,7 +5208,7 @@ ${portalPos ? `<path d="M${finalPos.x} ${finalPos.y} L${portalPos.x} ${portalPos
      do zero. Recomeçar zera fases e estrelas, mas os itens e amigos ganhos continuam (entram como prêmios fora da trilha). */
   function finalPop() {
     const ov = document.createElement('div'); ov.className = 'overlay show'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
-    ov.innerHTML = `<div class="panel result win"><div class="res-art fimart">${Deco.bigHeart()}</div><div class="res-text"><h3>Você completou tudo!</h3>
+    ov.innerHTML = `<div class="panel result win"><div class="res-art fimart">${Deco.bigTrophy()}</div><div class="res-text"><h3>Você completou tudo!</h3>
 <p class="wmin">Todos os mapas do Jumppo. Parabéns! 🎉</p><p class="wmin">Chama alguém que vai gostar de jogar:</p>
 <div class="row win-row"><button type="button" class="btn wa grow" data-k="s">Compartilhar</button></div>
 <div class="row win-row"><button type="button" class="btn blue grow" data-k="v">Voltar fase</button><button type="button" class="btn green grow" data-k="z">Recomeçar</button></div>
@@ -4836,6 +5239,19 @@ ${portalPos ? `<path d="M${finalPos.x} ${finalPos.y} L${portalPos.x} ${portalPos
     Store.set('career', 0); Store.set('stars', stars); Store.set('opened', opened); Store.set('bonus', false); Store.set('fimVisto', false); Store.set('tries2', {});
     Track('recomecou', 'Recomeçou do zero');
     location.reload();
+  }
+  // emote novo: o seu personagem já mostra o emote; oferece usar na hora
+  function emotePop(e, keepDim) {
+    const ov = document.createElement('div'); ov.className = 'overlay show'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+    ov.innerHTML = `<div class="panel result win"><div class="res-art">${Art.withEmote('green', { cls: 'rfrog', char: Outfit.char, outfit: Outfit.worn }, e.id)}</div><div class="res-text"><h3>${e.name}</h3><p class="wmin">Novo emote desbloqueado!</p>
+<p class="wmin">Toque no seu personagem na tela inicial para ver de novo.</p>
+<div class="row win-row"><button type="button" class="btn blue" data-k="0">Depois</button><button type="button" class="btn green grow" data-k="1">Usar agora</button></div></div></div>`;
+    $('ovWin').parentNode.appendChild(ov); Base.dim(true); Sound.sparkle(); if (e.sound) setTimeout(() => Sound[e.sound](), 450);
+    ov.addEventListener('click', ev => {
+      const b = ev.target.closest('button'); if (!b) return;
+      if (b.dataset.k === '1') Outfit.setEmote(e.id, false);
+      Sound.click(); ov.remove(); if (!keepDim) Base.dim(false); if (window.wardNew) wardNew();
+    });
   }
   // personagem novo chegou com o pântano: apresenta e oferece usar na hora
   function friendPop(c, keepDim) {     // keepDim: aberto por cima da vitória, que continua escurecendo o fundo
@@ -4875,11 +5291,13 @@ ${kit.length ? `<p class="wmin">Vem com: <b>${kit.map(id => Outfit.BY[id].name).
         const el = inner.querySelector(`.cnode[data-i="G${gt.r}"]`);
         if (el && !reduceMotion()) animate(el, [{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 1300 });
       }
-      if (done === LAST && !Store.get('fimVisto', false)) { Store.set('fimVisto', true); await wait(500); finalPop(); }
+      if (done === LAST && Store.get('fimVisto', false) !== LAST) { Store.set('fimVisto', LAST); await wait(500); finalPop(); }
     } else scrollToIdx(near != null ? near : spot(), false);
   }
   function complete(i, st = 1) {
     const r = regionOf(i);
+    const em = Outfit.EMOTES.find(e => e.fase === i && !rare.includes('emote:' + e.id));      // emote desta fase: sai ao vencer, na 1ª vez ou refazendo
+    if (em) { rare.push('emote:' + em.id); Store.set('rare', rare); }
     if (st > (stars[i] || 0)) { stars[i] = st; Store.set('stars', stars); }
     let prize = null;
     const R = REGIONS[r], gift = RARE[R.id];
@@ -4888,9 +5306,10 @@ ${kit.length ? `<p class="wmin">Vem com: <b>${kit.map(id => Outfit.BY[id].name).
       done++; Store.set('career', done);
       Track(`fase-${String(i + 1).padStart(3, '0')}`, `Fase ${i + 1} · ${R.name}`);     // passou a fase pela 1ª vez
       return { advanced: true, finished: done === TOTAL, bonusFinished: done === ALL, extraDone: R.extra && done === START[r] + R.count ? R.name : null, allDone: done === LAST, prize: (PRIZE[i] || []).concat(prize || []).length ? (PRIZE[i] || []).concat(prize || []) : null,
-        friend: Outfit.CHARS.find(c => c.fase === i) || null };      // amigo que chega com esta fase (o Origa, na fase do skate)
+        friend: Outfit.CHARS.find(c => c.fase === i) || null,      // amigo que chega com esta fase (o Origa, na fase do skate)
+        emote: em || null };
     }
-    return { advanced: false, finished: false, bonusFinished: false, prize };
+    return { advanced: false, finished: false, bonusFinished: false, prize, emote: em || null };
   }
   function relayout() {
     if (!list || Math.abs(map.clientWidth - lastW) < 2) return;
@@ -5004,7 +5423,7 @@ ${kit.length ? `<p class="wmin">Vem com: <b>${kit.map(id => Outfit.BY[id].name).
       return;
     }
     opening = true;
-    if (R.gate === 'coracao') Sound.angel(); else Sound.spooky();
+    if (R.gate === 'coracao') Sound.angel(); else if (R.gate === 'tenda') Sound.win(); else Sound.spooky();
     try { if (navigator.vibrate) navigator.vibrate([30, 80, 120]); } catch (e) {}
     if (el && !reduceMotion()) await animate(el, [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.35) rotate(-6deg)', opacity: 1, offset: .45 }, { transform: 'scale(.15) rotate(20deg)', opacity: 0 }], { duration: 1100, easing: 'ease-in', fill: 'forwards' });
     opened.push(r); Store.set('opened', opened);
@@ -5086,8 +5505,12 @@ ${kit.length ? `<p class="wmin">Vem com: <b>${kit.map(id => Outfit.BY[id].name).
   }
   // prêmio fora da trilha (ex.: desafio do dia perfeito); devolve true se for novo
   function grant(id) { if (rare.includes(id)) return false; rare.push(id); Store.set('rare', rare); return true; }
+  // emotes ganhos: só vencendo a fase do emote (ficam guardados em rare, mesmo recomeçando do zero)
+  const emotes = () => Outfit.EMOTES.filter(e => rare.includes('emote:' + e.id)).map(e => e.id);
+  // refazer uma fase já alcançada (botão Jogar do guarda-roupa, para ganhar o que sai nela)
+  async function replay(i) { await ensureBuilt(); if (i > done || !playable(i)) return false; near = i < spot() ? i : null; UI.startGame(cardFor(i)); return true; }
   const chars = () => Outfit.CHARS.filter(c => { if (rare.includes('char:' + c.id)) return true; if (c.gift) return false; if (c.fase != null) return done > c.fase; const k = REGIONS.findIndex(R => R.id === c.at); return !c.at || (REGIONS[k].bonus ? bonusOpen : isOpen(k)); }).map(c => c.id);
-  return { isOpen, open, complete, friendPop, finalPop, skipTutorial, rewind, LAST, relayout, ensureBuilt, syncBase, dailyPick, grant, dailyWin, ORDER, DAILY, RARE, chars, get stars() { return stars.slice(); }, totalStars, playable, get dailyCount() { dailyPick(0); return { iniciante: dailyClasses.filter(x => x.id === 'iniciante').length, medio: dailyClasses.filter(x => x.id === 'medio').length }; }, seeded, cardFor, owned, openBonus, bigBang, REGIONS, TOTAL, ALL, PRIZE, BONUS, get bonusOpen() { return bonusOpen; }, set bonusOpen(v) { bonusOpen = v; }, get list() { return list; }, get done() { return done; }, set done(v) { done = v; } };
+  return { isOpen, open, complete, friendPop, emotePop, emotes, replay, finalPop, skipTutorial, rewind, LAST, relayout, ensureBuilt, syncBase, dailyPick, grant, dailyWin, ORDER, DAILY, RARE, chars, get stars() { return stars.slice(); }, totalStars, playable, get dailyCount() { dailyPick(0); return { iniciante: dailyClasses.filter(x => x.id === 'iniciante').length, medio: dailyClasses.filter(x => x.id === 'medio').length }; }, seeded, cardFor, owned, openBonus, bigBang, REGIONS, TOTAL, ALL, PRIZE, BONUS, get bonusOpen() { return bonusOpen; }, set bonusOpen(v) { bonusOpen = v; }, get list() { return list; }, get done() { return done; }, set done(v) { done = v; } };
 })();
 
 /* ---------------------------------------------------------------------
@@ -5625,6 +6048,30 @@ const ProgressPanel = (() => {
     Sync.reset(mode); heroZoom.reset();
     $('ovBack').classList.add('show'); Base.dim(true);
   }
+  // um toque no personagem (o grande ou o pequeno) faz o emote escolhido para ele
+  $('heroArt').addEventListener('click', e => {
+    const box = e.target.closest('.hero-frog, .hero-mini'); if (!box) return;
+    const isRed = box.classList.contains('hero-mini'); heroEmote(isRed, isRed ? Outfit.emoteRed : Outfit.emote);
+  });
+  // botão da nota musical: lista os emotes ganhos e o personagem principal faz o escolhido na hora (sem depender do guarda-roupa)
+  const emoBtn = $('btnEmote'), emoMenu = $('emoMenu');
+  window.emoteBtn = () => { const have = Career.emotes(); emoBtn.hidden = !have.length; if (!have.length) emoMenu.hidden = true; };
+  emoBtn.addEventListener('click', e => {
+    e.stopPropagation(); Sound.click();
+    if (!emoMenu.hidden) { emoMenu.hidden = true; emoBtn.setAttribute('aria-expanded', 'false'); return; }
+    const have = Career.emotes();
+    emoMenu.innerHTML = Outfit.EMOTES.filter(x => have.includes(x.id)).map((x, k) => `<button type="button" role="menuitem" data-emote="${x.id}" class="${x.name.length <= 3 ? 'big' : ''}" style="animation-delay:${(.08 + k * .06).toFixed(2)}s">${x.name}</button>`).join('');
+    emoMenu.hidden = false; emoBtn.setAttribute('aria-expanded', 'true');
+  });
+  emoMenu.addEventListener('click', e => { const b = e.target.closest('button[data-emote]'); if (!b) return; e.stopPropagation(); emoMenu.hidden = true; emoBtn.setAttribute('aria-expanded', 'false'); heroEmote(false, b.dataset.emote); });
+  document.addEventListener('click', e => { if (!emoMenu.hidden && !e.target.closest('#emoMenu, #btnEmote')) { emoMenu.hidden = true; emoBtn.setAttribute('aria-expanded', 'false'); } });
+  function heroEmote(isRed, id) {
+    const box = $('heroArt').querySelector(isRed ? '.hero-mini' : '.hero-frog'), em = Outfit.EMOTES.find(x => x.id === id); if (!box || !em) return;
+    clearTimeout(box._emo);
+    if (!box.classList.contains('emoting')) { box.classList.add('emoting'); if (em.sound) Sound[em.sound](); }
+    box.innerHTML = Art.withEmote(isRed ? 'red' : 'green', { outfit: isRed ? Outfit.wornRed : Outfit.worn, char: isRed ? Outfit.charRed : Outfit.char }, id);
+    box._emo = setTimeout(() => { box.classList.remove('emoting'); box.innerHTML = Art.frog(isRed ? 'red' : 'green', { outfit: isRed ? Outfit.wornRed : Outfit.worn, char: isRed ? Outfit.charRed : Outfit.char }); }, em.id === 'roar' ? 2400 : 3000);
+  }
   $('heroArt').addEventListener('click', e => {
     if (!e.target.closest('.hero-frog')) { n = 0; return; }
     const now = Date.now(); n = now - t < 700 ? n + 1 : 1; t = now;
@@ -5653,7 +6100,7 @@ const Wardrobe = (() => {
   // seções e, dentro delas, a ordem das partes; os ganhos vêm primeiro (nessa ordem) e depois os que faltam (na mesma ordem)
   const SECTIONS = [['topo', 'Topo', ['cabeca', 'oculos', 'rosto']], ['corpo', 'Corpo', ['pescoco', 'corpo', 'costas', 'mao']], ['pes', 'Calçados', ['pes']]];
   // seções que abrem e fecham; todas começam fechadas ao entrar. "Abrir tudo" / "Fechar tudo" fica fora da lista
-  const ALLSEC = () => ['amigos'].concat(SECTIONS.map(x => x[0]));
+  const ALLSEC = () => ['amigos', 'emotes'].concat(SECTIONS.map(x => x[0]));
   let closed = [];
   // título com quantos a pessoa já tem e quantos existem na seção: "Amigos (6/12)"
   // isNew: tem item/amigo novo dentro (bolinha vermelha no título, mesmo com a seção fechada)
@@ -5661,12 +6108,13 @@ const Wardrobe = (() => {
   const NONE = '<svg viewBox="0 0 24 24" fill="none" stroke="#8a96a8" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 18L18 6"/></svg>';
   const rank = id => { const i = Career.ORDER.indexOf(id); return i < 0 ? 999 : i; };
   // apetrechos já vistos no guarda-roupa; quem já jogava começa com tudo o que tem como visto
-  const mine = () => Career.owned().concat(Career.chars().filter(c => c !== 'sapo').map(c => 'char:' + c));     // apetrechos e personagens
+  const mine = () => Career.owned().filter(id => !id.startsWith('emote:')).concat(Career.chars().filter(c => c !== 'sapo').map(c => 'char:' + c), Career.emotes().map(e => 'emote:' + e));     // apetrechos, personagens e emotes
   let seen = Store.get('seen', null), fresh = [];
   if (!Array.isArray(seen)) { seen = mine(); Store.set('seen', seen); }
   window.wardNew = () => { $('wardNew').hidden = !mine().some(id => !seen.includes(id)); };
   wardNew();
   let red = false;          // vestindo o sapinho vermelho
+  let stagePlay = null;     // emote tocando agora no palco do guarda-roupa ({ red, id })
   const zoom = zoomable($('wStage'), '.wzoom', '.wzoom > svg');
   // os dois sapos lado a lado; o escolhido (toque nele) tem a vitória-régia em destaque
   function stageFrog(isRed, dx, k = 1) {
@@ -5674,13 +6122,13 @@ const Wardrobe = (() => {
     return `<g class="wfrog${sel ? ' sel' : ''}" data-red="${isRed ? 1 : 0}" transform="translate(${dx} ${(1 - k) * 110}) scale(${k})" role="button" aria-label="Vestir o sapo ${isRed ? 'vermelho' : 'verde'}">
 <ellipse cx="50" cy="97" rx="50" ry="12" fill="#063f78" opacity=".25"/>
 <path d="M4 94 A46 11 0 1 0 96 94 A46 11 0 0 0 56 83 L50 94 L45 83 A46 11 0 0 0 4 94Z" fill="url(#lily)" stroke="${sel ? '#ffd23f' : '#155f1a'}" stroke-width="${sel ? 3 : 1}"/>
-${Art.frog(isRed ? 'red' : 'green', { outfit: o, char: ch, attrs: 'x="0" y="5" width="100" height="100"' })}
+${Art.withEmote(isRed ? 'red' : 'green', { outfit: o, char: ch, attrs: 'x="0" y="5" width="100" height="100"' }, stagePlay && stagePlay.red === isRed ? stagePlay.id : null)}
 <g transform="translate(50 ${sel ? 119.5 : 120.5}) scale(${1 / k}) translate(-50 -119.5)"><rect x="18" y="113" width="64" height="13" rx="6.5" fill="${sel ? '#fffdf4' : 'rgba(255,255,255,.45)'}" stroke="${sel ? '#2fbf3a' : 'none'}" stroke-width="2"/>
 <text x="50" y="122.4" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="8" fill="#123">${ch !== 'sapo' ? Outfit.CHARS.find(c => c.id === ch).name : isRed ? 'Vermelho' : 'Verde'}</text></g></g>`;
   }
   function render() {
     const owned = Career.owned(), have = Career.chars();
-    Outfit.prune(owned); Outfit.pruneChars(have);
+    Outfit.prune(owned); Outfit.pruneChars(have); Outfit.pruneEmotes(Career.emotes());
     const big = Outfit.big(Outfit.worn) || Outfit.big(Outfit.wornRed);
     $('wStage').innerHTML = `<div class="wzoom"><svg viewBox="${big ? '-20 -40 196 172' : '-12 -20 182 150'}" preserveAspectRatio="xMidYMid meet" aria-hidden="false">
 ${stageFrog(false, 0)}${stageFrog(true, 104, .5)}</svg></div>`;
@@ -5691,7 +6139,7 @@ ${stageFrog(false, 0)}${stageFrog(true, 104, .5)}</svg></div>`;
       const pv = `<span class="pv">${c.id === 'sapo' ? Art.frog(red ? 'red' : 'green', { still: true }) : Art.creature(c.id)}</span>`;
       if (!have.includes(c.id)) return `<button type="button" class="witem wchar locked" data-char="${c.id}" aria-label="Personagem ainda não liberado">${pv}<b>???</b></button>`;
       return `<button type="button" class="witem wchar${c.id === cur ? ' worn' : ''}${fresh.includes('char:' + c.id) ? ' new' : ''}" data-char="${c.id}" aria-pressed="${c.id === cur}">${pv}<b>${c.id === 'sapo' && red ? 'Sapo vermelho' : c.name}</b></button>`;
-    }).join('')) + SECTIONS.map(([g, title, parts]) => {
+    }).join('')) + emoteSection(cur) + SECTIONS.map(([g, title, parts]) => {
       const byPart = parts.flatMap(pt => Outfit.ITEMS.filter(it => Outfit.GROUP[it.slot] === pt && (!it.legacy || owned.includes(it.id))).sort((a, b) => rank(a.id) - rank(b.id)));
       const items = byPart.filter(it => owned.includes(it.id)).concat(byPart.filter(it => !owned.includes(it.id)));
       const h = head(g, title, items.filter(it => owned.includes(it.id)).length, items.length, items.some(it => fresh.includes(it.id)));
@@ -5704,12 +6152,28 @@ ${stageFrog(false, 0)}${stageFrog(true, 104, .5)}</svg></div>`;
       }).join('');
     }).join('');
   }
+  // seção dos emotes: "Nenhum" e cada emote, com o personagem do lugar escolhido fazendo o emote (os que faltam: ???)
+  function emoteSection(cur) {
+    const have = Career.emotes(), E = Outfit.EMOTES, on = red ? Outfit.emoteRed : Outfit.emote;
+    const h = head('emotes', 'Emotes', have.length, E.length, fresh.some(id => id.startsWith('emote:')));
+    if (closed.includes('emotes')) return h;
+    return h + `<button type="button" class="witem wnone${on ? '' : ' worn'}" data-emote="" aria-pressed="${!on}"><span class="pv">${NONE}</span><b>Nenhum</b></button>` + E.map(e => {
+      const pv = `<span class="pv">${Art.withEmote(red ? 'red' : 'green', { char: cur }, e.id)}</span>`;
+      if (!have.includes(e.id)) {      // cinza, dizendo onde sai; já chegou nessa fase: botão para jogar de novo e ganhar
+        const again = Career.done > e.fase && Career.playable(e.fase);
+        return `<button type="button" class="witem wemo gray${again ? ' again' : ''}" data-emote="${e.id}" data-lock="1" aria-label="Emote ainda não ganho">${pv}<b>${where('emote:' + e.id)}</b>${again ? '<span class="wplay">▶ Jogar</span>' : ''}</button>`;
+      }
+      return `<button type="button" class="witem wemo${on === e.id ? ' worn' : ''}${fresh.includes('emote:' + e.id) ? ' new' : ''}" data-emote="${e.id}" aria-pressed="${on === e.id}">${pv}<b>${e.name}</b></button>`;
+    }).join('');
+  }
   // onde o apetrecho sai: pântano da fase, pântano com 3★ ou desafio do dia
   function where(id) {
     // depois da fase 100 (Espaço, Cemitério, Amor) cada pântano é segredo até ser aberto: nem o nome dele nem o número da fase
     const R = Career.REGIONS, at = i => { let r = 0, st = 0; R.forEach((x, k) => { if (i >= st) r = k; st += x.count; }); return R[r]; };
     const hide = r => r.bonus ? !Career.bonusOpen : !!r.extra && !Career.isOpen(R.indexOf(r)), nm = r => hide(r) ? '???' : r.name;
     const regOf = c => c.fase != null ? at(c.fase) : R.find(x => x.id === c.at);
+    const em = Outfit.EMOTES.find(x => 'emote:' + x.id === id);
+    if (em) { const r = at(em.fase); return hide(r) ? 'Libera no ???' : em.fase === Career.LAST - 1 ? `Libera ao completar ${r.na} ${r.name}` : `Libera na fase ${em.fase + 1}`; }
     const c = Outfit.CHARS.find(x => x.id === id);
     if (c && c.gift) return 'Libera no Desafio do dia';
     if (c && c.fase != null) { const r = regOf(c); return hide(r) ? 'Chega no ???' : `Chega na fase ${c.fase + 1} ${r.na} ${r.name}`; }
@@ -5729,8 +6193,20 @@ ${stageFrog(false, 0)}${stageFrog(true, 104, .5)}</svg></div>`;
     if (b.dataset.none) { const parts = SECTIONS.find(x => x[0] === b.dataset.none)[2]; Outfit.clear(Object.keys(Outfit.GROUP).filter(sl => parts.includes(Outfit.GROUP[sl])), red); Sound.click(); render(); return; }
     if (b.classList.contains('locked')) {
       Sound.click(); animate(b, [0, -5, 5, -3, 3, 0].map(v => ({ transform: `translateX(${v}px)` })), { duration: 300 });
-      const t = b.querySelector('b'); t.textContent = where(b.dataset.id || b.dataset.char); b.classList.add('hint');
+      const t = b.querySelector('b'); t.textContent = where(b.dataset.id || b.dataset.char || 'emote:' + b.dataset.emote); b.classList.add('hint');
       clearTimeout(b._t); b._t = setTimeout(() => { t.textContent = '???'; b.classList.remove('hint'); }, 2600);
+      return;
+    }
+    if (b.dataset.lock) {      // emote que falta: Jogar abre a fase dele; sem fase alcançada, só balança
+      const e = Outfit.EMOTES.find(x => x.id === b.dataset.emote);
+      if (b.classList.contains('again')) { Sound.click(); Career.replay(e.fase); return; }
+      Sound.click(); animate(b, [0, -5, 5, -3, 3, 0].map(v => ({ transform: `translateX(${v}px)` })), { duration: 300 }); return;
+    }
+    if (b.dataset.emote != null) {      // escolhe o emote do lugar e mostra no palco
+      const id = b.dataset.emote || null; Outfit.setEmote(id, red); Sound.pick();
+      clearTimeout(stagePlay && stagePlay.t); stagePlay = id ? { red, id } : null; render();
+      const em = Outfit.EMOTES.find(x => x.id === id); if (em && em.sound) Sound[em.sound]();
+      if (stagePlay) stagePlay.t = setTimeout(() => { stagePlay = null; if ($('wardrobe').classList.contains('active')) render(); }, id === 'roar' ? 2400 : 3200);
       return;
     }
     if (b.dataset.char) {
@@ -5862,7 +6338,7 @@ const Tests = {
     await Career.ensureBuilt();
     const CL = Career.list;
     const RC = Career.REGIONS.map(r => r.count);
-    t('carreira: 11 pântanos e 100 fases (+10 do Espaço, +10 do Cemitério, +8 do Amor); começa com um pântano curto', Career.TOTAL === 100 && CL.length === 128 && Career.LAST === 128 && RC.length === 14 && RC[1] === 8 && RC[4] === 12 && RC[9] === 7 && RC[11] === 10 && RC[12] === 10 && RC[13] === 8, RC.join(' + '));
+    t('carreira: 11 pântanos e 100 fases (+10 do Espaço, +10 do Cemitério, +8 do Amor, +12 do Interreps = 420 estrelas); começa com um pântano curto', Career.TOTAL === 100 && CL.length === 140 && Career.LAST === 140 && CL.length * 3 === 420 && RC.length === 15 && RC[1] === 8 && RC[4] === 12 && RC[9] === 7 && RC[11] === 10 && RC[12] === 10 && RC[13] === 8 && RC[14] === 12, RC.join(' + '));
     const P = Career.PRIZE, at = (r, n) => P[Career.REGIONS.slice(0, r).reduce((a, R) => a + R.count, 0) + n - 1] || [];
     const last = r => at(r, Career.REGIONS[r].count);
     t('prêmios da trilha: tutorial 1-3, Vans logo no 3º mapa, chapéu/boné na última fase de cada pântano; 38 apetrechos sem repetir',
@@ -5874,8 +6350,19 @@ const Tests = {
     t('estrelas: 3 no mínimo, 2 com +1, 1 acima', starsFor(5, 5) === 3 && starsFor(6, 5) === 2 && starsFor(7, 5) === 1 && starsFor(10, 5) === 1);
     t('tutorial com 1, 2 e 3 sapos verdes', [0, 1, 2].every(i => Rules.greens(CL[i].start) === i + 1));
     t('todas as fases da carreira têm solução', CL.filter(l => !Career.REGIONS[l.region].bonus && !Career.REGIONS[l.region].extra).every(l => !!Solver.solve(l.start)));
-    const XL = CL.filter(l => Career.REGIONS[l.region].extra);
+    const XL = CL.filter(l => Career.REGIONS[l.region].extra && Career.REGIONS[l.region].id !== 'interreps');
     t('Cemitério (cruz) e Amor (coração): 18 fases com solução conferida no tabuleiro do formato', XL.length === 18 && XL.every(l => l.valid && l.solution.length === Rules.greens(l.start) && ['cruzP', 'cruz', 'coracao'].includes(l.start.n)));
+    t('emotes: Six Seven na fase 67, equilíbrio na 5ª do Interreps e ROAAR (com som) ao completar o Interreps, junto do Kingo; cada um desenha em qualquer personagem',
+      Outfit.EMOTES.map(e => e.id + ':' + (e.fase + 1)).join() === 'sixseven:67,bola:133,roar:140' && Outfit.EMOTES[0].name === '67' && Outfit.CHARS.find(c => c.id === 'leao').fase === Career.LAST - 1 && typeof Sound.roar === 'function'
+      && Outfit.EMOTES.every(e => ['sapo', 'elefante', 'leao'].every(c => /class="emo emo-/.test(Art.withEmote('green', { char: c, outfit: { feet: 'oldskool' } }, e.id))))
+      && (Art.withEmote('green', { char: 'bud' }, 'sixseven').match(/class="em-p[lr]"/g) || []).length === 2);
+    const IL = CL.filter(l => Career.REGIONS[l.region].id === 'interreps'), espMax = Math.max(...CL.filter(l => Career.REGIONS[l.region].bonus).map(l => Rules.greens(l.start)));
+    const bls = l => (l.start.b ? BigGeo(l.start.n || 3).CELLS.filter((c, i) => Rules.hasBall(l.start, i)).length : 0);
+    t('Interreps: 12 fases quadradas (3 de 3×3, 4 de 4×4, 5 de 5×5) com bolas que caem, solução conferida respeitando as bolas; 1ª com 1 bola onde o vermelho começa, 2ª com 2',
+      IL.length === 12 && IL.every((l, i) => l.valid && l.solution.length === Rules.greens(l.start) && (l.start.n || 3) === (i < 3 ? 3 : i < 7 ? 4 : 5) && bls(l) >= 1)
+      && bls(IL[0]) === 1 && Rules.hasBall(IL[0].start, IL[0].start.r) && bls(IL[1]) === 2 && Math.max(...IL.map(l => Rules.greens(l.start))) > espMax, IL.map(l => (l.start.n || 3) + ':' + Rules.greens(l.start) + 'v' + bls(l) + 'b').join(' '));
+    { const st = { g: P2[1] + P2[3], r: 0, b: P2[0], x: 0 }, j = Rules.findMove(st, 0, 2), a = j && Rules.apply(st, j);
+      t('bola que cai: o sapo sai da casa com bola, ela cai e ninguém pousa mais lá', !!a && Rules.fallen(a, 0) && !Rules.hasBall(a, 0) && !Rules.legalMoves(a).some(m => m.to === 0)); }
     const BL = CL.filter(l => Career.REGIONS[l.region].bonus);
     t('tabuleiros bônus: 4×4 com 25 casas/96 saltos e 5×5 com 41 casas/192 saltos (casas do meio pulam na horizontal e na vertical)', BigGeo(4).N === 25 && BigGeo(4).JUMPS.length === 96 && BigGeo(5).N === 41 && BigGeo(5).JUMPS.length === 192 && BigGeo(3) === Geo && Geo.JUMPS.length === 32);
     t('10 fases bônus (5 em 4×4, 5 em 5×5), cada solução conferida jogada a jogada até sobrar só o vermelho',
@@ -5914,7 +6401,7 @@ const Tests = {
     t('desafio do dia: presente em rodízio pela data (28/10 iFoodeiro, 29/10 Quadradinho, 30/10 Chanel, 31/10 Bud, 1/11 Perigoso, 2/11 Kiwi)',
       ['2026-10-28', '2026-10-29', '2026-10-30', '2026-10-31', '2026-11-01', '2026-11-02', '2026-10-26'].map(d => Daily.giftOf(d)[0]).join() === 'viseira,chineludinho,char:chanel,char:bud,char:perigoso,char:kiwi,char:kiwi');
     t('personagens: sapo + 6 amigos, cada um chega com um pântano e desenha com qualquer apetrecho',
-      Outfit.CHARS.length === 20 && Outfit.CHARS.slice(1).every(c => (c.gift || c.fase != null || Career.REGIONS.some(R => R.id === c.at)) && Art.creature(c.id, { outfit: { head: 'bolovo', eyes: 'oculos', torso: 'traje' } }).startsWith('<svg')));
+      Outfit.CHARS.length === 22 && Outfit.CHARS.slice(1).every(c => (c.gift || c.fase != null || Career.REGIONS.some(R => R.id === c.at)) && Art.creature(c.id, { outfit: { head: 'bolovo', eyes: 'oculos', torso: 'traje' } }).startsWith('<svg')));
     // 11. áudio
     t('áudio não é criado antes de um gesto', window.__frogGesture ? true : Sound.ctx === null, window.__frogGesture ? 'houve gesto antes do teste' : 'sem gesto: sem AudioContext');
     return { out, fails };
