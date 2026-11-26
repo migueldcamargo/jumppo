@@ -158,7 +158,7 @@ svg{display:block}
 .emo-menu{position:absolute;left:calc(var(--sal) + 2.4rem);bottom:3.85rem;z-index:4;width:3.9rem;transform:translateX(-50%);transform-origin:50% 100%;display:flex;flex-direction:column-reverse;align-items:center;gap:.45rem;
   padding:.5rem 0 .7rem;border-radius:2rem;background:linear-gradient(0deg,#2a0f5e,#3d1a86);box-shadow:0 .3rem 0 rgba(0,0,0,.25),0 .6rem 1.2rem rgba(0,10,40,.35);animation:emoUp .26s ease-out}
 .emo-menu button{width:3.2rem;height:3.2rem;border-radius:50%;display:grid;place-items:center;padding:.2rem;background:linear-gradient(180deg,#c48aff,#8a4ef0);box-shadow:0 .18rem 0 #1c0844;color:#fff;font-weight:900;font-size:.62rem;line-height:1.05;text-align:center;letter-spacing:.01em;text-shadow:0 1px 0 rgba(0,0,0,.25);animation:emoPop .3s ease-out backwards}
-.emo-menu button.big{font-size:1.05rem}
+.emo-menu button.big{font-size:1.05rem}.emo-menu button.long{font-size:.5rem}
 .emo-menu button:active{transform:translateY(.12rem);box-shadow:0 .06rem 0 #1c0844}
 @keyframes emoUp{from{transform:translateX(-50%) scaleY(0);opacity:.4}to{transform:translateX(-50%) scaleY(1);opacity:1}}
 @keyframes emoPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
@@ -182,6 +182,48 @@ svg{display:block}
 @keyframes paw67r{from{transform:translate(4px,-14px) scale(1,-1)}to{transform:translate(4px,-27px) scale(1,-1)}}
 .emo-sixseven .fbody{transform-box:view-box;transform-origin:50px 90px;animation:bob67 .64s ease-in-out infinite}
 @keyframes bob67{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+/* tchauzinho: a patinha direita sobe e acena */
+.emo-tchau .em-pr{transform-box:view-box;transform-origin:65px 87px;animation:tchau .42s ease-in-out infinite alternate}
+@keyframes tchau{from{transform:translate(24px,-58px) rotate(-150deg)}to{transform:translate(24px,-58px) rotate(-210deg)}}
+.emo-tchau .fbody{transform-box:view-box;transform-origin:50px 90px;transform:rotate(-3deg)}
+/* língua: mosca rodeando; a língua sai, pega e volta */
+.emo-lingua .em-tongue{stroke-dasharray:100;stroke-dashoffset:100;animation:tongue 2.6s ease-in-out infinite}
+@keyframes tongue{0%,48%{stroke-dashoffset:100}58%{stroke-dashoffset:0}70%,100%{stroke-dashoffset:100}}
+.emo-lingua .em-fly{transform-box:view-box;transform-origin:84px 20px;animation:fly 2.6s linear infinite}
+@keyframes fly{0%{transform:translate(-8px,10px);opacity:1}12%{transform:translate(6px,-6px)}24%{transform:translate(-4px,-10px)}36%{transform:translate(8px,6px)}50%,58%{transform:translate(0,0);opacity:1}59%,92%{opacity:0;transform:translate(0,0)}100%{opacity:1;transform:translate(-8px,10px)}}
+.emo-lingua .fbody{transform-box:view-box;transform-origin:50px 90px;animation:chew 2.6s ease-in-out infinite}
+@keyframes chew{0%,70%,100%{transform:scale(1)}76%,88%{transform:scale(1.04,.96)}82%,94%{transform:scale(.98,1.02)}}
+/* dormindo: respiração lenta e zzz subindo */
+.emo-dormindo .fbody{transform-box:view-box;transform-origin:50px 90px;animation:sleep 2.4s ease-in-out infinite}
+@keyframes sleep{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(-5deg) scale(1.03,.97)}}
+.emo-dormindo .em-z text{animation:zz 2.4s ease-out infinite;opacity:0}.emo-dormindo .em-z .z2{animation-delay:.6s}.emo-dormindo .em-z .z3{animation-delay:1.2s}
+@keyframes zz{0%{opacity:0;transform:translate(0,6px)}20%{opacity:1}100%{opacity:0;transform:translate(6px,-10px)}}
+/* passinho: rebola de um lado para o outro, com notinhas */
+.emo-passinho .fbody{transform-box:view-box;transform-origin:50px 90px;animation:passo .8s ease-in-out infinite}
+@keyframes passo{0%,100%{transform:translate(-5px,0) rotate(-8deg)}25%,75%{transform:translate(0,-4px) rotate(0)}50%{transform:translate(5px,0) rotate(8deg)}}
+.emo-passinho .em-notes text{animation:zz 1.6s ease-out infinite}.emo-passinho .em-notes .n2{animation-delay:.8s}
+/* dab: cabeça baixa num braço, o outro esticado para o alto */
+.emo-dab .fbody{transform-box:view-box;transform-origin:50px 90px;animation:dabB 1.8s ease-in-out infinite}
+@keyframes dabB{0%,18%,86%,100%{transform:rotate(0)}26%,76%{transform:rotate(-12deg) translateX(-3px)}}
+.emo-dab .em-pr,.emo-dab .em-pl{transform-box:view-box;animation:1.8s ease-in-out infinite}
+.emo-dab .em-pr{transform-origin:65px 87px;animation-name:dabR}.emo-dab .em-pl{transform-origin:35px 87px;animation-name:dabL}
+@keyframes dabR{0%,18%,86%,100%{transform:none}26%,76%{transform:translate(30px,-74px) rotate(-130deg)}}
+@keyframes dabL{0%,18%,86%,100%{transform:none}26%,76%{transform:translate(20px,-58px) rotate(-60deg)}}
+/* mortal: agacha, dá um mortal para trás e cai */
+.emo-mortal .fbody{transform-box:view-box;transform-origin:50px 56px;animation:mortal 1.9s ease-in-out infinite}
+@keyframes mortal{0%,28%{transform:none}36%{transform:translateY(5px) scale(1.06,.9)}46%{transform:translateY(-44px) rotate(-60deg)}62%{transform:translateY(-44px) rotate(-300deg)}74%{transform:translateY(4px) rotate(-360deg) scale(1.08,.9)}84%,100%{transform:rotate(-360deg)}}
+/* coraçãozinho: as duas patinhas se juntam em coração no peito e sobem coraçõezinhos */
+.emo-coracao .em-pl,.emo-coracao .em-pr{transform-box:view-box;animation:1s ease-in-out infinite alternate}
+.emo-coracao .em-pl{transform-origin:35px 87px;animation-name:coraL}.emo-coracao .em-pr{transform-origin:65px 87px;animation-name:coraR}
+@keyframes coraL{from{transform:translate(10px,-34px) rotate(-140deg)}to{transform:translate(11px,-36px) rotate(-150deg) scale(1.08)}}
+@keyframes coraR{from{transform:translate(-10px,-34px) rotate(140deg)}to{transform:translate(-11px,-36px) rotate(150deg) scale(1.08)}}
+.emo-coracao .em-hearts path{transform-box:fill-box;transform-origin:50% 50%;animation:heartUp 1.8s ease-out infinite;opacity:0}.emo-coracao .em-hearts .h1{animation-delay:.6s}.emo-coracao .em-hearts .h2{animation-delay:1.2s}
+@keyframes heartUp{0%{opacity:0;translate:0 8px}20%{opacity:1}100%{opacity:0;translate:0 -14px}}
+/* malabares: patinhas para cima alternando e três bolinhas em cascata */
+.emo-malabares .em-pl,.emo-malabares .em-pr{transform-box:view-box;animation:paw67 .3s ease-in-out infinite alternate}
+.emo-malabares .em-pl{transform-origin:35px 87px}.emo-malabares .em-pr{transform-origin:65px 87px;animation-name:paw67r;animation-delay:-.3s}
+.emo-malabares .em-juggle circle{animation:juggle 1.2s linear infinite}.emo-malabares .em-juggle .j1{animation-delay:-.4s}.emo-malabares .em-juggle .j2{animation-delay:-.8s}
+@keyframes juggle{0%{transform:translate(28px,60px)}10%{transform:translate(14px,26px)}22%{transform:translate(26px,-12px)}33%{transform:translate(50px,-20px)}44%{transform:translate(74px,-12px)}56%{transform:translate(86px,26px)}66%{transform:translate(72px,60px)}100%{transform:translate(28px,60px)}}      /* "chuveiro": sobe pela esquerda, passa por cima da cabeça, desce pela direita e volta de pata em pata */
 .emo-bola .fbody{transform-box:view-box;transform-origin:50px 92px;animation:bal 1.5s ease-in-out infinite alternate}
 @keyframes bal{from{transform:translate(0,-35px) scale(.86) rotate(-8deg)}to{transform:translate(0,-35px) scale(.86) rotate(8deg)}}
 .emo-bola .em-ball{transform-box:view-box;transform-origin:50px 75px;animation:roll 1.5s ease-in-out infinite alternate}
@@ -1030,7 +1072,7 @@ canvas.bigbang{position:absolute;inset:0;width:100%;height:100%;z-index:400;poin
 
 <script>
 'use strict';
-const BUILD = '2026-11-26.1445';
+const BUILD = '2026-11-26.1450';
 const LINK = 'jumppo.com.br';     // endereço do jogo nas mensagens do zap (sem https:// e sem barra final: o WhatsApp ainda reconhece o link)      // versão publicada: trocada pela data e hora a cada publicação (ver Update, no fim); 'dev' não confere
 /* =====================================================================
    JUMPPO (antes Froggo) — jogo de sapos saltadores (peg-solitaire), arquivo único e offline.
@@ -1423,7 +1465,7 @@ const Art = {
      (31,26)/(69,26), corpo em (50,66), pés em y≈86 — para todos os apetrechos servirem em todos. */
   creature(kind, opts = {}) {
     const o = opts.outfit || {};
-    const L = Outfit.layers(o, !!opts.red, opts.emote === 'sixseven');
+    const L = Outfit.layers(o, !!opts.red, ['sixseven', 'tchau', 'dab', 'coracao', 'malabares'].includes(opts.emote));
     const g = (id, a, b, c) => `<radialGradient id="${id}" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
     const eyes = (iris = '#0d1b26', lid = null, ring = null) => `${ring ? `<circle cx="31" cy="27" r="14" fill="${ring}"/><circle cx="69" cy="27" r="14" fill="${ring}"/>` : ''}
   <circle cx="31" cy="26" r="11" fill="url(#eyeW)"/><circle cx="69" cy="26" r="11" fill="url(#eyeW)"/>
@@ -1806,7 +1848,7 @@ ${shine}`;
   /* Patinhas da frente (as que apoiam no chão): no emote Six Seven cada uma vai num grupo próprio (recortado na metade do corpo),
      para virar de sola para cima e subir e descer alternadas; sem emote, ficam como estão. */
   paws(p, emote) {
-    if (emote !== 'sixseven') return p;
+    if (!['sixseven', 'tchau', 'dab', 'coracao', 'malabares'].includes(emote)) return p;
     return `<defs><clipPath id="emPL"><rect x="-30" y="-30" width="80" height="160"/></clipPath><clipPath id="emPR"><rect x="50" y="-30" width="80" height="160"/></clipPath></defs>
 <g class="em-pl"><g clip-path="url(#emPL)">${p}</g></g><g class="em-pr"><g clip-path="url(#emPR)">${p}</g></g>`;
   },
@@ -1819,6 +1861,23 @@ ${shine}`;
     if (!id || !svg) return svg;
     const tag = svg.match(/^<svg[^>]*>/)[0], cls = 'emo emo-' + id;
     let out = svg.replace(tag, /class="/.test(tag) ? tag.replace('class="', `class="${cls} `) : tag.replace('<svg', `<svg class="${cls}"`));
+    const tone = char === 'sapo' ? (out.includes('url(#rB') ? '#e83a2e' : '#4cbf38') : ((out.match(/offset="\.6" stop-color="(#[0-9a-fA-F]{3,6})"/) || [])[1] || '#9aa0aa');      // cor do corpo (pálpebras do Dormindo)
+    const addIn = extra => { const at = out.lastIndexOf('</g>', out.lastIndexOf('</svg>')); out = out.slice(0, at) + extra + out.slice(at); };      // dentro do corpo
+    const addOut = extra => { out = out.slice(0, out.lastIndexOf('</svg>')) + extra + '</svg>'; };      // por cima, parado
+    if (id === 'lingua') {      // uma mosca rodeando; a língua sai da boca, pega a mosca e volta
+      const m = Art.moodFace(null, char, 'where') || [50, 50], x = m[0], y = m[1] + 1;
+      addIn(`<path class="em-tongue" d="M${x} ${y} Q${(x + 84) / 2} ${y - 22} 84 20" pathLength="100" stroke="#ff7a9a" stroke-width="3.6" fill="none" stroke-linecap="round"/>`);
+      addOut(`<g class="em-fly"><ellipse cx="84" cy="20" rx="2.4" ry="1.8" fill="#1a1a22"/><ellipse cx="82.6" cy="17.8" rx="2" ry="1.2" fill="#dff4ff" opacity=".85"/><ellipse cx="85.6" cy="17.8" rx="2" ry="1.2" fill="#dff4ff" opacity=".85"/></g>`);
+    } else if (id === 'dormindo') {      // olhos fechados (pálpebra da cor do personagem) e zzz subindo
+      addIn(`<g class="em-lids">${[31, 69].map(cx => `<ellipse cx="${cx}" cy="26" rx="12" ry="11.6" fill="${tone}"/><path d="M${cx - 9} 27 Q${cx} 33 ${cx + 9} 27" stroke="#1a1a22" stroke-width="1.8" fill="none" stroke-linecap="round"/>`).join('')}</g>`);
+      addOut(`<g class="em-z" font-family="'Arial Black',sans-serif" font-weight="900" fill="#fff" stroke="#3a4a7a" stroke-width=".7"><text class="z1" x="74" y="14" font-size="9">z</text><text class="z2" x="82" y="4" font-size="12">z</text><text class="z3" x="92" y="-8" font-size="15">Z</text></g>`);
+    } else if (id === 'passinho') {
+      addOut(`<g class="em-notes" fill="#fff" stroke="#3a2a6a" stroke-width=".5" font-size="11" font-weight="900"><text class="n1" x="10" y="20">♪</text><text class="n2" x="84" y="14">♫</text></g>`);
+    } else if (id === 'coracao') {
+      addOut(`<g class="em-hearts">${[[50, 30, 1], [40, 22, .6], [60, 20, .7]].map(([hx, hy, k], q) => `<path class="h${q}" transform="translate(${hx} ${hy}) scale(${k})" d="M0 6 C-9 0 -7 -8 -2.6 -7 Q-.8 -6.4 0 -4 Q.8 -6.4 2.6 -7 C7 -8 9 0 0 6 Z" fill="#ff4f8b" stroke="#b81f55" stroke-width=".6"/>`).join('')}</g>`);
+    } else if (id === 'malabares') {      // três bolinhas coloridas jogadas de uma pata para a outra por cima da cabeça
+      addOut(`<g class="em-juggle">${['#e8264f', '#ffd23f', '#2b7de9'].map((c, q) => `<circle class="j${q}" r="4.4" fill="${c}" stroke="#1a1a22" stroke-opacity=".35" stroke-width=".6"/>`).join('')}</g>`);
+    }
     if (id === 'bola') {
       let band = ''; for (let i = 0; i < 7; i++) band += `<path d="M${36 + i * 4.6} 73 l2.3 -2.6 2.3 2.6 -2.3 2.6z" fill="${i % 2 ? '#2fb3a8' : '#fff6d0'}"/>`;
       const ball = `<g class="em-ball"><circle cx="50" cy="75" r="18" fill="#f2b52a" stroke="#8a5a00" stroke-width="1.1"/><path d="M32.4 70.6 Q50 64 67.6 70.6 V77 Q50 70.6 32.4 77 Z" fill="#c8352b"/>${band}
@@ -1842,7 +1901,7 @@ ${shine}`;
     const line = red ? '#5c0808' : '#0f3d12';
     const d = opts.delay || 0;
     // apetrechos do guarda-roupa (o sapo do jogador é o verde)
-    const L = opts.outfit ? Outfit.layers(opts.outfit, red, opts.emote === 'sixseven') : { back: '', head: '', under: '', front: '', eyes: '', hand: '', top: '', feet: '' };
+    const L = opts.outfit ? Outfit.layers(opts.outfit, red, ['sixseven', 'tchau', 'dab', 'coracao', 'malabares'].includes(opts.emote)) : { back: '', head: '', under: '', front: '', eyes: '', hand: '', top: '', feet: '' };
     // pintinhas: marca o vermelho também para quem não distingue as cores
     const spots = red ? '<g fill="#7a0a0a" opacity=".42"><circle cx="50" cy="31" r="2.6"/><circle cx="43.5" cy="35.5" r="1.7"/><circle cx="56.5" cy="35.5" r="1.7"/></g>' : '';
     const cls = [opts.cls, opts.outfit && Outfit.flies(opts.outfit) ? 'fly' : ''].filter(Boolean).join(' ');   // fly: flutuando (mochila a jato, foguete)
@@ -2116,6 +2175,7 @@ ${tempo ? `<text x="112.5" y="82" text-anchor="middle" font-family="Arial, Helve
       elefante: { rm: ['<path d="M40.6 55.6 Q44.6 61 50 59.6"'], m: [43, 58.6, 11, '#3a3e48'] }
     }[char];
     if (F && mood && F.mood && F.mood[mood]) for (const [a, b] of F.mood[mood]) svg = svg.split(a).join(b);      // troca de sobrancelha/pálpebra conforme a cara
+    if (mood === 'where') return F ? F.m : null;      // posição da boca [x, y, largura, cor] (emote da língua)
     if (mood === 'roar' && !F) return { svg, mouth: '' };
     if (!F || !mood || (mood === 'joy' && F.keep)) return svg;
     for (const [a, b] of F.sub || []) svg = svg.split(a).join(b);
@@ -2813,9 +2873,14 @@ ${zig}<path d="${band}" fill="${W}" stroke="${WD}" stroke-width="1"/>
   let char = Store.get('char', 'sapo'), charRed = Store.get('charRed', 'sapo');
   /* Emotes: animação que o personagem faz na vitória e ao tocar nele na tela inicial; cada lugar (o seu e o do vermelho) escolhe um.
      fase: libera ao vencer essa fase (índice), mesmo refazendo: quem já tinha passado dela não ganha sozinho, refaz a fase pelo botão
-     Jogar do guarda-roupa. 67 na fase 67; jumbbo (equilíbrio na bola) na 5ª fase do Interreps (133), junto do Tromba;
+     Jogar do guarda-roupa. Tchauzinho na 11 (fim do Pântano Tranquilo), Língua pegando mosca na 31 (fim da Praia), Dormindo (com ronco)
+     na 50 (Nebuloso), Passinho na 60 (Carnaval), 67 na fase 67, Dab na 80 (Skatepark), Mortal na 100 (troféu), Coraçãozinho na 125 (Amor),
+     Malabares na 136; jumbbo (equilíbrio na bola) na 5ª fase do Interreps (133), junto do Tromba;
      miau (rosnado com som de ROAR) ao completar o Interreps, junto do Kingo. */
-  const EMOTES = [{ id: 'sixseven', name: '67', fase: 66 }, { id: 'bola', name: 'jumbbo', fase: 132 }, { id: 'roar', name: 'miau', fase: 139, sound: 'roar' }];      // miau: chama miau, mas ruge (som de ROAR)
+  const EMOTES = [{ id: 'tchau', name: 'Tchauzinho', fase: 10 }, { id: 'lingua', name: 'Língua', fase: 30 }, { id: 'dormindo', name: 'Dormindo', fase: 49, sound: 'snore', dur: 3600 },
+    { id: 'passinho', name: 'Passinho', fase: 59 }, { id: 'sixseven', name: '67', fase: 66 }, { id: 'dab', name: 'Dab', fase: 79 }, { id: 'mortal', name: 'Mortal', fase: 99 },
+    { id: 'coracao', name: 'Coraçãozinho', fase: 124 }, { id: 'bola', name: 'jumbbo', fase: 132 }, { id: 'malabares', name: 'Malabares', fase: 135 },
+    { id: 'roar', name: 'miau', fase: 139, sound: 'roar', dur: 2400 }];      // miau: chama miau, mas ruge (som de ROAR)
   let emote = Store.get('emote', null), emoteRed = Store.get('emoteRed', null);
   if (char === charRed && char !== 'sapo') { charRed = 'sapo'; Store.set('charRed', charRed); }     // verde e vermelho não podem ser o mesmo personagem (só o sapo)
   const big = o => flies(o) || !!(o && o.ride);       // ocupa mais espaço em volta do sapo (chama, caixa)
@@ -2968,6 +3033,11 @@ const Sound = (() => {
     },
     // bola de equilíbrio caindo: rola, despenca e bate lá embaixo
     fall() { if (!ok()) return; const t = ctx.currentTime; tone(520, t, .35, { to: 120, type: 'triangle', vol: .16 }); tone(90, t + .34, .18, { to: 50, vol: .3 }); noise(t + .34, .12, { freq: 600, q: 1, vol: .14 }); },
+    // ronco (emote Dormindo): dois roncos graves com o assobio do ar saindo
+    snore() {
+      if (!ok()) return; const t = ctx.currentTime;
+      [0, 1.4].forEach(d => { tone(78, t + d, .75, { to: 62, type: 'sawtooth', vol: .1, filter: 380, attack: .25 }); noise(t + d, .75, { freq: 320, q: .7, vol: .2 }); tone(760, t + d + .85, .35, { to: 520, type: 'sine', vol: .025, attack: .08 }); });
+    },
     // ROAAR do Kingo: rosnado grave (dentes de serra desafinados, voz tremendo) num filtro de "ó", com sopro de ar por baixo
     roar() {
       if (!ok()) return;
@@ -6078,7 +6148,7 @@ const ProgressPanel = (() => {
     e.stopPropagation(); Sound.click();
     if (!emoMenu.hidden) { emoMenu.hidden = true; emoBtn.setAttribute('aria-expanded', 'false'); return; }
     const have = Career.emotes();
-    emoMenu.innerHTML = Outfit.EMOTES.filter(x => have.includes(x.id)).map((x, k) => `<button type="button" role="menuitem" data-emote="${x.id}" class="${x.name.length <= 3 ? 'big' : ''}" style="animation-delay:${(.08 + k * .06).toFixed(2)}s">${x.name}</button>`).join('');
+    emoMenu.innerHTML = Outfit.EMOTES.filter(x => have.includes(x.id)).map((x, k) => `<button type="button" role="menuitem" data-emote="${x.id}" class="${x.name.length <= 3 ? 'big' : x.name.length > 9 ? 'long' : ''}" style="animation-delay:${(.08 + k * .06).toFixed(2)}s">${x.name}</button>`).join('');
     emoMenu.hidden = false; emoBtn.setAttribute('aria-expanded', 'true');
   });
   emoMenu.addEventListener('click', e => { const b = e.target.closest('button[data-emote]'); if (!b) return; e.stopPropagation(); emoMenu.hidden = true; emoBtn.setAttribute('aria-expanded', 'false'); heroEmote(false, b.dataset.emote); });
@@ -6088,7 +6158,7 @@ const ProgressPanel = (() => {
     clearTimeout(box._emo);
     if (!box.classList.contains('emoting')) { box.classList.add('emoting'); if (em.sound) Sound[em.sound](); }
     box.innerHTML = Art.withEmote(isRed ? 'red' : 'green', { outfit: isRed ? Outfit.wornRed : Outfit.worn, char: isRed ? Outfit.charRed : Outfit.char }, id);
-    box._emo = setTimeout(() => { box.classList.remove('emoting'); box.innerHTML = Art.frog(isRed ? 'red' : 'green', { outfit: isRed ? Outfit.wornRed : Outfit.worn, char: isRed ? Outfit.charRed : Outfit.char }); }, em.id === 'roar' ? 2400 : 3000);
+    box._emo = setTimeout(() => { box.classList.remove('emoting'); box.innerHTML = Art.frog(isRed ? 'red' : 'green', { outfit: isRed ? Outfit.wornRed : Outfit.worn, char: isRed ? Outfit.charRed : Outfit.char }); }, em.dur || 3000);
   }
   $('heroArt').addEventListener('click', e => {
     if (!e.target.closest('.hero-frog')) { n = 0; return; }
@@ -6224,7 +6294,7 @@ ${stageFrog(false, 0)}${stageFrog(true, 104, .5)}</svg></div>`;
       const id = b.dataset.emote || null; Outfit.setEmote(id, red); Sound.pick();
       clearTimeout(stagePlay && stagePlay.t); stagePlay = id ? { red, id } : null; render();
       const em = Outfit.EMOTES.find(x => x.id === id); if (em && em.sound) Sound[em.sound]();
-      if (stagePlay) stagePlay.t = setTimeout(() => { stagePlay = null; if ($('wardrobe').classList.contains('active')) render(); }, id === 'roar' ? 2400 : 3200);
+      if (stagePlay) stagePlay.t = setTimeout(() => { stagePlay = null; if ($('wardrobe').classList.contains('active')) render(); }, em && em.dur || 3200);
       return;
     }
     if (b.dataset.char) {
@@ -6371,7 +6441,7 @@ const Tests = {
     const XL = CL.filter(l => Career.REGIONS[l.region].extra && Career.REGIONS[l.region].id !== 'interreps');
     t('Cemitério (cruz) e Amor (coração): 18 fases com solução conferida no tabuleiro do formato', XL.length === 18 && XL.every(l => l.valid && l.solution.length === Rules.greens(l.start) && ['cruzP', 'cruz', 'coracao'].includes(l.start.n)));
     t('emotes: Six Seven na fase 67, equilíbrio na 5ª do Interreps e ROAAR (com som) ao completar o Interreps, junto do Kingo; cada um desenha em qualquer personagem',
-      Outfit.EMOTES.map(e => e.id + ':' + (e.fase + 1)).join() === 'sixseven:67,bola:133,roar:140' && Outfit.EMOTES[0].name === '67' && Outfit.CHARS.find(c => c.id === 'leao').fase === Career.LAST - 1 && typeof Sound.roar === 'function'
+      Outfit.EMOTES.map(e => e.id + ':' + (e.fase + 1)).join() === 'tchau:11,lingua:31,dormindo:50,passinho:60,sixseven:67,dab:80,mortal:100,coracao:125,bola:133,malabares:136,roar:140' && Outfit.EMOTES[4].name === '67' && typeof Sound.snore === 'function' && Outfit.CHARS.find(c => c.id === 'leao').fase === Career.LAST - 1 && typeof Sound.roar === 'function'
       && Outfit.EMOTES.every(e => ['sapo', 'elefante', 'leao'].every(c => /class="emo emo-/.test(Art.withEmote('green', { char: c, outfit: { feet: 'oldskool' } }, e.id))))
       && (Art.withEmote('green', { char: 'bud' }, 'sixseven').match(/class="em-p[lr]"/g) || []).length === 2);
     const IL = CL.filter(l => Career.REGIONS[l.region].id === 'interreps'), espMax = Math.max(...CL.filter(l => Career.REGIONS[l.region].bonus).map(l => Rules.greens(l.start)));
