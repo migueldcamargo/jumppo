@@ -552,12 +552,12 @@ canvas.confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:
 .prize-won{display:flex;align-items:center;gap:.5rem;padding:.4rem .8rem;border-radius:1rem;background:#fff4c2;box-shadow:inset 0 0 0 2px #ffd23f;font-weight:900;font-size:.92rem}
 .prize-won svg{width:2.4rem;height:2.4rem;flex:none}
 .prize-won{flex-wrap:wrap;justify-content:center}
-/* ganhou item: o item pula e treme, e o botão verde de seguir enche da esquerda para a direita em 1 s antes de liberar */
+/* ganhou item: o item pula e treme, e o botão verde de seguir enche da esquerda para a direita em 2,5 s antes de liberar */
 .prize-won.pop{animation:prizePop 1s ease-out}
 @keyframes prizePop{0%{transform:scale(.5);opacity:0}25%{transform:scale(1.14);opacity:1}40%{transform:scale(1.06) rotate(-4deg)}55%{transform:scale(1.06) rotate(4deg)}70%{transform:rotate(-3deg)}85%{transform:rotate(2deg)}100%{transform:none}}
 #btnNewWin{position:relative;isolation:isolate;overflow:hidden}
 #btnNewWin.charging,#btnNewWin.charging:disabled{filter:none;opacity:1;background:#9ccfa3;box-shadow:0 .25rem 0 #6b9a72}
-#btnNewWin.charging::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#5fe06a,#2fbf3a);transform-origin:0 50%;animation:charge 1s linear forwards}
+#btnNewWin.charging::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#5fe06a,#2fbf3a);transform-origin:0 50%;animation:charge 2.5s linear forwards}
 @keyframes charge{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .gift-ov{z-index:60;background:rgba(0,20,40,.35)}
 .panel.gift{width:min(100%,19rem);display:flex;flex-direction:column;align-items:center;gap:.6rem;text-align:center;padding:1.4rem 1rem 1.1rem;
@@ -1080,7 +1080,7 @@ canvas.bigbang{position:absolute;inset:0;width:100%;height:100%;z-index:400;poin
 
 <script>
 'use strict';
-const BUILD = '2026-12-24.1904';
+const BUILD = '2026-12-24.1910';
 const LINK = 'jumppo.com.br';     // endereço do jogo nas mensagens do zap (sem https:// e sem barra final: o WhatsApp ainda reconhece o link)      // versão publicada: trocada pela data e hora a cada publicação (ver Update, no fim); 'dev' não confere
 /* =====================================================================
    JUMPPO (antes Froggo) — jogo de sapos saltadores (peg-solitaire), arquivo único e offline.
@@ -3917,7 +3917,7 @@ const UI = (() => {
     $('winTitle').textContent = title; $('btnNewWin').textContent = next; $('winStars').innerHTML = stars;
     $('winPrize').classList.toggle('hidden', !prize);
     { const nb = $('btnNewWin'); clearTimeout(nb._ch); nb.classList.remove('charging'); nb.disabled = false;
-      if (prize) { void nb.offsetWidth; nb.classList.add('charging'); nb.disabled = true; nb._ch = setTimeout(() => { nb.classList.remove('charging'); nb.disabled = false; }, 1000);      // dá tempo de ver o item ganho
+      if (prize) { void nb.offsetWidth; nb.classList.add('charging'); nb.disabled = true; nb._ch = setTimeout(() => { nb.classList.remove('charging'); nb.disabled = false; }, 2500);      // dá tempo de ver o item ganho
         const wp = $('winPrize'); wp.classList.remove('pop'); void wp.offsetWidth; if (!reduceMotion()) wp.classList.add('pop'); } }
     if (prize) $('winPrize').innerHTML = prize.map(id => Outfit.preview(id)).join('') + `<span>Você ganhou: ${prize.map(id => Outfit.BY[id].name).join(' e ')}!</span><button type="button" class="use-now" data-ids="${prize.join(',')}">Usar agora</button><button type="button" class="go-ward">Guarda-roupa</button>`;
     $('ovWin').classList.add('show'); Base.dim(true);
