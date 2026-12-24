@@ -1072,7 +1072,7 @@ canvas.bigbang{position:absolute;inset:0;width:100%;height:100%;z-index:400;poin
 
 <script>
 'use strict';
-const BUILD = '2026-12-24.1841';
+const BUILD = '2026-12-24.1852';
 const LINK = 'jumppo.com.br';     // endereço do jogo nas mensagens do zap (sem https:// e sem barra final: o WhatsApp ainda reconhece o link)      // versão publicada: trocada pela data e hora a cada publicação (ver Update, no fim); 'dev' não confere
 /* =====================================================================
    JUMPPO (antes Froggo) — jogo de sapos saltadores (peg-solitaire), arquivo único e offline.
@@ -2624,6 +2624,22 @@ ${vest}<g transform="translate(100 0) scale(-1 1)">${vest}</g>
 <text x="50" y="76.4" text-anchor="middle" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-style="italic" font-size="7.4" fill="none" stroke="#2c5f86" stroke-width=".5" letter-spacing=".2">COLD</text>
 <text x="50" y="80.6" text-anchor="middle" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-size="3.4" fill="#2c5f86" letter-spacing=".7">FRONT</text>
 <text x="52" y="84" text-anchor="middle" font-family="'Brush Script MT','Segoe Script',cursive" font-style="italic" font-size="3.2" fill="#2c5f86">Racing</text>`;
+      } },
+    { id: 'lostee', name: 'lost', slot: 'torso', box: '14 54 72 40',
+      // camiseta branca da Lost Enterprises (fase 15, junto com o Lunis): hambúrguer pingando queijo no peito, frase e logo laranja embaixo
+      svg: () => {
+        const shape = 'M33 59 Q41 66.4 50 66.4 Q59 66.4 67 59 L74 60 Q81 63 85 69 L86 80 Q50 93 14 80 L15 69 Q19 63 26 60 Z';
+        let seeds = ''; [[44, 69.4], [47.4, 68.4], [51, 68.2], [54.4, 68.8], [57.6, 69.8], [45.8, 70.8], [49.4, 70.2], [53, 70.4], [56, 71.2]].forEach(([x, y]) => { seeds += `<ellipse cx="${x}" cy="${y}" rx=".55" ry=".35" fill="#fff7df"/>`; });
+        return `<defs><clipPath id="lsB"><ellipse cx="50" cy="66" rx="31.6" ry="24.6"/></clipPath></defs>
+<g clip-path="url(#lsB)"><path d="${shape}" fill="#fbfbf8"/><path d="M22 64 Q19 71 21 78 M78 64 Q81 71 79 78" stroke="#dcdcd6" stroke-width=".9" fill="none"/><path d="M15 81 Q50 93 85 81" stroke="#dcdcd6" stroke-width="1" fill="none"/></g>
+<path d="M33 59 Q41 66.4 50 66.4 Q59 66.4 67 59" stroke="#ececE6" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M33.6 60.2 Q41 67.4 50 67.4 Q59 67.4 66.4 60.2" stroke="#d2d2cb" stroke-width=".5" fill="none"/>
+<g transform="translate(50.5 73) scale(.88) translate(-50.5 -74.4)"><g stroke="#1a1410" stroke-width=".45" stroke-linejoin="round"><path d="M41.6 72.6 Q41.4 67 50.6 66.8 Q59.6 67 59.4 72.6 Z" fill="#e7c48a"/>
+<path d="M41 72.4 Q43 71 45 72.6 Q47 71 49 72.6 Q51 71 53 72.6 Q55 71 57 72.6 Q59 71 60.2 72.6 L59.6 73.6 H41.4 Z" fill="#7fd040"/>
+<rect x="41.6" y="73.4" width="17.8" height="3.8" rx="1.4" fill="#8a5232"/><path d="M41.4 73.4 H59.6 L58.6 75 Q58 77.6 57.4 75.2 Q56 74.6 54.6 75.6 Q54 78 53.4 75.6 Q51 74.8 48.6 75.4 Q48 78.4 47.2 75.4 Q45 74.6 43.4 75.2 Q42.8 77 42.2 75 Z" fill="#ffd23f"/>
+<path d="M41.8 77.2 H59.2 Q59 80 50.6 80.2 Q42 80 41.8 77.2 Z" fill="#e2b878"/><path d="M42 75.8 Q40.6 78.6 41.2 80.6 Q42.2 81.4 42.6 79.6 Z" fill="#ffd23f"/></g>${seeds}</g>
+<g fill="#ee7a2a" transform="translate(0 -3)"><circle cx="45" cy="84" r="2" fill="none" stroke="#ee7a2a" stroke-width=".9"/><path d="M42.4 84.8 Q45 82.4 48 83.4" stroke="#ee7a2a" stroke-width=".7" fill="none"/>
+<text x="48.2" y="84.2" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-size="2.9">Lost</text><text x="48.2" y="86.2" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-size="1.7">Enterprises</text>
+<text x="36.6" y="83.4" font-family="'Arial Black',Arial,sans-serif" font-style="italic" font-size="1.4">"DO WHAT</text><text x="36.4" y="85" font-family="'Arial Black',Arial,sans-serif" font-style="italic" font-size="1.4">TASTES RIGHT"</text></g>`;
       } },
     { id: 'vanslide', name: 'Chinas', slot: 'feet', open: true, box: '16 76 68 24',
       // chinelo slide preto com tira larga e VANS em branco; solado por baixo dos pés (sole), tira por cima (svg), dedinhos aparecendo
@@ -4739,7 +4755,7 @@ const Career = (() => {
     const at = (id, n, ...ids) => { PRIZE[S[REGIONS.findIndex(R => R.id === id)] + n - 1] = ids; };      // pântano (id), mapa n
     at('tutorial', 1, 'cardigan'); at('tutorial', 2, 'coldtee'); at('tutorial', 3, 'vanslide');
     at('iniciante', 3, 'oldskool'); at('iniciante', 6, 'oculos'); at('iniciante', 8, 'bolovo');                 // Tranquilo
-    at('montemor', 4, 'linus'); at('montemor', 7, 'woody'); at('montemor', 10, 'chapeuwoody');                 // Monte Mor
+    at('montemor', 4, 'linus', 'lostee'); at('montemor', 7, 'woody'); at('montemor', 10, 'chapeuwoody');                 // Monte Mor
     at('praia', 4, 'havaianas'); at('praia', 7, 'picole'); at('praia', 8, 'bucket'); at('praia', 10, 'bellato');   // Praia (o Cata-Ovo é o par do Kiwi)
     at('avancado', 4, 'garapa'); at('avancado', 8, 'gravata'); at('avancado', 10, 'pamonha'); at('avancado', 12, 'bone');   // Pira (garapa e pamonha)
     at('nebuloso', 5, 'zerezes'); at('nebuloso', 8, 'tocha');                   // Nebuloso (a tocha clareia a neblina)
@@ -4868,7 +4884,7 @@ const Career = (() => {
   const kits = () => chars().flatMap(id => (Outfit.CHARS.find(c => c.id === id) || {}).kit || []);      // itens que vieram com os amigos
   /* REPLAY: itens que entraram depois numa fase que muita gente já tinha passado (camiseta e chinelo do tutorial): só são ganhos
      vencendo a fase, na 1ª vez ou refazendo pelo botão Jogar do guarda-roupa (ficam em rare) */
-  const REPLAY = ['coldtee', 'vanslide'];
+  const REPLAY = ['coldtee', 'vanslide', 'lostee'];      // lostee: camiseta Lost na fase 15
   const owned = () => Object.keys(PRIZE).filter(i => +i < done).flatMap(i => PRIZE[i]).filter(id => !REPLAY.includes(id)).concat(rare, kits());
   const replayFase = id => REPLAY.includes(id) ? +Object.keys(PRIZE).find(k => PRIZE[k].includes(id)) : -1;
   // quem já fechou pântanos inteiros com 3★ (inclusive na passagem para a trilha nova) recebe o premium deles
@@ -6468,9 +6484,9 @@ const Tests = {
     t('carreira: 11 pântanos e 100 fases (+10 do Espaço, +10 do Cemitério, +8 do Amor, +12 do Interreps = 420 estrelas); começa com um pântano curto', Career.TOTAL === 100 && CL.length === 140 && Career.LAST === 140 && CL.length * 3 === 420 && RC.length === 15 && RC[1] === 8 && RC[4] === 12 && RC[9] === 7 && RC[11] === 10 && RC[12] === 10 && RC[13] === 8 && RC[14] === 12, RC.join(' + '));
     const P = Career.PRIZE, at = (r, n) => P[Career.REGIONS.slice(0, r).reduce((a, R) => a + R.count, 0) + n - 1] || [];
     const last = r => at(r, Career.REGIONS[r].count);
-    t('prêmios da trilha: tutorial 1-3, Vans logo no 3º mapa, chapéu/boné na última fase de cada pântano; 38 apetrechos sem repetir',
+    t('prêmios da trilha: tutorial 1-3, Vans logo no 3º mapa, chapéu/boné na última fase de cada pântano; 39 apetrechos sem repetir',
       at(0, 1)[0] === 'cardigan' && at(0, 2)[0] === 'coldtee' && at(0, 3)[0] === 'vanslide' && at(1, 3)[0] === 'oldskool' && Career.REGIONS.slice(1).filter(R => !R.extra).every((R, r) => !last(r + 1).length || Outfit.BY[last(r + 1)[0]].slot === 'head') && last(10).join() === 'coroa,trofeu'
-      && at(2, 7)[0] === 'woody' && at(8, 7).join() === 'skate,regata' && new Set(Object.values(P).flat()).size === 38 && Object.values(P).flat().every(id => Outfit.BY[id] && !Outfit.BY[id].rare));
+      && at(2, 7)[0] === 'woody' && at(8, 7).join() === 'skate,regata' && new Set(Object.values(P).flat()).size === 39 && Object.values(P).flat().every(id => Outfit.BY[id] && !Outfit.BY[id].rare));
     t('prêmios fora da trilha (marcados rare): 8 de pântano com 3★ + 5 da coleção do desafio + kiwi + kits dos amigos; ninguém fica sem jeito de ganhar',
       Outfit.ITEMS.filter(i => i.rare).length === 29 && Object.values(Career.RARE).concat(Career.DAILY.map(d => d[1])).every(id => Outfit.BY[id] && Outfit.BY[id].rare)
       && Outfit.ITEMS.every(it => Career.ORDER.includes(it.id)) && Career.ORDER.length === Outfit.ITEMS.length);
