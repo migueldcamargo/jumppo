@@ -1072,7 +1072,7 @@ canvas.bigbang{position:absolute;inset:0;width:100%;height:100%;z-index:400;poin
 
 <script>
 'use strict';
-const BUILD = '2026-12-24.1852';
+const BUILD = '2026-12-24.1855';
 const LINK = 'jumppo.com.br';     // endereço do jogo nas mensagens do zap (sem https:// e sem barra final: o WhatsApp ainda reconhece o link)      // versão publicada: trocada pela data e hora a cada publicação (ver Update, no fim); 'dev' não confere
 /* =====================================================================
    JUMPPO (antes Froggo) — jogo de sapos saltadores (peg-solitaire), arquivo único e offline.
@@ -2626,20 +2626,25 @@ ${vest}<g transform="translate(100 0) scale(-1 1)">${vest}</g>
 <text x="52" y="84" text-anchor="middle" font-family="'Brush Script MT','Segoe Script',cursive" font-style="italic" font-size="3.2" fill="#2c5f86">Racing</text>`;
       } },
     { id: 'lostee', name: 'lost', slot: 'torso', box: '14 54 72 40',
-      // camiseta branca da Lost Enterprises (fase 15, junto com o Lunis): hambúrguer pingando queijo no peito, frase e logo laranja embaixo
+      // camiseta branca da Lost Enterprises (fase 15, junto com o Lunis): hambúrguer pingando queijo no peito (a carne escreve LOST) e o logo laranja embaixo
       svg: () => {
         const shape = 'M33 59 Q41 66.4 50 66.4 Q59 66.4 67 59 L74 60 Q81 63 85 69 L86 80 Q50 93 14 80 L15 69 Q19 63 26 60 Z';
-        let seeds = ''; [[44, 69.4], [47.4, 68.4], [51, 68.2], [54.4, 68.8], [57.6, 69.8], [45.8, 70.8], [49.4, 70.2], [53, 70.4], [56, 71.2]].forEach(([x, y]) => { seeds += `<ellipse cx="${x}" cy="${y}" rx=".55" ry=".35" fill="#fff7df"/>`; });
+        // hambúrguer desenhado em 0..24 × 0..16 e encolhido para caber no peito, bem abaixo da gola; a carne forma LOST (o O é o planetinha do logo)
+        let seeds = ''; [[6, 2.2], [9.4, 1.4], [13, 1.2], [16.6, 1.6], [19.6, 2.6], [7.8, 3.6], [11.4, 3], [15, 3.2], [18, 3.8]].forEach(([x, y]) => { seeds += `<ellipse cx="${x}" cy="${y}" rx=".55" ry=".35" fill="#fff7df"/>`; });
+        const drip = 'M2 11 Q3 13.6 3.8 11.4 Q5.4 12.6 6.6 11.2 Q7.4 14.4 8.4 11.4 Q11 12.4 12.4 11.2 Q13.2 13 14.2 11.4 Q16.6 12.6 17.6 11.2 Q18.6 14 19.6 11.4 Q21 12.2 22 11';
+        const burger = `<g stroke="#1a1410" stroke-width=".5" stroke-linejoin="round"><path d="M2 5.2 Q1.8 0 12 0 Q22.2 0 22 5.2 Z" fill="#e7c48a"/>
+<path d="M1.2 5 Q3.2 3.6 5.2 5.2 Q7.2 3.6 9.2 5.2 Q11.2 3.6 13.2 5.2 Q15.2 3.6 17.2 5.2 Q19.2 3.6 21.2 5.2 Q22.6 4.4 23 5.4 L22.4 6.6 H1.6 Z" fill="#7fd040"/>
+<path d="M1.8 6.4 H22.2 V11 H1.8 Z" fill="#ffd23f"/></g>
+<g font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-size="6.2" fill="#8a5232" stroke="#3a1e0e" stroke-width=".45" paint-order="stroke"><text x="2.4" y="11.2">L</text><text x="14" y="11.2">S</text><text x="18.4" y="11.2">T</text></g>
+<g transform="translate(10.6 8.6)"><circle r="2.4" fill="#8a5232" stroke="#3a1e0e" stroke-width=".45"/><circle r="1.5" fill="#1a1410"/><path d="M-2.8 .9 Q0 -1.4 2.9 -.6" stroke="#ffd23f" stroke-width=".55" fill="none"/></g>
+<path d="${drip}" fill="#ffd23f" stroke="#1a1410" stroke-width=".4" stroke-linejoin="round"/><path d="M3.2 11.6 Q2.4 14.6 3.2 15.6 Q4.2 15.8 4 14 Z" fill="#ffd23f" stroke="#1a1410" stroke-width=".35"/>
+<path d="M2 12 H22 Q21.8 16 12 16 Q2.2 16 2 12 Z" fill="#e2b878" stroke="#1a1410" stroke-width=".5" stroke-linejoin="round"/>${seeds}`;
         return `<defs><clipPath id="lsB"><ellipse cx="50" cy="66" rx="31.6" ry="24.6"/></clipPath></defs>
 <g clip-path="url(#lsB)"><path d="${shape}" fill="#fbfbf8"/><path d="M22 64 Q19 71 21 78 M78 64 Q81 71 79 78" stroke="#dcdcd6" stroke-width=".9" fill="none"/><path d="M15 81 Q50 93 85 81" stroke="#dcdcd6" stroke-width="1" fill="none"/></g>
 <path d="M33 59 Q41 66.4 50 66.4 Q59 66.4 67 59" stroke="#ececE6" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M33.6 60.2 Q41 67.4 50 67.4 Q59 67.4 66.4 60.2" stroke="#d2d2cb" stroke-width=".5" fill="none"/>
-<g transform="translate(50.5 73) scale(.88) translate(-50.5 -74.4)"><g stroke="#1a1410" stroke-width=".45" stroke-linejoin="round"><path d="M41.6 72.6 Q41.4 67 50.6 66.8 Q59.6 67 59.4 72.6 Z" fill="#e7c48a"/>
-<path d="M41 72.4 Q43 71 45 72.6 Q47 71 49 72.6 Q51 71 53 72.6 Q55 71 57 72.6 Q59 71 60.2 72.6 L59.6 73.6 H41.4 Z" fill="#7fd040"/>
-<rect x="41.6" y="73.4" width="17.8" height="3.8" rx="1.4" fill="#8a5232"/><path d="M41.4 73.4 H59.6 L58.6 75 Q58 77.6 57.4 75.2 Q56 74.6 54.6 75.6 Q54 78 53.4 75.6 Q51 74.8 48.6 75.4 Q48 78.4 47.2 75.4 Q45 74.6 43.4 75.2 Q42.8 77 42.2 75 Z" fill="#ffd23f"/>
-<path d="M41.8 77.2 H59.2 Q59 80 50.6 80.2 Q42 80 41.8 77.2 Z" fill="#e2b878"/><path d="M42 75.8 Q40.6 78.6 41.2 80.6 Q42.2 81.4 42.6 79.6 Z" fill="#ffd23f"/></g>${seeds}</g>
-<g fill="#ee7a2a" transform="translate(0 -3)"><circle cx="45" cy="84" r="2" fill="none" stroke="#ee7a2a" stroke-width=".9"/><path d="M42.4 84.8 Q45 82.4 48 83.4" stroke="#ee7a2a" stroke-width=".7" fill="none"/>
-<text x="48.2" y="84.2" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-size="2.9">Lost</text><text x="48.2" y="86.2" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-size="1.7">Enterprises</text>
-<text x="36.6" y="83.4" font-family="'Arial Black',Arial,sans-serif" font-style="italic" font-size="1.4">"DO WHAT</text><text x="36.4" y="85" font-family="'Arial Black',Arial,sans-serif" font-style="italic" font-size="1.4">TASTES RIGHT"</text></g>`;
+<g transform="translate(41.6 69.4) scale(.7)">${burger}</g>
+<g fill="#ee7a2a"><circle cx="45.4" cy="82.2" r="1.6" fill="none" stroke="#ee7a2a" stroke-width=".8"/><path d="M43.2 82.9 Q45.4 80.8 48 81.7" stroke="#ee7a2a" stroke-width=".6" fill="none"/>
+<text x="47.8" y="82.5" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-size="2.5">Lost</text><text x="47.8" y="84.2" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-size="1.5">Enterprises</text></g>`;
       } },
     { id: 'vanslide', name: 'Chinas', slot: 'feet', open: true, box: '16 76 68 24',
       // chinelo slide preto com tira larga e VANS em branco; solado por baixo dos pés (sole), tira por cima (svg), dedinhos aparecendo
