@@ -363,7 +363,8 @@ svg.fly .fshadow{transform-box:fill-box;transform-origin:50% 50%;transform:scale
 .ghand span{position:absolute;left:-.32em;top:-.12em;line-height:1;filter:drop-shadow(0 .06em .08em rgba(0,0,0,.4))}
 #game.guided .gctrl{visibility:hidden}
 /* pular o tutorial (só no 1º acesso: fases do Tutorial da trilha e treino do mapa do dia) */
-.skiptut{display:none;position:absolute;left:50%;bottom:calc(var(--sab) + 1.1rem);transform:translateX(-50%);z-index:5;padding:.55rem 1.1rem;border-radius:999px;
+.skiptut{display:none;position:absolute;left:50%;top:calc(50% + var(--bs,300px) / 2 + 1rem);transform:translateX(-50%);z-index:5;white-space:nowrap;      /* logo abaixo do tabuleiro, centralizado */
+  padding:.55rem 1.1rem;border-radius:999px;
   background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.6);color:#fff;font:800 .95rem Nunito,system-ui,sans-serif;text-shadow:0 1px 0 rgba(0,0,0,.25)}
 #game.tutorial .skiptut{display:block}
 .skiplink{margin-top:.5rem;background:none;border:0;color:#0b6fc9;font:800 .9rem Nunito,system-ui,sans-serif;text-decoration:underline;padding:.3rem}
@@ -551,6 +552,13 @@ canvas.confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:
 .prize-won{display:flex;align-items:center;gap:.5rem;padding:.4rem .8rem;border-radius:1rem;background:#fff4c2;box-shadow:inset 0 0 0 2px #ffd23f;font-weight:900;font-size:.92rem}
 .prize-won svg{width:2.4rem;height:2.4rem;flex:none}
 .prize-won{flex-wrap:wrap;justify-content:center}
+/* ganhou item: o item pula e treme, e o botão verde de seguir enche da esquerda para a direita em 1 s antes de liberar */
+.prize-won.pop{animation:prizePop 1s ease-out}
+@keyframes prizePop{0%{transform:scale(.5);opacity:0}25%{transform:scale(1.14);opacity:1}40%{transform:scale(1.06) rotate(-4deg)}55%{transform:scale(1.06) rotate(4deg)}70%{transform:rotate(-3deg)}85%{transform:rotate(2deg)}100%{transform:none}}
+#btnNewWin{position:relative;isolation:isolate;overflow:hidden}
+#btnNewWin.charging,#btnNewWin.charging:disabled{filter:none;opacity:1;background:#9ccfa3;box-shadow:0 .25rem 0 #6b9a72}
+#btnNewWin.charging::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#5fe06a,#2fbf3a);transform-origin:0 50%;animation:charge 1s linear forwards}
+@keyframes charge{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .gift-ov{z-index:60;background:rgba(0,20,40,.35)}
 .panel.gift{width:min(100%,19rem);display:flex;flex-direction:column;align-items:center;gap:.6rem;text-align:center;padding:1.4rem 1rem 1.1rem;
   background:radial-gradient(circle at 50% 38%,#fff8d0 0 28%,transparent 62%),repeating-conic-gradient(from 0deg at 50% 38%,#ffd84a 0 9deg,#ffc21f 9deg 18deg);
@@ -878,8 +886,8 @@ canvas.bigbang{position:absolute;inset:0;width:100%;height:100%;z-index:400;poin
     </div>
     <p class="gtip" id="gtip"></p>
     <div class="board-wrap" id="boardWrap"><div class="board" id="board" aria-label="Tabuleiro"></div>
+      <button class="skiptut" id="btnSkipTut" type="button">Pular tutorial ›</button>
       <button class="hintbtn" id="btnHint" aria-label="Dica" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><g class="hray" stroke="#ffb400" stroke-width="1.8" stroke-linecap="round"><path d="M12 .6v1.6M3.4 4.2l1.2 1.2M20.6 4.2l-1.2 1.2M.8 11h1.7M21.5 11h1.7"/></g><path d="M12 3.4a6.4 6.4 0 0 0-3.8 11.5c.7.5 1.1 1.3 1.1 2.1v.4h5.4V17c0-.8.4-1.6 1.1-2.1A6.4 6.4 0 0 0 12 3.4z" fill="#ffd23f" stroke="#a86a00" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.6 19.2h4.8M10.2 21.6h3.6" stroke="#6b7078" stroke-width="1.8" stroke-linecap="round"/><path d="M9.4 8.4a3.2 3.2 0 0 1 2.6-1.9" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".85"/></svg><span class="hintn" id="hintN"></span></button></div>
-    <button class="skiptut" id="btnSkipTut" type="button">Pular tutorial ›</button>
     <div class="gctrl">
       <button class="btn blue" id="btnUndo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Desfazer</button>
       <button class="btn" id="btnRestart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reiniciar</button>
@@ -1072,7 +1080,7 @@ canvas.bigbang{position:absolute;inset:0;width:100%;height:100%;z-index:400;poin
 
 <script>
 'use strict';
-const BUILD = '2026-12-24.1859';
+const BUILD = '2026-12-24.1904';
 const LINK = 'jumppo.com.br';     // endereço do jogo nas mensagens do zap (sem https:// e sem barra final: o WhatsApp ainda reconhece o link)      // versão publicada: trocada pela data e hora a cada publicação (ver Update, no fim); 'dev' não confere
 /* =====================================================================
    JUMPPO (antes Froggo) — jogo de sapos saltadores (peg-solitaire), arquivo único e offline.
@@ -2920,10 +2928,10 @@ ${zig}<path d="${band}" fill="${W}" stroke="${WD}" stroke-width="1"/>
   /* Emotes: animação que o personagem faz na vitória e ao tocar nele na tela inicial; cada lugar (o seu e o do vermelho) escolhe um.
      fase: libera ao vencer essa fase (índice), mesmo refazendo: quem já tinha passado dela não ganha sozinho, refaz a fase pelo botão
      Jogar do guarda-roupa. Tchauzinho na 11 (fim do Pântano Tranquilo), Língua pegando mosca na 31 (fim da Praia), Dormindo (com ronco)
-     na 50 (Nebuloso), Passinho na 60 (Carnaval), 67 na fase 30 e também na 67 (also), Dab na 80 (Skatepark), Mortal na 100 (troféu), Coraçãozinho na 125 (Amor),
+     na 50 (Nebuloso), Passinho na 60 (Carnaval), 67 na fase 42 e também na 67 (also), Dab na 80 (Skatepark), Mortal na 100 (troféu), Coraçãozinho na 125 (Amor),
      Malabares na 136; jumbbo (equilíbrio na bola) na 5ª fase do Interreps (133), junto do Tromba;
      miau (rosnado com som de ROAR) ao completar o Interreps, junto do Kingo. */
-  const EMOTES = [{ id: 'tchau', name: 'Tchauzinho', fase: 10 }, { id: 'sixseven', name: '67', fase: 29, also: [66] }, { id: 'lingua', name: 'Língua', fase: 30 }, { id: 'dormindo', name: 'Dormindo', fase: 49, sound: 'snore', dur: 3600 },
+  const EMOTES = [{ id: 'tchau', name: 'Tchauzinho', fase: 10 }, { id: 'lingua', name: 'Língua', fase: 30 }, { id: 'sixseven', name: '67', fase: 41, also: [66] }, { id: 'dormindo', name: 'Dormindo', fase: 49, sound: 'snore', dur: 3600 },
     { id: 'passinho', name: 'Passinho', fase: 59 }, { id: 'dab', name: 'Dab', fase: 79 }, { id: 'mortal', name: 'Mortal', fase: 99 },
     { id: 'coracao', name: 'Coraçãozinho', fase: 124 }, { id: 'bola', name: 'jumbbo', fase: 132 }, { id: 'malabares', name: 'Malabares', fase: 135 },
     { id: 'roar', name: 'miau', fase: 139, sound: 'roar', dur: 2400 }];      // miau: chama miau, mas ruge (som de ROAR)
@@ -3908,6 +3916,9 @@ const UI = (() => {
     }
     $('winTitle').textContent = title; $('btnNewWin').textContent = next; $('winStars').innerHTML = stars;
     $('winPrize').classList.toggle('hidden', !prize);
+    { const nb = $('btnNewWin'); clearTimeout(nb._ch); nb.classList.remove('charging'); nb.disabled = false;
+      if (prize) { void nb.offsetWidth; nb.classList.add('charging'); nb.disabled = true; nb._ch = setTimeout(() => { nb.classList.remove('charging'); nb.disabled = false; }, 1000);      // dá tempo de ver o item ganho
+        const wp = $('winPrize'); wp.classList.remove('pop'); void wp.offsetWidth; if (!reduceMotion()) wp.classList.add('pop'); } }
     if (prize) $('winPrize').innerHTML = prize.map(id => Outfit.preview(id)).join('') + `<span>Você ganhou: ${prize.map(id => Outfit.BY[id].name).join(' e ')}!</span><button type="button" class="use-now" data-ids="${prize.join(',')}">Usar agora</button><button type="button" class="go-ward">Guarda-roupa</button>`;
     $('ovWin').classList.add('show'); Base.dim(true);
     Sound.win(); confetti();
@@ -3976,6 +3987,7 @@ const UI = (() => {
 
   // ---- ações ----
   function undo() {
+    poke();
     if (Game.busy || !Game.active) return;
     const j = Game.undo(); if (!j) return;
     if (Game.card.daily) Daily.move();          // no mapa do dia, desfazer também conta
@@ -3995,7 +4007,17 @@ const UI = (() => {
   if (!tries || typeof tries !== 'object') tries = {};
   const triesMem = {};
   const tryBag = () => card.code ? tries : triesMem, tryKey = () => card.code || Rules.key(card.start);
+  // 15 s sem pular (com algum pulo feito): o botão de desfazer dá uma chacoalhadinha, lembrando que dá para voltar
+  let lastAct = Date.now();
+  const poke = () => { lastAct = Date.now(); };
+  setInterval(() => {
+    if (!Game.active || Game.over || Game.busy || !Game.moves || (card && card.guide) || !$('game').classList.contains('active') || document.querySelector('.overlay.show') || document.hidden) { if (!Game.moves) poke(); return; }
+    if (Date.now() - lastAct < 15000) return;
+    poke(); const b = $('btnUndo'); if (b.disabled) return;
+    animate(b, [0, -7, 7, -6, 6, -4, 4, 0].map((x, i) => ({ transform: `translateX(${x}px) rotate(${i % 2 ? -3 : 3}deg)` })), { duration: 560, easing: 'ease-in-out' });
+  }, 1000);
   function moved() {      // 1º pulo da tentativa: agora ela conta
+    poke();
     if (counted || !hintable()) return;
     counted = true; const bag = tryBag(), k = tryKey(); bag[k] = (bag[k] || 0) + 1;
     if (card.code) Store.set('tries2', tries);
@@ -4031,6 +4053,7 @@ const UI = (() => {
   }
   $('btnHint').addEventListener('click', hintTap);
   function restart() {
+    poke();
     if (Game.busy || !Game.active || !Game.moves || Game.card.daily) return;      // sem nenhum pulo não há o que reiniciar; no desafio do dia, só desfazer
     const doIt = () => { hideOverlays(); Game.restart(); if (Game.card.daily) Daily.save(); Board.reset(); hud(); Sound.start(); newTry(false); };
     doIt();
@@ -6501,7 +6524,7 @@ const Tests = {
     const XL = CL.filter(l => Career.REGIONS[l.region].extra && Career.REGIONS[l.region].id !== 'interreps');
     t('Cemitério (cruz) e Amor (coração): 18 fases com solução conferida no tabuleiro do formato', XL.length === 18 && XL.every(l => l.valid && l.solution.length === Rules.greens(l.start) && ['cruzP', 'cruz', 'coracao'].includes(l.start.n)));
     t('emotes: Six Seven na fase 67, equilíbrio na 5ª do Interreps e ROAAR (com som) ao completar o Interreps, junto do Kingo; cada um desenha em qualquer personagem',
-      Outfit.EMOTES.map(e => e.id + ':' + (e.fase + 1)).join() === 'tchau:11,sixseven:30,lingua:31,dormindo:50,passinho:60,dab:80,mortal:100,coracao:125,bola:133,malabares:136,roar:140' && Outfit.EMOTES[1].name === '67' && Outfit.EMOTES[1].also[0] === 66 && typeof Sound.snore === 'function' && Outfit.CHARS.find(c => c.id === 'leao').fase === Career.LAST - 1 && typeof Sound.roar === 'function'
+      Outfit.EMOTES.map(e => e.id + ':' + (e.fase + 1)).join() === 'tchau:11,lingua:31,sixseven:42,dormindo:50,passinho:60,dab:80,mortal:100,coracao:125,bola:133,malabares:136,roar:140' && Outfit.EMOTES[2].name === '67' && Outfit.EMOTES[2].also[0] === 66 && typeof Sound.snore === 'function' && Outfit.CHARS.find(c => c.id === 'leao').fase === Career.LAST - 1 && typeof Sound.roar === 'function'
       && Outfit.EMOTES.every(e => ['sapo', 'elefante', 'leao'].every(c => /class="emo emo-/.test(Art.withEmote('green', { char: c, outfit: { feet: 'oldskool' } }, e.id))))
       && (Art.withEmote('green', { char: 'bud' }, 'sixseven').match(/class="em-p[lr]"/g) || []).length === 2);
     const IL = CL.filter(l => Career.REGIONS[l.region].id === 'interreps'), espMax = Math.max(...CL.filter(l => Career.REGIONS[l.region].bonus).map(l => Rules.greens(l.start)));
