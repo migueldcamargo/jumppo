@@ -1072,7 +1072,7 @@ canvas.bigbang{position:absolute;inset:0;width:100%;height:100%;z-index:400;poin
 
 <script>
 'use strict';
-const BUILD = '2026-11-26.1450';
+const BUILD = '2026-12-24.1841';
 const LINK = 'jumppo.com.br';     // endereço do jogo nas mensagens do zap (sem https:// e sem barra final: o WhatsApp ainda reconhece o link)      // versão publicada: trocada pela data e hora a cada publicação (ver Update, no fim); 'dev' não confere
 /* =====================================================================
    JUMPPO (antes Froggo) — jogo de sapos saltadores (peg-solitaire), arquivo único e offline.
@@ -2298,7 +2298,7 @@ const Outfit = (() => {
 <path d="M18 1.6 Q26 2.6 29 5.6" stroke="#fff" stroke-width=".8" opacity=".2" fill="none" stroke-linecap="round"/>`;
         return `<g transform="translate(45 83) scale(-.82 .82)">${shoe}</g><g transform="translate(55 83) scale(.82)">${shoe}</g>`;
       } },
-    { id: 'loafer', name: 'Loafer tratorado', slot: 'feet', box: '14 72 72 26',
+    { id: 'loafer', name: 'Loafer tratorado', slot: 'feet', legacy: true, box: '14 72 72 26',
       // de perfil, com os bicos para fora: gola baixa, tira com moeda (penny), costura no bico e solado tratorado grosso
       svg: () => {
         let lugs = ''; for (let i = 0; i < 8; i++) lugs += ` q1.9 2.6 3.8 0`;
@@ -2310,7 +2310,7 @@ const Outfit = (() => {
 <path d="M1 1.2 Q4 -.2 9 .3" stroke="#fff" stroke-width=".8" opacity=".35" fill="none" stroke-linecap="round"/><path d="M22 2 Q26 3.4 27.6 5.6" stroke="#fff" stroke-width=".7" opacity=".3" fill="none" stroke-linecap="round"/>`;
         return `<g transform="translate(45 83) scale(-.82 .82)">${shoe}</g><g transform="translate(55 83) scale(.82)">${shoe}</g>`;
       } },
-    { id: 'celular', name: 'Celular no cordão', slot: 'strap', box: '20 52 66 38',
+    { id: 'celular', name: 'Celular no cordão', slot: 'strap', legacy: true, box: '20 52 66 38',
       svg: () => `<path d="M24.5 63 Q46 73.5 69 77" stroke="#ff8a3d" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M24.5 63 Q46 73.5 69 77" stroke="#ffd0a8" stroke-width="1" stroke-dasharray="1.5 2" fill="none"/>
 <g transform="translate(0 -3) rotate(-12 73 80)"><rect x="66" y="72" width="13" height="20" rx="2.6" fill="#1e2430" stroke="#0c0f15" stroke-width="1"/><rect x="67.6" y="74.4" width="9.8" height="14.6" rx="1.4" fill="#6fd0ff"/><path d="M69 76 L72 80" stroke="#fff" stroke-width="1" opacity=".6"/><circle cx="72.5" cy="90.4" r=".8" fill="#55607a"/></g>` },
     { id: 'bone', name: 'Boné de hélice', slot: 'head', box: '30 -14 40 38',
@@ -2605,6 +2605,31 @@ ${vest}<g transform="translate(100 0) scale(-1 1)">${vest}</g>
 <path d="M-4 -2 C-12 -14 -24 -23 -38 -25" stroke="#eef4ff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".9"/>`;
         return `<g transform="translate(30 56)">${wing}</g><g transform="translate(70 56) scale(-1 1)">${wing}</g>`;
       } },
+    // boné: presente do desafio do dia de 24/12/2026 (ver Daily, GIFT_DAY); camiseta e chinelo: fases 2 e 3 do tutorial (no lugar do loafer e do celular)
+    { id: 'coldcap', name: 'Cap', slot: 'head', layer: 'top', rare: true, box: '28 -8 44 36',
+      // boné 5 panel creme com aba e botão verde-escuro e o monograma CF bordado em verde-escuro
+      svg: () => `<g transform="translate(0 -3.5)"><path d="M31 22 Q30.5 2.5 50 2 Q69.5 2.5 69 22 Z" fill="#f3eee0" stroke="#b9b09a" stroke-width=".9"/>
+<path d="M42 3.4 Q40.6 12 41.2 22 M58 3.4 Q59.4 12 58.8 22" stroke="#d6cfbd" stroke-width=".7" fill="none"/><circle cx="37.4" cy="9.6" r=".7" fill="#d6cfbd"/><circle cx="62.6" cy="9.6" r=".7" fill="#d6cfbd"/>
+<circle cx="50" cy="2.3" r="1.7" fill="#2f3d22" stroke="#1c2614" stroke-width=".5"/>
+<g fill="none" stroke="#33421f" stroke-linecap="round"><path d="M55 8.6 Q50 6.2 46 9 Q43 11.6 44.4 15.4 Q46 19 50.6 18.8 Q53.6 18.6 55.4 16.4" stroke-width="1.5"/>
+<path d="M47.6 9.6 H55.4 M48.4 9.6 V17.4 M48.4 13.4 H53.4" stroke-width="1.1"/><path d="M50 6.4 Q51.6 4.8 53.2 5.8 M46.2 19.4 Q45.4 21 47.2 21.2" stroke-width=".8"/></g>
+<path d="M33 21 Q50 31 67 21 L65.4 18.6 Q50 26.6 34.6 18.6 Z" fill="#34421f" stroke="#1f2914" stroke-width=".8"/><path d="M36 21.6 Q50 28.6 64 21.6" stroke="#55663a" stroke-width=".5" fill="none" stroke-dasharray="1 .8"/></g>` },
+    { id: 'coldtee', name: 'Cold', slot: 'torso', box: '14 54 72 40',
+      // camiseta creme de manga curta com gola canelada e COLD FRONT Racing em azul petróleo no peito; recortada no corpo do molde (serve em todos)
+      svg: () => {
+        const shape = 'M33 59 Q41 66.4 50 66.4 Q59 66.4 67 59 L74 60 Q81 63 85 69 L86 80 Q50 93 14 80 L15 69 Q19 63 26 60 Z';
+        return `<defs><clipPath id="ctB"><ellipse cx="50" cy="66" rx="31.6" ry="24.6"/></clipPath></defs>
+<g clip-path="url(#ctB)"><path d="${shape}" fill="#f3ecd8"/><path d="M22 64 Q19 71 21 78 M78 64 Q81 71 79 78" stroke="#d9cfb4" stroke-width=".9" fill="none"/><path d="M15 81 Q50 93 85 81" stroke="#d9cfb4" stroke-width="1" fill="none"/></g>
+<path d="M33 59 Q41 66.4 50 66.4 Q59 66.4 67 59" stroke="#e6dcc2" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M33.6 60.2 Q41 67.4 50 67.4 Q59 67.4 66.4 60.2" stroke="#cfc4a6" stroke-width=".5" fill="none"/>
+<text x="50" y="76.4" text-anchor="middle" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-style="italic" font-size="7.4" fill="none" stroke="#2c5f86" stroke-width=".5" letter-spacing=".2">COLD</text>
+<text x="50" y="80.6" text-anchor="middle" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-size="3.4" fill="#2c5f86" letter-spacing=".7">FRONT</text>
+<text x="52" y="84" text-anchor="middle" font-family="'Brush Script MT','Segoe Script',cursive" font-style="italic" font-size="3.2" fill="#2c5f86">Racing</text>`;
+      } },
+    { id: 'vanslide', name: 'Chinas', slot: 'feet', open: true, box: '16 76 68 24',
+      // chinelo slide preto com tira larga e VANS em branco; solado por baixo dos pés (sole), tira por cima (svg), dedinhos aparecendo
+      sole: () => [33, 67].map(x => `<ellipse cx="${x}" cy="91.4" rx="12.8" ry="4.6" fill="#0e0e12" stroke="#000" stroke-width=".8"/><ellipse cx="${x}" cy="90.4" rx="11.6" ry="3.4" fill="#26262c"/>`).join(''),
+      svg: () => [33, 67].map(x => `<path d="M${x - 10.6} 84.4 Q${x} 81.4 ${x + 10.6} 84.4 L${x + 10.2} 89.6 Q${x} 87.6 ${x - 10.2} 89.6 Z" fill="#1c1c22" stroke="#050507" stroke-width=".8" stroke-linejoin="round"/>
+<text x="${x - .4}" y="87.6" text-anchor="middle" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-size="3.6" fill="#f4f4f4" letter-spacing=".1">VANS</text><path d="M${x - 3.6} 84.6 L${x + 4.6} 84.1" stroke="#f4f4f4" stroke-width=".6"/>`).join('') },
     { id: 'bolovo', name: 'RPN', slot: 'head', layer: 'top', box: '28 -8 44 36',
       // 5 panel xadrez verde com aba bege e o B, L, V bordados em escadinha descendo (prêmio do desafio do dia perfeito)
       svg: () => `<defs><pattern id="blvPlaid" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#3f5a3a"/><rect width="7" height="2.2" fill="#56724b" opacity=".9"/><rect width="2.2" height="7" fill="#56724b" opacity=".9"/>
@@ -4712,7 +4737,7 @@ const Career = (() => {
   {
     const S = []; REGIONS.reduce((a, R, r) => (S[r] = a, a + R.count), 0);
     const at = (id, n, ...ids) => { PRIZE[S[REGIONS.findIndex(R => R.id === id)] + n - 1] = ids; };      // pântano (id), mapa n
-    at('tutorial', 1, 'cardigan'); at('tutorial', 2, 'loafer'); at('tutorial', 3, 'celular');
+    at('tutorial', 1, 'cardigan'); at('tutorial', 2, 'coldtee'); at('tutorial', 3, 'vanslide');
     at('iniciante', 3, 'oldskool'); at('iniciante', 6, 'oculos'); at('iniciante', 8, 'bolovo');                 // Tranquilo
     at('montemor', 4, 'linus'); at('montemor', 7, 'woody'); at('montemor', 10, 'chapeuwoody');                 // Monte Mor
     at('praia', 4, 'havaianas'); at('praia', 7, 'picole'); at('praia', 8, 'bucket'); at('praia', 10, 'bellato');   // Praia (o Cata-Ovo é o par do Kiwi)
@@ -4841,10 +4866,16 @@ const Career = (() => {
   const playable = i => i <= done && isOpen(regionOf(i));
   const totalStars = () => stars.reduce((a, b) => a + (b || 0), 0);
   const kits = () => chars().flatMap(id => (Outfit.CHARS.find(c => c.id === id) || {}).kit || []);      // itens que vieram com os amigos
-  const owned = () => Object.keys(PRIZE).filter(i => +i < done).flatMap(i => PRIZE[i]).concat(rare, kits());
+  /* REPLAY: itens que entraram depois numa fase que muita gente já tinha passado (camiseta e chinelo do tutorial): só são ganhos
+     vencendo a fase, na 1ª vez ou refazendo pelo botão Jogar do guarda-roupa (ficam em rare) */
+  const REPLAY = ['coldtee', 'vanslide'];
+  const owned = () => Object.keys(PRIZE).filter(i => +i < done).flatMap(i => PRIZE[i]).filter(id => !REPLAY.includes(id)).concat(rare, kits());
+  const replayFase = id => REPLAY.includes(id) ? +Object.keys(PRIZE).find(k => PRIZE[k].includes(id)) : -1;
   // quem já fechou pântanos inteiros com 3★ (inclusive na passagem para a trilha nova) recebe o premium deles
   REGIONS.forEach((R, r) => { const g = RARE[R.id]; if (g && done >= START[r] + R.count && stars.slice(START[r], START[r] + R.count).every(v => v === 3) && !rare.includes(g)) { rare.push(g); Store.set('rare', rare); } });
   // o Cata-Ovo saiu da fase 13 (Monte Mor) para a 29 (Praia): quem já tinha passado da 13 continua com ele
+  // o loafer e o celular saíram do tutorial (entraram a camiseta e o chinelo): quem já tinha ganhado continua com eles
+  if (!Store.get('tut23', false)) { if (done > 1 && !rare.includes('loafer')) rare.push('loafer'); if (done > 2 && !rare.includes('celular')) rare.push('celular'); Store.set('rare', rare); Store.set('tut23', true); }
   if (!Store.get('bucketMove', false)) { if (done > 12 && done <= 28 && !rare.includes('bucket')) { rare.push('bucket'); Store.set('rare', rare); } Store.set('bucketMove', true); }
   // desafio do dia com 3★: conta mais uma vez e entrega o que a coleção já liberou (devolve os itens novos ou null)
   function dailyWin() {
@@ -4856,7 +4887,7 @@ const Career = (() => {
   // ordem em que os apetrechos saem (trilha, 3★ de cada pântano, coleção do desafio): organiza o guarda-roupa
   const ORDER = REGIONS.flatMap((R, r) => Object.keys(PRIZE).filter(i => +i >= START[r] && +i < START[r] + R.count).sort((a, b) => a - b).flatMap(i => PRIZE[i].concat(...Outfit.CHARS.filter(c => c.fase === +i).map(c => c.kit || [])))   // kit de amigo que chega na fase vem logo depois
     .concat(RARE[R.id] || [], (Outfit.CHARS.find(c => c.at === R.id) || {}).kit || [], ...Outfit.CHARS.filter(c => c.fase != null && c.fase >= START[r] && c.fase < START[r] + R.count && !PRIZE[c.fase]).map(c => c.kit || [])))
-    .concat(DAILY.map(([, id]) => id), 'kiwifruta', 'viseira', 'chineludinho');
+    .concat(DAILY.map(([, id]) => id), 'kiwifruta', 'viseira', 'chineludinho', 'coldcap', 'loafer', 'celular');      // loafer e celular: saíram do tutorial, ficam com quem já tinha
   let list = null, built = null, nodes = [], finalPos = null, portalPos = null, starPos = null, endPos = null, gates = [], lastW = 0, avatar = null;
   const map = $('cmap'), inner = $('cmapInner');
   let baseRects = [], mapKey = '';
@@ -5386,6 +5417,8 @@ ${kit.length ? `<p class="wmin">Vem com: <b>${kit.map(id => Outfit.BY[id].name).
     const r = regionOf(i);
     const em = Outfit.EMOTES.find(e => e.fase === i && !rare.includes('emote:' + e.id));      // emote desta fase: sai ao vencer, na 1ª vez ou refazendo
     if (em) { rare.push('emote:' + em.id); Store.set('rare', rare); }
+    const late = (PRIZE[i] || []).filter(id => REPLAY.includes(id) && !rare.includes(id));      // item novo desta fase (REPLAY): sai ao vencer
+    if (late.length) { rare.push(...late); Store.set('rare', rare); }
     if (st > (stars[i] || 0)) { stars[i] = st; Store.set('stars', stars); }
     let prize = null;
     const R = REGIONS[r], gift = RARE[R.id];
@@ -5397,7 +5430,7 @@ ${kit.length ? `<p class="wmin">Vem com: <b>${kit.map(id => Outfit.BY[id].name).
         friend: Outfit.CHARS.find(c => c.fase === i) || null,      // amigo que chega com esta fase (o Origa, na fase do skate)
         emote: em || null };
     }
-    return { advanced: false, finished: false, bonusFinished: false, prize, emote: em || null };
+    return { advanced: false, finished: false, bonusFinished: false, prize: late.length ? late.concat(prize || []) : prize, emote: em || null };
   }
   function relayout() {
     if (!list || Math.abs(map.clientWidth - lastW) < 2) return;
@@ -5598,7 +5631,7 @@ ${kit.length ? `<p class="wmin">Vem com: <b>${kit.map(id => Outfit.BY[id].name).
   // refazer uma fase já alcançada (botão Jogar do guarda-roupa, para ganhar o que sai nela)
   async function replay(i) { await ensureBuilt(); if (i > done || !playable(i)) return false; near = i < spot() ? i : null; UI.startGame(cardFor(i)); return true; }
   const chars = () => Outfit.CHARS.filter(c => { if (rare.includes('char:' + c.id)) return true; if (c.gift) return false; if (c.fase != null) return done > c.fase; const k = REGIONS.findIndex(R => R.id === c.at); return !c.at || (REGIONS[k].bonus ? bonusOpen : isOpen(k)); }).map(c => c.id);
-  return { isOpen, open, complete, friendPop, emotePop, emotes, replay, finalPop, skipTutorial, rewind, LAST, relayout, ensureBuilt, syncBase, dailyPick, grant, dailyWin, ORDER, DAILY, RARE, chars, get stars() { return stars.slice(); }, totalStars, playable, get dailyCount() { dailyPick(0); return { iniciante: dailyClasses.filter(x => x.id === 'iniciante').length, medio: dailyClasses.filter(x => x.id === 'medio').length }; }, seeded, cardFor, owned, openBonus, bigBang, REGIONS, TOTAL, ALL, PRIZE, BONUS, get bonusOpen() { return bonusOpen; }, set bonusOpen(v) { bonusOpen = v; }, get list() { return list; }, get done() { return done; }, set done(v) { done = v; } };
+  return { isOpen, open, complete, friendPop, emotePop, emotes, replay, replayFase, finalPop, skipTutorial, rewind, LAST, relayout, ensureBuilt, syncBase, dailyPick, grant, dailyWin, ORDER, DAILY, RARE, chars, get stars() { return stars.slice(); }, totalStars, playable, get dailyCount() { dailyPick(0); return { iniciante: dailyClasses.filter(x => x.id === 'iniciante').length, medio: dailyClasses.filter(x => x.id === 'medio').length }; }, seeded, cardFor, owned, openBonus, bigBang, REGIONS, TOTAL, ALL, PRIZE, BONUS, get bonusOpen() { return bonusOpen; }, set bonusOpen(v) { bonusOpen = v; }, get list() { return list; }, get done() { return done; }, set done(v) { done = v; } };
 })();
 
 /* ---------------------------------------------------------------------
@@ -5671,7 +5704,8 @@ const Daily = (() => {
      27/10 Marcelina, 28/10 iFoodeiro, 29/10 Quadradinho; a partir de 30/10 Chanel, Bud e Perigoso, e aí 02/11 Kiwi de novo… Quem já tem o presente do dia não ganha nada;
      quem chega depois pega os que faltam quando o rodízio passar por eles. Item novo entra no fim da lista. */
   const GIFTS = [['char:kiwi', 'kiwifruta'], ['char:gata'], ['viseira'], ['chineludinho'], ['char:chanel'], ['char:bud'], ['char:perigoso']], GIFT0 = Date.UTC(2026, 9, 26);
-  const giftOf = iso => { const [y, m, d] = iso.split('-').map(Number), n = Math.round((Date.UTC(y, m - 1, d) - GIFT0) / 864e5); return GIFTS[((n % GIFTS.length) + GIFTS.length) % GIFTS.length]; };
+  const GIFT_DAY = { '2026-12-24': ['coldcap'] };      // dias com presente especial, fora do rodízio
+  const giftOf = iso => { if (GIFT_DAY[iso]) return GIFT_DAY[iso]; const [y, m, d] = iso.split('-').map(Number), n = Math.round((Date.UTC(y, m - 1, d) - GIFT0) / 864e5); return GIFTS[((n % GIFTS.length) + GIFTS.length) % GIFTS.length]; };
   /* avaliação da dificuldade: o ícone de barrinhas no canto do resultado abre uma janelinha por cima, com as notas numa linha só,
      da mais fácil (esquerda) à mais difícil (direita); cada uma abre o WhatsApp do Miguel com o dia e a nota */
   const FEEDBACK = [['😴', 'Muito fácil', '#2fbf3a'], ['🙂', 'Fácil', '#8cc63f'], ['👌', 'Adequado', '#f2b51d'], ['😅', 'Difícil', '#ff8a1f'], ['🤯', 'Quase impossível', '#e8352b']], FEED_TO = '5519974160536';
@@ -6234,6 +6268,11 @@ ${stageFrog(false, 0)}${stageFrog(true, 104, .5)}</svg></div>`;
       if (closed.includes(g)) return h;
       const bare = !items.some(it => Outfit.isWorn(it.id, red));      // nada vestido nessa seção: "Nenhum" fica marcado
       return h + `<button type="button" class="witem wnone${bare ? ' worn' : ''}" data-none="${g}" aria-pressed="${bare}"><span class="pv">${NONE}</span><b>Nenhum</b></button>` + items.map(it => {
+        const rf = Career.replayFase(it.id);
+        if (!owned.includes(it.id) && rf >= 0) {      // item novo de fase já passada: cinza, onde sai e (se já chegou lá) botão para jogar de novo
+          const again = Career.done > rf && Career.playable(rf);
+          return `<button type="button" class="witem gray${again ? ' again' : ''}" data-id="${it.id}" data-lock="1" data-fase="${rf}" aria-label="Apetrecho ainda não ganho"><span class="pv">${Outfit.preview(it.id)}</span><b>Libera na fase ${rf + 1}</b>${again ? '<span class="wplay">▶ Jogar</span>' : ''}</button>`;
+        }
         if (!owned.includes(it.id)) return `<button type="button" class="witem locked" data-id="${it.id}" aria-label="Apetrecho ainda não ganho"><span class="pv">${Outfit.preview(it.id)}</span><b>???</b></button>`;
         const on = Outfit.isWorn(it.id, red);
         return `<button type="button" class="witem${on ? ' worn' : ''}${fresh.includes(it.id) ? ' new' : ''}" data-id="${it.id}" aria-pressed="${on}"><span class="pv">${Outfit.preview(it.id, red)}</span><b>${it.name}</b></button>`;
@@ -6272,7 +6311,7 @@ ${stageFrog(false, 0)}${stageFrog(true, 104, .5)}</svg></div>`;
     if (r) return `Encontre com ⭐⭐⭐ ${hide(r) ? 'no' : r.na} ${nm(r)}`;
     const k = Outfit.CHARS.find(x => (x.kit || []).includes(id));
     if (k && !k.gift) return `Vem com ${hide(regOf(k)) ? '???' : k.name}`;     // kit de amigo
-    return ['viseira', 'chineludinho', 'kiwifruta'].includes(id) ? 'Libera no Desafio do dia' : 'Encontre no Desafio do dia';
+    return ['viseira', 'chineludinho', 'kiwifruta', 'coldcap'].includes(id) ? 'Libera no Desafio do dia' : 'Encontre no Desafio do dia';
   }
   grid.addEventListener('click', e => {
     const sec = e.target.closest('.wsec');
@@ -6285,9 +6324,9 @@ ${stageFrog(false, 0)}${stageFrog(true, 104, .5)}</svg></div>`;
       clearTimeout(b._t); b._t = setTimeout(() => { t.textContent = '???'; b.classList.remove('hint'); }, 2600);
       return;
     }
-    if (b.dataset.lock) {      // emote que falta: Jogar abre a fase dele; sem fase alcançada, só balança
-      const e = Outfit.EMOTES.find(x => x.id === b.dataset.emote);
-      if (b.classList.contains('again')) { Sound.click(); Career.replay(e.fase); return; }
+    if (b.dataset.lock) {      // emote/item que falta: Jogar abre a fase dele; sem fase alcançada, só balança
+      const e = Outfit.EMOTES.find(x => x.id === b.dataset.emote), fase = e ? e.fase : +b.dataset.fase;
+      if (b.classList.contains('again')) { Sound.click(); Career.replay(fase); return; }
       Sound.click(); animate(b, [0, -5, 5, -3, 3, 0].map(v => ({ transform: `translateX(${v}px)` })), { duration: 300 }); return;
     }
     if (b.dataset.emote != null) {      // escolhe o emote do lugar e mostra no palco
@@ -6430,10 +6469,10 @@ const Tests = {
     const P = Career.PRIZE, at = (r, n) => P[Career.REGIONS.slice(0, r).reduce((a, R) => a + R.count, 0) + n - 1] || [];
     const last = r => at(r, Career.REGIONS[r].count);
     t('prêmios da trilha: tutorial 1-3, Vans logo no 3º mapa, chapéu/boné na última fase de cada pântano; 38 apetrechos sem repetir',
-      at(0, 1)[0] === 'cardigan' && at(1, 3)[0] === 'oldskool' && Career.REGIONS.slice(1).filter(R => !R.extra).every((R, r) => !last(r + 1).length || Outfit.BY[last(r + 1)[0]].slot === 'head') && last(10).join() === 'coroa,trofeu'
+      at(0, 1)[0] === 'cardigan' && at(0, 2)[0] === 'coldtee' && at(0, 3)[0] === 'vanslide' && at(1, 3)[0] === 'oldskool' && Career.REGIONS.slice(1).filter(R => !R.extra).every((R, r) => !last(r + 1).length || Outfit.BY[last(r + 1)[0]].slot === 'head') && last(10).join() === 'coroa,trofeu'
       && at(2, 7)[0] === 'woody' && at(8, 7).join() === 'skate,regata' && new Set(Object.values(P).flat()).size === 38 && Object.values(P).flat().every(id => Outfit.BY[id] && !Outfit.BY[id].rare));
     t('prêmios fora da trilha (marcados rare): 8 de pântano com 3★ + 5 da coleção do desafio + kiwi + kits dos amigos; ninguém fica sem jeito de ganhar',
-      Outfit.ITEMS.filter(i => i.rare).length === 28 && Object.values(Career.RARE).concat(Career.DAILY.map(d => d[1])).every(id => Outfit.BY[id] && Outfit.BY[id].rare)
+      Outfit.ITEMS.filter(i => i.rare).length === 29 && Object.values(Career.RARE).concat(Career.DAILY.map(d => d[1])).every(id => Outfit.BY[id] && Outfit.BY[id].rare)
       && Outfit.ITEMS.every(it => Career.ORDER.includes(it.id)) && Career.ORDER.length === Outfit.ITEMS.length);
     t('estrelas: 3 no mínimo, 2 com +1, 1 acima', starsFor(5, 5) === 3 && starsFor(6, 5) === 2 && starsFor(7, 5) === 1 && starsFor(10, 5) === 1);
     t('tutorial com 1, 2 e 3 sapos verdes', [0, 1, 2].every(i => Rules.greens(CL[i].start) === i + 1));
