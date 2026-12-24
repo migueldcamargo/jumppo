@@ -1072,7 +1072,7 @@ canvas.bigbang{position:absolute;inset:0;width:100%;height:100%;z-index:400;poin
 
 <script>
 'use strict';
-const BUILD = '2026-12-24.1857';
+const BUILD = '2026-12-24.1859';
 const LINK = 'jumppo.com.br';     // endereço do jogo nas mensagens do zap (sem https:// e sem barra final: o WhatsApp ainda reconhece o link)      // versão publicada: trocada pela data e hora a cada publicação (ver Update, no fim); 'dev' não confere
 /* =====================================================================
    JUMPPO (antes Froggo) — jogo de sapos saltadores (peg-solitaire), arquivo único e offline.
@@ -2920,10 +2920,10 @@ ${zig}<path d="${band}" fill="${W}" stroke="${WD}" stroke-width="1"/>
   /* Emotes: animação que o personagem faz na vitória e ao tocar nele na tela inicial; cada lugar (o seu e o do vermelho) escolhe um.
      fase: libera ao vencer essa fase (índice), mesmo refazendo: quem já tinha passado dela não ganha sozinho, refaz a fase pelo botão
      Jogar do guarda-roupa. Tchauzinho na 11 (fim do Pântano Tranquilo), Língua pegando mosca na 31 (fim da Praia), Dormindo (com ronco)
-     na 50 (Nebuloso), Passinho na 60 (Carnaval), 67 na fase 18 e também na 67 (also), Dab na 80 (Skatepark), Mortal na 100 (troféu), Coraçãozinho na 125 (Amor),
+     na 50 (Nebuloso), Passinho na 60 (Carnaval), 67 na fase 30 e também na 67 (also), Dab na 80 (Skatepark), Mortal na 100 (troféu), Coraçãozinho na 125 (Amor),
      Malabares na 136; jumbbo (equilíbrio na bola) na 5ª fase do Interreps (133), junto do Tromba;
      miau (rosnado com som de ROAR) ao completar o Interreps, junto do Kingo. */
-  const EMOTES = [{ id: 'tchau', name: 'Tchauzinho', fase: 10 }, { id: 'sixseven', name: '67', fase: 17, also: [66] }, { id: 'lingua', name: 'Língua', fase: 30 }, { id: 'dormindo', name: 'Dormindo', fase: 49, sound: 'snore', dur: 3600 },
+  const EMOTES = [{ id: 'tchau', name: 'Tchauzinho', fase: 10 }, { id: 'sixseven', name: '67', fase: 29, also: [66] }, { id: 'lingua', name: 'Língua', fase: 30 }, { id: 'dormindo', name: 'Dormindo', fase: 49, sound: 'snore', dur: 3600 },
     { id: 'passinho', name: 'Passinho', fase: 59 }, { id: 'dab', name: 'Dab', fase: 79 }, { id: 'mortal', name: 'Mortal', fase: 99 },
     { id: 'coracao', name: 'Coraçãozinho', fase: 124 }, { id: 'bola', name: 'jumbbo', fase: 132 }, { id: 'malabares', name: 'Malabares', fase: 135 },
     { id: 'roar', name: 'miau', fase: 139, sound: 'roar', dur: 2400 }];      // miau: chama miau, mas ruge (som de ROAR)
@@ -6501,7 +6501,7 @@ const Tests = {
     const XL = CL.filter(l => Career.REGIONS[l.region].extra && Career.REGIONS[l.region].id !== 'interreps');
     t('Cemitério (cruz) e Amor (coração): 18 fases com solução conferida no tabuleiro do formato', XL.length === 18 && XL.every(l => l.valid && l.solution.length === Rules.greens(l.start) && ['cruzP', 'cruz', 'coracao'].includes(l.start.n)));
     t('emotes: Six Seven na fase 67, equilíbrio na 5ª do Interreps e ROAAR (com som) ao completar o Interreps, junto do Kingo; cada um desenha em qualquer personagem',
-      Outfit.EMOTES.map(e => e.id + ':' + (e.fase + 1)).join() === 'tchau:11,sixseven:18,lingua:31,dormindo:50,passinho:60,dab:80,mortal:100,coracao:125,bola:133,malabares:136,roar:140' && Outfit.EMOTES[1].name === '67' && Outfit.EMOTES[1].also[0] === 66 && typeof Sound.snore === 'function' && Outfit.CHARS.find(c => c.id === 'leao').fase === Career.LAST - 1 && typeof Sound.roar === 'function'
+      Outfit.EMOTES.map(e => e.id + ':' + (e.fase + 1)).join() === 'tchau:11,sixseven:30,lingua:31,dormindo:50,passinho:60,dab:80,mortal:100,coracao:125,bola:133,malabares:136,roar:140' && Outfit.EMOTES[1].name === '67' && Outfit.EMOTES[1].also[0] === 66 && typeof Sound.snore === 'function' && Outfit.CHARS.find(c => c.id === 'leao').fase === Career.LAST - 1 && typeof Sound.roar === 'function'
       && Outfit.EMOTES.every(e => ['sapo', 'elefante', 'leao'].every(c => /class="emo emo-/.test(Art.withEmote('green', { char: c, outfit: { feet: 'oldskool' } }, e.id))))
       && (Art.withEmote('green', { char: 'bud' }, 'sixseven').match(/class="em-p[lr]"/g) || []).length === 2);
     const IL = CL.filter(l => Career.REGIONS[l.region].id === 'interreps'), espMax = Math.max(...CL.filter(l => Career.REGIONS[l.region].bonus).map(l => Rules.greens(l.start)));
